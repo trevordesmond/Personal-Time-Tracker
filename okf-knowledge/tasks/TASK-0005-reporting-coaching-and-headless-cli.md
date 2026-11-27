@@ -4,7 +4,7 @@ task_id: TASK-0005
 change_id: CHG-2026-001
 title: "Implement Multi-Horizon Aggregation, Redaction Export Engine, LocalCoachingProvider & Headless ptt-cli"
 phase: "Phase 6 — Core Domain & SDET GREEN"
-status: ready_for_dispatch
+status: completed
 owner: "Agent Supervisor / Engineer"
 target_repo: "apps/macos-swiftui"
 depends_on_tasks:
@@ -72,9 +72,9 @@ Wire all domain services into `PTTContainer`, implement reporting/redaction, loc
 
 ## 3. Target Acceptance Criteria
 
-- [ ] `SYR-PTT-REPORT-FUNC-001-AC01`..`AC04`
-- [ ] `SYR-PTT-CORE-INT-001-AC01`..`AC03`
-- [ ] `SYR-PTT-CORE-INT-002-AC01`..`AC04`
-- [ ] `NFR-PTT-CORE-PRIV-001-AC01`..`AC03`
-- [ ] `NFR-PTT-CORE-PERF-001-AC03`
-- [ ] `NFR-PTT-CORE-TEST-001-AC01`..`AC02`
+- [x] `SYR-PTT-REPORT-FUNC-001-AC01`..`AC04`
+- [x] `SYR-PTT-CORE-INT-001-AC01`..`AC03`
+- [x] `SYR-PTT-CORE-INT-002-AC01`..`AC04`
+- [x] `NFR-PTT-CORE-PRIV-001-AC01`..`AC03`
+- [x] `NFR-PTT-CORE-PERF-001-AC03`
+- [x] `NFR-PTT-CORE-TEST-001-AC01`..`AC02`

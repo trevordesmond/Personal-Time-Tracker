@@ -2,9 +2,9 @@
 document_type: execution_plan_and_handover_ledger
 id: GOV-PTT-PLAN-001
 status: active
-current_phase: "Phase 6 — Core Swift Domain Engine & Headless ptt-cli (Turn SDET Suite GREEN via TASK-0001..0005)"
+current_phase: "Phase 7 — Native macOS SwiftUI Desktop & Menu-Bar Application (TASK-0006)"
 last_updated: "2026-11-27"
-latest_demo_tag: "demo/stage-06-sdet-red-and-task-packets"
+latest_demo_tag: "demo/stage-07-domain-and-cli-green"
 owner: "Product Owner & Agent Supervisor"
 ---
 
@@ -33,14 +33,14 @@ Every new session **must** execute these four steps before authoring specificati
 
 | Dimension | Current Value |
 |---|---|
-| **Active Phase** | **Phase 6:** Core Swift Domain Engine & Headless `ptt-cli` (`TASK-0001`–`TASK-0005`) to turn `tests/sdet-contract/` **`GREEN`** *(Ready to start)* |
-| **Completed Phases** | Phase 1 (`BRQ` & Gate 1), Phase 2 (`SRQ` Bridge), Phase 3 (`ADR-002..005`, `ARC`, Gate 1b, `CAP` Layer), Phase 4 (`11 SYR` + `6 NFR`), Phase 5 (`CHG-2026-001`, `TASK-0001..0006`, Gate 2 & `RED` SDET Contract Suite) |
-| **Latest Demo Checkpoint Tag** | `demo/stage-06-sdet-red-and-task-packets` |
-| **Prior Demo Checkpoint Tags** | `demo/stage-01-brq-baseline` (`c2e9858`), `demo/stage-02-brq-approved` (`c636fd6`), `demo/stage-03-srq-baseline` (`e17d500`), `demo/stage-04-architecture-approved` (`84c936d`), `demo/stage-05-syr-nfr-contract-ready` (`ae5c0d5`) |
+| **Active Phase** | **Phase 7:** Native macOS SwiftUI Desktop Workspace & Menu-Bar Quick Capture App (`TASK-0006`) *(Ready to start)* |
+| **Completed Phases** | Phase 1 (`BRQ`), Phase 2 (`SRQ`), Phase 3 (`ADR-002..005`, `ARC`, `CAP`), Phase 4 (`11 SYR` + `6 NFR`), Phase 5 (`CHG-2026-001`, `TASK-0001..0006`, `RED` SDET Suite), Phase 6 (`PTTCore` + `ptt-cli` Implemented & Black-Box SDET Suite `100% GREEN`) |
+| **Latest Demo Checkpoint Tag** | `demo/stage-07-domain-and-cli-green` |
+| **Prior Demo Checkpoint Tags** | `demo/stage-01-brq-baseline` (`c2e9858`), `demo/stage-02-brq-approved` (`c636fd6`), `demo/stage-03-srq-baseline` (`e17d500`), `demo/stage-04-architecture-approved` (`84c936d`), `demo/stage-05-syr-nfr-contract-ready` (`ae5c0d5`), `demo/stage-06-sdet-red-and-task-packets` (`a0bc8be`) |
 | **Requirements Inventory** | **44 Approved Total:** `10 BRQ`, `9 SRQ`, `8 CAP`, `11 SYR`, `6 NFR` |
-| **Architecture, Tasks & SDET** | `5 ADRs`, `1 ARC`, `1 Change Proposal` (`CHG-2026-001`), `6 Bounded Task Packets` (`TASK-0001..0006`), `27/27 Clarifications Approved`, **Black-Box SDET Suite (`33/33` = `100%` domain `SYR` AC coverage, TDD State: `RED`)** |
-| **Deterministic Gate Status** | **Gate 1 `PASS` & Gate 2 `PASS`** (`0` nomenclature/symmetry/stack-isolation errors; `6` tasks verified with disjoint parallel `writable_paths` and protected control-plane paths) |
-| **Primary Target Implementation** | `apps/macos-swiftui/` (Native Swift & SwiftUI — `TASK-0001` ready for immediate dispatch in Phase 6) |
+| **Architecture, Tasks & SDET** | `5 ADRs`, `1 ARC`, `1 Change Proposal` (`CHG-2026-001`), `5/6 Tasks Completed` (`TASK-0001..0005` done; `TASK-0006` ready), **Black-Box SDET Suite: `GREEN` (`13/13` tests passing in `2.82s`, `33/33` domain `SYR` ACs + `10` `NFR` ACs verified)** |
+| **Deterministic Gate Status** | **Gate 1 `PASS`, Gate 2 `PASS`, Swift Unit Tests `5/5 PASS`, Black-Box SDET `13/13 GREEN`** |
+| **Primary Target Implementation** | `apps/macos-swiftui/` (`PTTCore` + `ptt-cli` built & verified; `PTTMacApp` UI ready for `TASK-0006`) |
 
 ---
 
@@ -85,8 +85,8 @@ Future sessions and coding agents **must never** violate these approved invarian
 | **Phase 3** | **Architecture, Gate 1b & Capability (`CAP`) Layer:** Resolve multi-role questions; author `ADR-002..005`, `ARC-PTT-CORE-001`, 8 stack-agnostic `CAP`s, and `tools/pipeline_gate_runner.py`. | Architect, UI/UX Lead | `demo/stage-04-architecture-approved` | **DONE** |
 | **Phase 4** | **System (`SYR`) & Non-Functional (`NFR`) Specifications:** Author stack-agnostic `SYR`s (SQLite/JSON schemas, `ptt-cli` JSON protocol, fiscal/category/redaction math, timer & goal state machines, Gate 1b UI state contracts) and measurable `NFR`s (`PRIV`, `REL`, `PERF`, `USE`, `ACC`, `TEST`). | Architect, UI/UX Lead, SDET Lead | `demo/stage-05-syr-nfr-contract-ready` | **DONE** |
 | **Phase 5** | **Change Control, Task Decomposition & Test-First (`RED`) SDET Suite:** Author `CHG-2026-001`, bounded `TASK-0001..N` packets (explicit read/write paths & stop conditions), and build the black-box `tests/sdet-contract/` Python `unittest` harness failing `RED` until an app binary exists. | Agent Supervisor, SDET Lead | `demo/stage-06-sdet-red-and-task-packets` | **DONE** |
-| **Phase 6** | **Core Domain Engine & Headless CLI (`GREEN` on `apps/macos-swiftui/`):** Implement Swift package `PTTCore` + `ptt-cli` (`TASK-0001`–`TASK-0005`: SQLite WAL migrations, attachment store, goals/revisions, work/timer engine, challenges/feedback, fiscal reports/redaction, local LLM adapters) and pass 100% of `tests/sdet-contract/`. | Agent Supervisor / Engineer, SDET Lead | `demo/stage-07-domain-and-cli-green` | **NEXT** |
-| **Phase 7** | **Native macOS Desktop & Menu-Bar App (`apps/macos-swiftui/`):** Build SwiftUI `MenuBarExtra` + global hotkey popover, full Desktop Window workspace, Swift Charts analytics, reflection check-ins, side-by-side redaction preview, Markdown/HTML/PDF export, opt-in notifications, and UI/accessibility tests. | Agent Supervisor / Engineer, UI/UX Lead | `demo/stage-08-macos-app-v0.1` | Pending |
+| **Phase 6** | **Core Domain Engine & Headless CLI (`GREEN` on `apps/macos-swiftui/`):** Implement Swift package `PTTCore` + `ptt-cli` (`TASK-0001`–`TASK-0005`: SQLite WAL migrations, attachment store, goals/revisions, work/timer engine, challenges/feedback, fiscal reports/redaction, local LLM adapters) and pass 100% of `tests/sdet-contract/`. | Agent Supervisor / Engineer, SDET Lead | `demo/stage-07-domain-and-cli-green` | **DONE** |
+| **Phase 7** | **Native macOS Desktop & Menu-Bar App (`apps/macos-swiftui/`):** Build SwiftUI `MenuBarExtra` + global hotkey popover, full Desktop Window workspace, Swift Charts analytics, reflection check-ins, side-by-side redaction preview, Markdown/HTML/PDF export, opt-in notifications, and UI/accessibility tests (`TASK-0006`). | Agent Supervisor / Engineer, UI/UX Lead | `demo/stage-08-macos-app-v0.1` | **NEXT** |
 | **Phase 8** | *(Optional Demo Track)* **Multi-Stack Parity Proof (`apps/macos-electron/` or `apps/macos-tauri/`):** Implement a competing stack from the identical `CAP`/`SYR`/`NFR` control plane, pass the same `tests/sdet-contract/` suite, and demonstrate cross-stack vault portability. | Multi-Role Demo Teams | `demo/stage-09-multistack-parity` | Optional |
 | **Phase 9** | **Reconciliation Audit, Packaging & Release Sign-Off (`REL-PTT-v0.1`):** Run full traceability & drift reconciliation across `BRQ -> SRQ -> CAP -> SYR/NFR -> TASK -> TEST -> CODE`, produce release evidence in `okf-knowledge/evidence/`, and sign off `v0.1.0`. | Release Authority | `v0.1.0` | Pending |
 
@@ -186,3 +186,19 @@ Before ending a session, tagging a milestone, or handing off due to context-wind
   4. Committed and tagged Phase 5 baseline on `main` as `demo/stage-06-sdet-red-and-task-packets` (`0` uncommitted files).
 - **Next Immediate Action (`Phase 6`):**
   1. Execute **Phase 6** in `apps/macos-swiftui/`: implement `TASK-0001`, then `TASK-0002` + `TASK-0003` + `TASK-0004` (in parallel or sequence respecting boundaries), then `TASK-0005` (`ptt-cli`), and run `python3 tests/sdet-contract/run_sdet_contract.py --ptt-cli-bin apps/macos-swiftui/.build/release/ptt-cli` until 100% **`GREEN`**.
+
+### Handover Entry `SH-004` — 2026-11-27 (Phase 6 Completed: `PTTCore` & `ptt-cli` Built — Black-Box SDET Suite `100% GREEN`)
+
+- **Active Roles Exercised:** Agent Supervisor / Engineer -> SDET / QA Lead
+- **Artifacts & Code Completed (`apps/macos-swiftui/`):**
+  1. **`TASK-0001` (`completed`):** Bootstrapped `Package.swift` (Swift 6, zero third-party network dependencies), `PTTError`, `ClockProvider` / `PTTDateCodec`, `DomainModels`, `SQLiteDatabase` (`WAL`, `synchronous=NORMAL`, `busy_timeout=5000`, `foreign_keys=ON`, nested `SAVEPOINT` transactions), and `VaultStorage` (17-table schema, seeded categories & unplanned sub-types, SHA-256 atomic `attachments/` staging + rollback cleanup, `ptt-vault-backup-v1.json` backup/restore with SHA-256 digest verification, and RFC-4180 CSV export).
+  2. **`TASK-0002` (`completed`):** Implemented `FiscalCalendar` (arbitrary `1..12` start month + `Q1..Q4` derivation) and `GoalService` (`assigned`/`personal_growth` goals, health badges, milestones, immutable `goal_revisions` snapshots, custom unplanned sub-types).
+  3. **`TASK-0003` (`completed`):** Implemented `WorkLedgerService` (single-primary-category 100% math, multi-goal links, custom category CRUD/archival, fast `batchLogWork`) and `LiveTimerService` (`IDLE` / `RUNNING` / `SLEEP_IDLE_RECOVERY_PENDING` singleton state machine, auto-stop handoff, `KEEP_ALL` / `TRIM_IDLE` / `DISCARD` math).
+  4. **`TASK-0004` (`completed`):** Implemented `ChallengeService` (`recurrence_key` grouping, `promoteToGoal` into `personal_growth` goal or milestone) and `FeedbackService` (validated cross-entity `feedback_links`, attachments, `exclude_from_export`).
+  5. **`TASK-0005` (`completed`):** Implemented `ReportAndExportService` (weekly/monthly/quarterly/year-end summaries, cycle-over-cycle deltas, `Private / Unlisted Work ({hours}h)` redaction reconciliation, Markdown/HTML/CoreGraphics-PDF/JSON exporters), `LocalCoachingService` (`disabled` default, strict `127.0.0.1`/`::1` loopback enforcement on `ollama_loopback`, redaction-aware prompts, non-destructive `ai_draft_suggestions`), `PTTContainer`, and `ptt-cli`.
+- **Verification Evidence:**
+  - `swift test --package-path apps/macos-swiftui`: **5 / 5 suites passed** (`0` warnings, `0.025s`).
+  - `python3 tests/sdet-contract/run_sdet_contract.py --ptt-cli-bin apps/macos-swiftui/.build/release/ptt-cli`: **13 / 13 black-box contract tests `OK` (`TDD State: GREEN` in `2.82s`)**, including the 25,000-entry / 5-year year-end benchmark (`<500ms` budget) — **with zero modifications to `tests/sdet-contract/**` or `okf-knowledge/requirements/**`**.
+- **Next Immediate Action (`Phase 7`):**
+  1. Commit and tag `demo/stage-07-domain-and-cli-green` if desired.
+  2. Execute **`TASK-0006`** (`apps/macos-swiftui/Sources/PTTMacApp/**` & `Tests/PTTMacAppTests/**`): implement the native SwiftUI dual-surface macOS application (`MenuBarExtra` + global hotkey quick-capture popover, full Desktop Workspace window with `Swift Charts`, reflection check-ins, side-by-side `FULL_VAULT_SOURCE` vs. `REDACTED_EXPORT_OUTPUT` preview, `LOCAL_AI_DRAFT_UNREVIEWED` badges, and opt-in notification scheduler).

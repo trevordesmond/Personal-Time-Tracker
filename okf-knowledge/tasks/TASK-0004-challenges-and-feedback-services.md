@@ -4,7 +4,7 @@ task_id: TASK-0004
 change_id: CHG-2026-001
 title: "Implement Multi-Dimensional Challenge Tracker, Growth-Goal Promotion & Manual Feedback Repository"
 phase: "Phase 6 — Core Domain & Storage"
-status: ready_for_dispatch
+status: completed
 owner: "Agent Supervisor / Engineer"
 target_repo: "apps/macos-swiftui"
 depends_on_tasks:
@@ -59,6 +59,6 @@ Implement `ChallengeService` and `FeedbackService`:
 
 ## 3. Target Acceptance Criteria
 
-- [ ] `SYR-PTT-CHAL-FUNC-001-AC01`..`AC03`
-- [ ] `SYR-PTT-FDBK-FUNC-001-AC01`..`AC03`
-- [ ] `NFR-PTT-CORE-TEST-001-AC01`
+- [x] `SYR-PTT-CHAL-FUNC-001-AC01`..`AC03`
+- [x] `SYR-PTT-FDBK-FUNC-001-AC01`..`AC03`
+- [x] `NFR-PTT-CORE-TEST-001-AC01`

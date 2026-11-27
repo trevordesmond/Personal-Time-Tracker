@@ -4,7 +4,7 @@ task_id: TASK-0003
 change_id: CHG-2026-001
 title: "Implement Single-Primary-Category Work Ledger, Custom Categories & Idle-Safe Live Focus Timer"
 phase: "Phase 6 — Core Domain & Storage"
-status: ready_for_dispatch
+status: completed
 owner: "Agent Supervisor / Engineer"
 target_repo: "apps/macos-swiftui"
 depends_on_tasks:
@@ -63,7 +63,7 @@ Implement `WorkLedgerService` and `LiveTimerService` with injectable UTC clock s
 
 ## 3. Target Acceptance Criteria
 
-- [ ] `SYR-PTT-TIMELOG-FUNC-001-AC01`..`AC04`
-- [ ] `SYR-PTT-TIMELOG-STATE-001-AC01`..`AC04`
-- [ ] `NFR-PTT-CORE-REL-001-AC02`..`AC03`
-- [ ] `NFR-PTT-CORE-PERF-001-AC02`
+- [x] `SYR-PTT-TIMELOG-FUNC-001-AC01`..`AC04`
+- [x] `SYR-PTT-TIMELOG-STATE-001-AC01`..`AC04`
+- [x] `NFR-PTT-CORE-REL-001-AC02`..`AC03`
+- [x] `NFR-PTT-CORE-PERF-001-AC02`

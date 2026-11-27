@@ -4,7 +4,7 @@ task_id: TASK-0001
 change_id: CHG-2026-001
 title: "Bootstrap Swift Package & Implement SQLite WAL Vault, Seed Taxonomy, Managed Attachments & JSON/CSV Interchange"
 phase: "Phase 6 — Core Domain & Storage"
-status: ready_for_dispatch
+status: completed
 owner: "Agent Supervisor / Engineer"
 target_repo: "apps/macos-swiftui"
 depends_on_tasks: []
@@ -62,6 +62,6 @@ Initialize `apps/macos-swiftui/Package.swift` and implement the foundational SQL
 
 ## 3. Target Acceptance Criteria
 
-- [ ] `SYR-PTT-CORE-DATA-001-AC01`..`AC04`
-- [ ] `NFR-PTT-CORE-REL-001-AC01`..`AC02`
-- [ ] `NFR-PTT-CORE-PRIV-001-AC01`
+- [x] `SYR-PTT-CORE-DATA-001-AC01`..`AC04`
+- [x] `NFR-PTT-CORE-REL-001-AC01`..`AC02`
+- [x] `NFR-PTT-CORE-PRIV-001-AC01`

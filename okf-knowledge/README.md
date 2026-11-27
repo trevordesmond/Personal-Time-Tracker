@@ -110,23 +110,22 @@ All 10 Business Requirements have been refined and promoted to `approved` status
 
 ---
 
-## Round 5: Change Control, Bounded Agent Task Packets & Black-Box SDET Suite (`RED` Ready)
+## Round 5 & 6: Change Control, Bounded Agent Task Packets & Black-Box SDET Suite (`GREEN` — `13/13` Passing)
 
 - **Change Proposal:** [CHG-2026-001: Personal Time Tracker v0.1 Foundation](changes/CHG-2026-001-ptt-v0.1-foundation/proposal.md)
-- **Black-Box Multi-Stack SDET Suite (`33/33` = `100%` Domain `SYR` AC Coverage):** [tests/sdet-contract/README.md](../tests/sdet-contract/README.md) & [latest-sdet-report.json](evidence/latest-sdet-report.json) (`TDD State: RED` pending Phase 6 build)
+- **Black-Box Multi-Stack SDET Suite (`33/33` = `100%` Domain `SYR` AC Coverage):** [tests/sdet-contract/README.md](../tests/sdet-contract/README.md) & [latest-sdet-report.json](evidence/latest-sdet-report.json) (**`TDD State: GREEN` — `13/13` black-box tests passing against `apps/macos-swiftui/.build/release/ptt-cli`**)
 
 | Task ID | Prerequisites | Disjoint Target Scope | Status |
 |---|---|---|---|
-| [TASK-0001](tasks/TASK-0001-sqlite-vault-and-interchange.md) | None | `Package.swift`, `Models/**`, `Storage/**`, `StorageTests.swift` | `ready_for_dispatch` |
-| [TASK-0002](tasks/TASK-0002-fiscal-cycles-and-goals-engine.md) | `TASK-0001` | `FiscalCalendar.swift`, `GoalService.swift`, `GoalServiceTests.swift` | `ready_for_dispatch` |
-| [TASK-0003](tasks/TASK-0003-work-ledger-and-live-timer.md) | `TASK-0001` | `WorkLedgerService.swift`, `LiveTimerService.swift`, `WorkAndTimerTests.swift` | `ready_for_dispatch` |
-| [TASK-0004](tasks/TASK-0004-challenges-and-feedback-services.md) | `TASK-0001` | `ChallengeService.swift`, `FeedbackService.swift`, `ChallengeAndFeedbackTests.swift` | `ready_for_dispatch` |
-| [TASK-0005](tasks/TASK-0005-reporting-coaching-and-headless-cli.md) | `TASK-0002..0004` | `ReportAndExportService.swift`, `LocalCoachingService.swift`, `PTTContainer.swift`, `ptt-cli/**` | `ready_for_dispatch` |
+| [TASK-0001](tasks/TASK-0001-sqlite-vault-and-interchange.md) | None | `Package.swift`, `Models/**`, `Storage/**`, `StorageTests.swift` | `completed` |
+| [TASK-0002](tasks/TASK-0002-fiscal-cycles-and-goals-engine.md) | `TASK-0001` | `FiscalCalendar.swift`, `GoalService.swift`, `GoalServiceTests.swift` | `completed` |
+| [TASK-0003](tasks/TASK-0003-work-ledger-and-live-timer.md) | `TASK-0001` | `WorkLedgerService.swift`, `LiveTimerService.swift`, `WorkAndTimerTests.swift` | `completed` |
+| [TASK-0004](tasks/TASK-0004-challenges-and-feedback-services.md) | `TASK-0001` | `ChallengeService.swift`, `FeedbackService.swift`, `ChallengeAndFeedbackTests.swift` | `completed` |
+| [TASK-0005](tasks/TASK-0005-reporting-coaching-and-headless-cli.md) | `TASK-0002..0004` | `ReportAndExportService.swift`, `LocalCoachingService.swift`, `PTTContainer.swift`, `ptt-cli/**` | `completed` |
 | [TASK-0006](tasks/TASK-0006-macos-dual-surface-app.md) | `TASK-0005` | `Sources/PTTMacApp/**`, `Tests/PTTMacAppTests/**` | `ready_for_dispatch` |
 
 ---
 
 ## Upcoming Lifecycle Stages
 
-- **Phase 6 (`apps/macos-swiftui/` Core + `ptt-cli` — `TASK-0001..0005`):** Implement native Swift domain & SQLite engine and turn `tests/sdet-contract/` `GREEN`.
-- **Phase 7 (`apps/macos-swiftui/` macOS UI — `TASK-0006`):** Native desktop + menu-bar UI, charts, side-by-side export preview, and notifications.
+- **Phase 7 (`apps/macos-swiftui/` macOS UI — `TASK-0006`):** Native desktop + menu-bar UI (`MenuBarExtra` + global hotkey quick-capture popover, Swift Charts analytics, reflection check-ins, side-by-side redaction export preview, opt-in notifications, and VoiceOver/Keyboard compliance).

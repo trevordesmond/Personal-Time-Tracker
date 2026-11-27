@@ -40,6 +40,7 @@ Use annotated `demo/*` tags to launch a clean demo branch or Git worktree at a s
 | `demo/stage-04-architecture-approved` | Approved `SRQ`s, `ADR-002..005`, `ARC-PTT-CORE-001`, 8 Stack-Agnostic `CAP`s, SDET Manifest & Gate Runner | Architecture & Gate 1b Cleared (Ready for `SYR`/`NFR` & Multi-Stack Build) |
 | `demo/stage-05-syr-nfr-contract-ready` | Complete 5-Layer Requirement Baseline (`10 BRQ`, `9 SRQ`, `8 CAP`, `11 SYR`, `6 NFR`) + Compiled 25-Spec Stack-Agnostic SDET Contract | Full Spec & Contract Frozen (Ready for `TASK-####` & Test-First `RED` SDET Suite) |
 | `demo/stage-06-sdet-red-and-task-packets` | `CHG-2026-001`, 6 Bounded `TASK-####` Packets (Parallelizable DAG), Gate 2 Verifier & Black-Box SDET Suite (`33/33` Domain `SYR` ACs, TDD `RED`) | Gate 1 & Gate 2 Passed — Pre-Code TDD `RED` Baseline (Ready for Phase 6 Implementation) |
+| `demo/stage-07-domain-and-cli-green` | Native Swift `PTTCore` + `ptt-cli` (`TASK-0001..0005` Completed) Passing `13/13` Black-Box SDET Contract Tests (`TDD GREEN`) | Domain & Headless Contract `100% GREEN` (Ready for Phase 7 macOS SwiftUI UI) |
 
 ```bash
 # Spin up an isolated branch from the Round 1 BRQ demo checkpoint:

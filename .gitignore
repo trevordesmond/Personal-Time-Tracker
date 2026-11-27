@@ -16,6 +16,7 @@ venv/
 
 # Future macOS / Swift / Xcode / Node build artifacts
 .build/
+.swiftpm/
 DerivedData/
 build/
 *.xcuserdata

@@ -4,7 +4,7 @@ task_id: TASK-0002
 change_id: CHG-2026-001
 title: "Implement Fiscal Cycle Date Math, Goal Lifecycle, Immutable Revisions & Unplanned Sub-Types"
 phase: "Phase 6 — Core Domain & Storage"
-status: ready_for_dispatch
+status: completed
 owner: "Agent Supervisor / Engineer"
 target_repo: "apps/macos-swiftui"
 depends_on_tasks:
@@ -60,5 +60,5 @@ Implement `FiscalCalendar` and `GoalService` on top of `TASK-0001`'s SQLite stor
 
 ## 3. Target Acceptance Criteria
 
-- [ ] `SYR-PTT-GOALS-FUNC-001-AC01`..`AC04`
-- [ ] `NFR-PTT-CORE-TEST-001-AC01`..`AC02`
+- [x] `SYR-PTT-GOALS-FUNC-001-AC01`..`AC04`
+- [x] `NFR-PTT-CORE-TEST-001-AC01`..`AC02`
