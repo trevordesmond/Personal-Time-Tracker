@@ -118,7 +118,7 @@ clarifications:
     social, server outages) without locking out non-engineering users.
 - id: Q-BUS-001
   category: Goal & Time Attribution Rules
-  status: open
+  status: approved
   owner: Product Owner
   linked_artifacts:
   - BRQ-PTT-GOALS-BUS-002
@@ -126,12 +126,15 @@ clarifications:
   question: Can a single logged work item contribute evidence/time to multiple goals
     simultaneously (e.g., advancing a delivery goal while also fulfilling a personal
     learning goal), and if so, how should effort totals avoid double-counting in summaries?
-  answer: null
-  why_it_matters: Determines whether goal alignment reporting measures strict 100%-partitioned
-    hours or supports primary-effort allocation plus secondary evidence tagging.
+  answer: Each logged work item is recorded against exactly one primary category so
+    category and total time accounting never double-counts effort, while its evidence
+    can link to zero, one, or multiple goals simultaneously.
+  why_it_matters: Guarantees 100%-consistent time totals across categories while allowing
+    a single deliverable to evidence both formal delivery goals and personal growth
+    goals.
 - id: Q-BUS-002
   category: Non-Goal Work Classification
-  status: open
+  status: approved
   owner: Product Owner
   linked_artifacts:
   - BRQ-PTT-GOALS-BUS-002
@@ -139,12 +142,14 @@ clarifications:
   question: Should work outside assigned goals simply be 'unlinked to any goal', or
     should PTT distinguish types of non-goal work (e.g., Keep-the-Lights-On / Operational,
     Ad-Hoc Interruptions, Mentoring / Citizenship, Administrative Overhead)?
-  answer: null
+  answer: Yes — categorize unplanned/non-goal work with optional sub-types (unlinked
+    by default for low friction, with tags such as Operational/KTLO, Mentoring/Citizenship,
+    Ad-Hoc Interruption, and Admin, plus user-customizable unplanned buckets).
   why_it_matters: Distinguishes high-value unplanned contributions (mentoring, incident
     recovery) from preventable distractions during 1:1s and year-end reviews.
 - id: Q-BUS-003
   category: Challenge Impact Quantification
-  status: open
+  status: approved
   owner: Product Owner
   linked_artifacts:
   - BRQ-PTT-CHAL-BUS-001
@@ -154,13 +159,13 @@ clarifications:
     time duration, recurrence count, and severity) in addition to qualitative context,
     so summaries can report total capacity lost to technical, educational, or communication
     headwinds?
-  answer: null
-  why_it_matters: Determines whether periodic reports can make quantitative statements
-    (e.g., hours lost to server downtime or waiting on cross-team dependencies) vs.
-    narrative lists only.
+  answer: Yes — challenges capture qualitative narrative by default and optionally
+    record blocked/lost duration, severity, and recurrence tracking.
+  why_it_matters: Enables periodic and year-end summaries to quantify capacity lost
+    to technical outages, knowledge gaps, or communication bottlenecks.
 - id: Q-BUS-004
   category: Review Cycle & Fiscal Calendar Boundaries
-  status: open
+  status: approved
   owner: Product Owner
   linked_artifacts:
   - BRQ-PTT-GOALS-BUS-001
@@ -169,12 +174,13 @@ clarifications:
   question: Must 'annual' and 'quarterly' reporting horizons support configurable fiscal
     or performance-cycle start dates (e.g., April-March) and multi-year history comparison,
     or assume standard calendar quarters/years?
-  answer: null
-  why_it_matters: Many organizations run non-calendar performance cycles; misaligning
-    quarters/year-end undermines review preparation.
+  answer: Yes — support a configurable performance/review-year start month (defaulting
+    to Jan-Dec) along with multi-year history retention and cycle-over-cycle comparison.
+  why_it_matters: Many organizations run non-calendar performance cycles; aligning
+    quarters and year-end windows ensures review summaries match actual appraisal periods.
 - id: Q-BUS-005
   category: Curated Sharing & Redaction Policy
-  status: open
+  status: approved
   owner: Product Owner
   linked_artifacts:
   - BRQ-PTT-CORE-POL-001
@@ -185,21 +191,41 @@ clarifications:
     users be able to mark specific notes, challenges (e.g., sensitive communication
     friction or personal knowledge gaps), or feedback entries as 'Private / Exclude
     from Export' while preserving aggregate time totals?
-  answer: null
+  answer: Yes — support a 'Private / Exclude from Export' flag on entries, notes,
+    challenges, and feedback so private narrative details are redacted from exported
+    summaries while aggregate time and category totals remain intact.
   why_it_matters: Reinforces psychological safety so users can keep candid personal
     reflections in the same vault used to generate polished manager-ready reports.
 - id: Q-BUS-006
   category: Educational Coaching Mechanism
-  status: open
+  status: approved
   owner: Product Owner
   linked_artifacts:
   - BRQ-PTT-CORE-BUS-001
+  - BRQ-PTT-CORE-POL-001
   - BRQ-PTT-CORE-RISK-001
   - BRQ-PTT-REPORT-BUS-001
+  - BRQ-PTT-REPORT-BUS-002
   question: At a business level, what form should the 'educational' guidance take —
     purely objective visual analytics of time/goal drift, structured periodic self-reflection
     prompts (e.g., weekly review questions), or optional local AI-assisted summarization/coaching?
-  answer: null
-  why_it_matters: Defines the core pedagogical model of PTT and sets boundaries on whether
-    any local/cloud AI summarization is in scope or strictly out of scope for v1.
+  answer: All three in v1 — objective visual drift analytics, structured periodic
+    reflection prompts, and optional local LLM summarization/coaching governed by
+    strict local-first privacy controls.
+  why_it_matters: Defines the full pedagogical model of PTT and introduces an explicit
+    architectural boundary for optional on-device/local LLM integration in v1.
+- id: Q-BUS-007
+  category: End-User Category Customization
+  status: approved
+  owner: Product Owner
+  linked_artifacts:
+  - BRQ-PTT-GOALS-BUS-002
+  - BRQ-PTT-TIMELOG-BUS-001
+  question: Can end users customize work categories and buckets beyond the shipped
+    defaults?
+  answer: Yes — ship sensible engineering-friendly and staff-general defaults (Meetings,
+    Project-Specific, Technical, Social/Community, and unplanned sub-types), while
+    allowing end users to create, rename, and organize custom category buckets.
+  why_it_matters: Ensures PTT adapts naturally to diverse engineering specialties
+    and non-engineering staff roles without rigid taxonomy lock-in.
 ```

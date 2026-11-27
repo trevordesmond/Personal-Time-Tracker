@@ -24,6 +24,7 @@ Use annotated `demo/*` tags to launch a clean demo branch or Git worktree at a s
 | Tag | Lifecycle Stage | Gate State |
 |---|---|---|
 | `demo/stage-01-brq-baseline` | Round 1 Provisional Business Requirements (`BRQ`) + 6 Open `Q-BUS-*` Clarifications | Pre-Gate 1 (Fail-Closed Hold) |
+| `demo/stage-02-brq-approved` | Gate 1 Approved Business Requirements (`BRQ`) + 14 Approved Clarifications (`Q-DOM-*`, `Q-BUS-*`) | Gate 1 Passed (Ready for `SRQ` & Architecture) |
 
 ```bash
 # Spin up an isolated branch from the Round 1 BRQ demo checkpoint:

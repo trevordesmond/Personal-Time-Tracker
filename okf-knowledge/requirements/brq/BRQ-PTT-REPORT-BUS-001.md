@@ -7,7 +7,7 @@ feature: REPORT
 type: BUS
 number: "001"
 title: "Periodic Time-Allocation & Evidence Summaries (Weekly, Monthly, Quarterly)"
-status: provisional
+status: approved
 priority: Critical
 owner: "Product Owner"
 upstream: []
@@ -21,27 +21,26 @@ linked_questions:
   - Q-BUS-006
 acceptance_criteria:
   - id: BRQ-PTT-REPORT-BUS-001-AC01
-    statement: "Users can generate and review structured summaries at weekly, monthly, and quarterly horizons."
+    statement: "Users can generate and review structured summaries at weekly, monthly, and quarterly horizons aligned to their configured performance/fiscal review calendar and compare trends across historical cycles."
   - id: BRQ-PTT-REPORT-BUS-001-AC02
-    statement: "Each periodic summary surfaces time/effort breakdown by category, goal-aligned vs. non-goal work balance, notable evidence/outcomes logged, and challenges encountered during the period."
+    statement: "Each periodic summary surfaces primary-category time totals, goal-aligned vs. categorized unplanned work balance, notable outcomes logged, and qualitative/quantified challenge impact (blocked duration, recurrence, severity)."
   - id: BRQ-PTT-REPORT-BUS-001-AC03
-    statement: "Periodic summaries highlight shifts or recurring patterns (such as rising meeting overhead, neglected goals, or repeated technical/knowledge blockers) early enough for the user to adjust course before year-end."
+    statement: "Periodic summaries pair objective visual drift analytics with structured reflection prompts and optional local LLM summarization/coaching to help users adjust time allocation early."
 ---
 
 # BRQ-PTT-REPORT-BUS-001: Periodic Time-Allocation & Evidence Summaries (Weekly, Monthly, Quarterly)
 
 ## Statement
 
-`PTT` shall generate structured weekly, monthly, and quarterly summaries of categorized time allocation, goal vs. non-goal effort, recorded work outcomes, and encountered challenges to support continuous personal time-management learning and regular check-ins.
+`PTT` shall generate structured weekly, monthly, and quarterly summaries—aligned to the user's configured performance calendar—covering primary-category time allocation, goal vs. categorized unplanned effort, outcomes, quantified challenges, guided reflection prompts, and optional local LLM synthesis.
 
 ## Rationale & Business Context
 
 Raw logs only become educational when synthesized at meaningful reflection cadences:
-- **Weekly summaries** help individuals plan the coming week, spot immediate focus fragmentation, and prepare concise updates for 1:1s or standups.
+- **Weekly summaries** help individuals plan the coming week, answer structured reflection prompts, spot immediate focus fragmentation, and prepare concise updates for 1:1s or standups.
 - **Monthly summaries** reveal emerging habits, meeting/project balance trends, and whether personal learning gaps are being addressed.
-- **Quarterly summaries** provide milestone checkpoints against annual goals, surfacing sustained unplanned workload or systemic blockers while there is still time to recalibrate expectations with management.
+- **Quarterly summaries** (aligned to fiscal or calendar quarters) provide milestone checkpoints against annual goals, quantifying sustained unplanned workload or systemic blockers while there is still time to recalibrate expectations with management.
 
 ## Traceability Links
 
-- **Approved Scope Clarifications:** [[clarification-ledger#Q-DOM-001]]
-- **Open Refinement Questions:** [[clarification-ledger#Q-BUS-002]], [[clarification-ledger#Q-BUS-003]], [[clarification-ledger#Q-BUS-004]], [[clarification-ledger#Q-BUS-006]]
+- **Approved Clarifications:** [[clarification-ledger#Q-DOM-001]], [[clarification-ledger#Q-BUS-002]], [[clarification-ledger#Q-BUS-003]], [[clarification-ledger#Q-BUS-004]], [[clarification-ledger#Q-BUS-006]]

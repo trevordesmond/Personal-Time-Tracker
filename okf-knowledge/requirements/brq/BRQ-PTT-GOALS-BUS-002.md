@@ -7,7 +7,7 @@ feature: GOALS
 type: BUS
 number: "002"
 title: "Continuous Goal-Evidence Accumulation & Unplanned Work Visibility"
-status: provisional
+status: approved
 priority: Critical
 owner: "Product Owner"
 upstream: []
@@ -17,28 +17,26 @@ linked_questions:
   - Q-DOM-004
   - Q-BUS-001
   - Q-BUS-002
+  - Q-BUS-007
 acceptance_criteria:
   - id: BRQ-PTT-GOALS-BUS-002-AC01
-    statement: "Logged work items and time records can be linked directly as incremental evidence toward one or more tracked goals over the course of the year."
+    statement: "Each logged work item can link as incremental evidence toward zero, one, or multiple goals simultaneously (such as advancing a project delivery goal while also evidencing a personal learning goal) without double-counting total logged effort."
   - id: BRQ-PTT-GOALS-BUS-002-AC02
-    statement: "Work performed outside assigned goals is explicitly captured, surfaced, and quantified rather than omitted or forced into unrelated goal buckets."
+    statement: "Work performed outside assigned goals is explicitly surfaced and can be classified across unplanned work sub-types (such as Operational/Keep-the-Lights-On, Mentoring/Citizenship, Ad-Hoc Interruption, and Administrative Overhead, plus user-customizable unplanned buckets) while remaining optional during quick capture."
   - id: BRQ-PTT-GOALS-BUS-002-AC03
-    statement: "Users can compare the proportion and nature of goal-aligned work against non-goal work across any review period to identify scope drift or invisible workload."
+    statement: "Users can compare the proportion and composition of goal-aligned work against categorized unplanned/non-goal work across any review period to distinguish high-value unplanned contributions from preventable distractions."
 ---
 
 # BRQ-PTT-GOALS-BUS-002: Continuous Goal-Evidence Accumulation & Unplanned Work Visibility
 
 ## Statement
 
-`PTT` shall allow day-to-day work records and evidence to build up incrementally against tracked goals while explicitly surfacing and quantifying work completed outside assigned goals.
+`PTT` shall allow day-to-day work records and evidence to link toward one or multiple tracked goals without double-counting effort, while explicitly surfacing, quantifying, and categorizing work completed outside assigned goals.
 
 ## Rationale & Business Context
 
-A major pain point in goal-driven environments is **invisible or unplanned work**: production support, unscheduled stakeholder requests, mentoring, code reviews, interviewing, community/social contributions, and urgent firefighting. When a significant share of a person's week goes to work outside their formal annual goals, two things need to happen:
-1. The individual learns early that non-goal commitments are crowding out formal goals (enabling proactive time management or goal renegotiation with management).
-2. Unplanned contributions are preserved as concrete, defensible evidence of value delivered rather than appearing as a mysterious shortfall on assigned goals.
+A major pain point in goal-driven environments is **invisible or unplanned work**: production support, unscheduled stakeholder requests, mentoring, code reviews, interviewing, community/social contributions, and urgent firefighting. Simultaneously, a single piece of work often advances both an assigned delivery objective and a personal growth goal. By separating **single-primary-category time accounting** from **multi-goal evidence linking**—and allowing unplanned work to be categorized into meaningful buckets—individuals spot scope drift early and retain defensible evidence of both goal and non-goal value delivered.
 
 ## Traceability Links
 
-- **Approved Scope Clarifications:** [[clarification-ledger#Q-DOM-004]]
-- **Open Refinement Questions:** [[clarification-ledger#Q-BUS-001]], [[clarification-ledger#Q-BUS-002]]
+- **Approved Clarifications:** [[clarification-ledger#Q-DOM-004]], [[clarification-ledger#Q-BUS-001]], [[clarification-ledger#Q-BUS-002]], [[clarification-ledger#Q-BUS-007]]

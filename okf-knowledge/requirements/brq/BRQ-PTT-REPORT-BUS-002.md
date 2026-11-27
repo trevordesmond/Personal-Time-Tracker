@@ -7,7 +7,7 @@ feature: REPORT
 type: BUS
 number: "002"
 title: "Year-End Goal Alignment & Holistic Performance Evidence Synthesis"
-status: provisional
+status: approved
 priority: Critical
 owner: "Product Owner"
 upstream: []
@@ -18,26 +18,26 @@ linked_questions:
   - Q-BUS-003
   - Q-BUS-004
   - Q-BUS-005
+  - Q-BUS-006
 acceptance_criteria:
   - id: BRQ-PTT-REPORT-BUS-002-AC01
-    statement: "Users can produce a comprehensive year-end alignment view mapping accumulated work evidence, effort investment, and peer/management feedback directly against each annual and evolved goal."
+    statement: "Users can produce a comprehensive year-end alignment view across their configured performance/fiscal year (and compare against prior retained cycles) mapping multi-goal work evidence, primary-category effort totals, and peer/management feedback to each annual and evolved goal."
   - id: BRQ-PTT-REPORT-BUS-002-AC02
-    statement: "The year-end synthesis explicitly accounts for non-goal/unplanned contributions and mid-year goal changes alongside formal goal attainment."
+    statement: "The year-end synthesis explicitly accounts for categorized unplanned/non-goal contributions, mid-year goal changes, and quantified/qualitative challenge impacts alongside formal goal attainment."
   - id: BRQ-PTT-REPORT-BUS-002-AC03
-    statement: "The year-end synthesis incorporates documented technical, educational, and communication challenges—and growth actions taken—so performance self-assessments are complete, balanced, and exportable."
+    statement: "Exportable year-end review packages honor 'Private / Exclude from Export' redaction flags—omitting private narrative notes, challenges, or coaching items while preserving accurate aggregate time/category totals—and support optional local LLM narrative drafting."
 ---
 
 # BRQ-PTT-REPORT-BUS-002: Year-End Goal Alignment & Holistic Performance Evidence Synthesis
 
 ## Statement
 
-`PTT` shall provide a year-end goal alignment capability that synthesizes a full performance cycle's accumulated evidence, mid-year goal evolution, unplanned/non-goal contributions, peer and management feedback, category trends, and logged challenges into a cohesive, shareable review package.
+`PTT` shall provide a configurable year-end goal alignment capability—with multi-year retention, privacy-redacted export curation, and optional local LLM drafting—that synthesizes accumulated multi-goal evidence, mid-year goal evolution, categorized unplanned contributions, peer/management feedback, category totals, and quantified challenges into a cohesive review package.
 
 ## Rationale & Business Context
 
-Annual performance and career development conversations are highest-leverage when backed by structured, year-long evidence rather than last-minute recollection. By connecting every assigned and evolved goal to concrete deliverables, quantifying unplanned work that competed for capacity, incorporating peer/manager feedback, and framing headwinds/growth areas constructively, `PTT` turns year-end review preparation from a stressful multi-day reconstruction exercise into a clear, evidence-backed narrative.
+Annual performance and career development conversations are highest-leverage when backed by structured, cycle-long evidence rather than last-minute recollection. Connecting every assigned and evolved goal to concrete deliverables, quantifying unplanned work and operational headwinds, respecting per-item privacy redaction while preserving aggregate hours, and optionally assisting narrative synthesis via local AI turns year-end review preparation into a clear, trustworthy process.
 
 ## Traceability Links
 
-- **Approved Scope Clarifications:** [[clarification-ledger#Q-DOM-001]]
-- **Open Refinement Questions:** [[clarification-ledger#Q-BUS-003]], [[clarification-ledger#Q-BUS-004]], [[clarification-ledger#Q-BUS-005]]
+- **Approved Clarifications:** [[clarification-ledger#Q-DOM-001]], [[clarification-ledger#Q-BUS-003]], [[clarification-ledger#Q-BUS-004]], [[clarification-ledger#Q-BUS-005]], [[clarification-ledger#Q-BUS-006]]

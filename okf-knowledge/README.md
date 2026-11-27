@@ -10,27 +10,27 @@ Per [ADR-001](adr/ADR-001-markdown-canonical-knowledge-format.md), **Markdown wi
 
 ### Governance & Architecture Decisions
 - [Controlled Nomenclature Registry](governance/nomenclature-registry.yml) — Approved product code (`PTT`), feature codes (`CORE`, `GOALS`, `TIMELOG`, `CHAL`, `FDBK`, `REPORT`), requirement layer rules, and RBAC roles.
-- [Clarification & Decision Ledger](governance/clarification-ledger.md) — Stateful registry of `approved` founding decisions (`Q-DOM-001`–`Q-DOM-007`) and `open` Round 1 business refinement questions (`Q-BUS-001`–`Q-BUS-006`).
+- [Clarification & Decision Ledger](governance/clarification-ledger.md) — Stateful registry of 14 `approved` founding & Gate 1 business decisions (`Q-DOM-001`–`Q-DOM-007`, `Q-BUS-001`–`Q-BUS-007`).
 - [ADR-001: Adopt Markdown & Nomenclature v2 as Canonical Knowledge Format](adr/ADR-001-markdown-canonical-knowledge-format.md)
 
 ---
 
-## Round 1: Business Requirements (`BRQ`) Baseline
+## Round 1: Business Requirements (`BRQ`) Baseline — `APPROVED` (Gate 1 Cleared)
 
-All Round 1 Business Requirements are currently in `provisional` status pending review and resolution of open `Q-BUS-*` refinement questions in the [Clarification Ledger](governance/clarification-ledger.md).
+All 10 Business Requirements have been refined and promoted to `approved` status with zero remaining `open` or `provisional` Gate 1 business blockers.
 
-| Requirement ID | Feature | Type | Title | Priority | Open Clarifications |
+| Requirement ID | Feature | Type | Title | Priority | Status |
 |---|---|---|---|---|---|
-| [BRQ-PTT-CORE-BUS-001](requirements/brq/BRQ-PTT-CORE-BUS-001.md) | `CORE` | `BUS` | Educational Personal Time Awareness & Sustainable Work Recording | Critical | `Q-BUS-006` |
-| [BRQ-PTT-CORE-POL-001](requirements/brq/BRQ-PTT-CORE-POL-001.md) | `CORE` | `POL` | Individual Data Ownership & Non-Surveillance Privacy Governance | Critical | `Q-BUS-005` |
-| [BRQ-PTT-CORE-RISK-001](requirements/brq/BRQ-PTT-CORE-RISK-001.md) | `CORE` | `RISK` | Mitigation of Tracking Abandonment & Performance Recency Bias | High | `Q-BUS-006` |
-| [BRQ-PTT-GOALS-BUS-001](requirements/brq/BRQ-PTT-GOALS-BUS-001.md) | `GOALS` | `BUS` | Dynamic Annual & Personal Growth Goal Lifecycle | Critical | `Q-BUS-004` |
-| [BRQ-PTT-GOALS-BUS-002](requirements/brq/BRQ-PTT-GOALS-BUS-002.md) | `GOALS` | `BUS` | Continuous Goal-Evidence Accumulation & Unplanned Work Visibility | Critical | `Q-BUS-001`, `Q-BUS-002` |
-| [BRQ-PTT-TIMELOG-BUS-001](requirements/brq/BRQ-PTT-TIMELOG-BUS-001.md) | `TIMELOG` | `BUS` | Categorized Time Allocation & Role-Adaptable Capture Granularity | Critical | `Q-BUS-001` |
-| [BRQ-PTT-CHAL-BUS-001](requirements/brq/BRQ-PTT-CHAL-BUS-001.md) | `CHAL` | `BUS` | Multi-Dimensional Challenge & Knowledge-Gap Capture for Context and Growth | High | `Q-BUS-003`, `Q-BUS-005` |
-| [BRQ-PTT-FDBK-BUS-001](requirements/brq/BRQ-PTT-FDBK-BUS-001.md) | `FDBK` | `BUS` | Manual Peer & Management Feedback Evidence Capture | Medium | `Q-BUS-005` |
-| [BRQ-PTT-REPORT-BUS-001](requirements/brq/BRQ-PTT-REPORT-BUS-001.md) | `REPORT` | `BUS` | Periodic Time-Allocation & Evidence Summaries (Weekly, Monthly, Quarterly) | Critical | `Q-BUS-002`, `Q-BUS-003`, `Q-BUS-004`, `Q-BUS-006` |
-| [BRQ-PTT-REPORT-BUS-002](requirements/brq/BRQ-PTT-REPORT-BUS-002.md) | `REPORT` | `BUS` | Year-End Goal Alignment & Holistic Performance Evidence Synthesis | Critical | `Q-BUS-003`, `Q-BUS-004`, `Q-BUS-005` |
+| [BRQ-PTT-CORE-BUS-001](requirements/brq/BRQ-PTT-CORE-BUS-001.md) | `CORE` | `BUS` | Educational Personal Time Awareness & Sustainable Work Recording | Critical | `approved` |
+| [BRQ-PTT-CORE-POL-001](requirements/brq/BRQ-PTT-CORE-POL-001.md) | `CORE` | `POL` | Individual Data Ownership & Non-Surveillance Privacy Governance | Critical | `approved` |
+| [BRQ-PTT-CORE-RISK-001](requirements/brq/BRQ-PTT-CORE-RISK-001.md) | `CORE` | `RISK` | Mitigation of Tracking Abandonment & Performance Recency Bias | High | `approved` |
+| [BRQ-PTT-GOALS-BUS-001](requirements/brq/BRQ-PTT-GOALS-BUS-001.md) | `GOALS` | `BUS` | Dynamic Annual & Personal Growth Goal Lifecycle | Critical | `approved` |
+| [BRQ-PTT-GOALS-BUS-002](requirements/brq/BRQ-PTT-GOALS-BUS-002.md) | `GOALS` | `BUS` | Continuous Goal-Evidence Accumulation & Unplanned Work Visibility | Critical | `approved` |
+| [BRQ-PTT-TIMELOG-BUS-001](requirements/brq/BRQ-PTT-TIMELOG-BUS-001.md) | `TIMELOG` | `BUS` | Categorized Time Allocation & Role-Adaptable Capture Granularity | Critical | `approved` |
+| [BRQ-PTT-CHAL-BUS-001](requirements/brq/BRQ-PTT-CHAL-BUS-001.md) | `CHAL` | `BUS` | Multi-Dimensional Challenge & Knowledge-Gap Capture for Context and Growth | High | `approved` |
+| [BRQ-PTT-FDBK-BUS-001](requirements/brq/BRQ-PTT-FDBK-BUS-001.md) | `FDBK` | `BUS` | Manual Peer & Management Feedback Evidence Capture | Medium | `approved` |
+| [BRQ-PTT-REPORT-BUS-001](requirements/brq/BRQ-PTT-REPORT-BUS-001.md) | `REPORT` | `BUS` | Periodic Time-Allocation & Evidence Summaries (Weekly, Monthly, Quarterly) | Critical | `approved` |
+| [BRQ-PTT-REPORT-BUS-002](requirements/brq/BRQ-PTT-REPORT-BUS-002.md) | `REPORT` | `BUS` | Year-End Goal Alignment & Holistic Performance Evidence Synthesis | Critical | `approved` |
 
 ---
 

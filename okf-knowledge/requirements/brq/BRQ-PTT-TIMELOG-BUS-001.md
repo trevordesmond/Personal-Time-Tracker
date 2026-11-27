@@ -7,7 +7,7 @@ feature: TIMELOG
 type: BUS
 number: "001"
 title: "Categorized Time Allocation & Role-Adaptable Capture Granularity"
-status: provisional
+status: approved
 priority: Critical
 owner: "Product Owner"
 upstream: []
@@ -17,12 +17,15 @@ linked_questions:
   - Q-DOM-005
   - Q-DOM-007
   - Q-BUS-001
+  - Q-BUS-007
 acceptance_criteria:
   - id: BRQ-PTT-TIMELOG-BUS-001-AC01
-    statement: "Users can record and classify where their time goes across high-level work categories including Meetings, Project-Specific, Technical, and Social/Community activities."
+    statement: "Every logged work item attributes its time/effort to exactly one primary category so category totals are mutually exclusive and never double-counted, even when the item links to multiple goals."
   - id: BRQ-PTT-TIMELOG-BUS-001-AC02
-    statement: "Category structures work effectively out-of-the-box for software engineers while remaining adaptable to non-engineering staff workflows."
+    statement: "Out-of-the-box primary categories cover Meetings, Project-Specific, Technical, and Social/Community activities—serving software engineers immediately while remaining role-general."
   - id: BRQ-PTT-TIMELOG-BUS-001-AC03
+    statement: "End users can customize categories by creating, renaming, and organizing custom category buckets beyond the shipped defaults."
+  - id: BRQ-PTT-TIMELOG-BUS-001-AC04
     statement: "Users can record activities at low friction by default (summary effort blocks and outcome notes) or opt into finer time and sub-category granularity according to personal preference."
 ---
 
@@ -30,13 +33,12 @@ acceptance_criteria:
 
 ## Statement
 
-`PTT` shall enable individuals to record work activities and classify where their time goes across high-level categories—such as Meetings, Project-Specific work, Technical tasks, and Social/Community items—with low-friction capture by default and optional deeper granularity tailored to engineering and general staff needs.
+`PTT` shall enable individuals to record work activities against a single primary category per entry—shipping with defaults such as Meetings, Project-Specific, Technical, and Social/Community items while supporting full end-user category customization and user-selectable capture granularity.
 
 ## Rationale & Business Context
 
-Understanding *how* time is spent requires viewing work through consistent activity lenses rather than an unstructured stream of notes. When someone feels unproductive despite working long hours, high-level category distribution reveals whether deep project/technical focus is being fragmented by meetings, context switching, or social/administrative commitments. Keeping default capture lightweight while permitting power-user granularity ensures the tool adapts to different working styles across engineering and wider staff functions.
+Understanding *how* time is spent requires viewing work through consistent, non-overlapping primary category buckets rather than an unstructured stream of notes. Assigning one primary category per logged entry ensures category time summaries always reconcile cleanly to 100% of logged effort, while user-created custom buckets and optional finer granularity let both software engineers and non-engineering staff tailor the taxonomy to their exact role.
 
 ## Traceability Links
 
-- **Approved Scope Clarifications:** [[clarification-ledger#Q-DOM-005]], [[clarification-ledger#Q-DOM-007]]
-- **Open Refinement Questions:** [[clarification-ledger#Q-BUS-001]]
+- **Approved Clarifications:** [[clarification-ledger#Q-DOM-005]], [[clarification-ledger#Q-DOM-007]], [[clarification-ledger#Q-BUS-001]], [[clarification-ledger#Q-BUS-007]]
