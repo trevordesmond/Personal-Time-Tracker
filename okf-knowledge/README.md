@@ -10,14 +10,14 @@ Per [ADR-001](adr/ADR-001-markdown-canonical-knowledge-format.md), **Markdown wi
 
 ### Governance & Architecture Decisions
 - [Controlled Nomenclature Registry](governance/nomenclature-registry.yml) — Approved product code (`PTT`), feature codes (`CORE`, `GOALS`, `TIMELOG`, `CHAL`, `FDBK`, `REPORT`), requirement layer rules, and RBAC roles.
-- [Clarification & Decision Ledger](governance/clarification-ledger.md) — Stateful registry of 14 `approved` founding & Gate 1 business decisions (`Q-DOM-001`–`Q-DOM-007`, `Q-BUS-001`–`Q-BUS-007`).
+- [Clarification & Decision Ledger](governance/clarification-ledger.md) — Stateful registry of 20 `approved` (`Q-DOM-*`, `Q-BUS-*`, `Q-SRQ-001..006`) and 6 `open` role-routed items (`Q-SRQ-007`, `Q-UIUX-001..002`, `Q-ARC-001..003`).
 - [ADR-001: Adopt Markdown & Nomenclature v2 as Canonical Knowledge Format](adr/ADR-001-markdown-canonical-knowledge-format.md)
 
 ---
 
 ## Round 1: Business Requirements (`BRQ`) Baseline — `APPROVED` (Gate 1 Cleared)
 
-All 10 Business Requirements have been refined and promoted to `approved` status with zero remaining `open` or `provisional` Gate 1 business blockers.
+All 10 Business Requirements have been refined and promoted to `approved` status with full bidirectional links to downstream `SRQ` records.
 
 | Requirement ID | Feature | Type | Title | Priority | Status |
 |---|---|---|---|---|---|
@@ -34,9 +34,25 @@ All 10 Business Requirements have been refined and promoted to `approved` status
 
 ---
 
+## Round 2: Stakeholder Requirements (`SRQ`) Bridge
+
+| Requirement ID | Feature | Type | Owner | Title | Status | Open Clarifications |
+|---|---|---|---|---|---|---|
+| [SRQ-PTT-CORE-UIUX-001](requirements/srq/SRQ-PTT-CORE-UIUX-001.md) | `CORE` | `UIUX` | UI/UX Lead | Dual-Surface macOS Experience (Menu-Bar Quick Capture & Full Workspace) with Gentle Nudges | `approved` | — |
+| [SRQ-PTT-CORE-ACC-001](requirements/srq/SRQ-PTT-CORE-ACC-001.md) | `CORE` | `ACC` | UI/UX Lead | Keyboard-First Entry & Native macOS Accessibility Support | `approved` | — |
+| [SRQ-PTT-CORE-SEC-001](requirements/srq/SRQ-PTT-CORE-SEC-001.md) | `CORE` | `SEC` | Product Owner | Transparent Local Trust Boundary & Pre-Export Redaction Assurance | `provisional` | `Q-UIUX-002` |
+| [SRQ-PTT-CORE-DATA-001](requirements/srq/SRQ-PTT-CORE-DATA-001.md) | `CORE` | `DATA` | Product Owner | Multi-Format Curated Exports & Open Multi-Year Vault Portability | `provisional` | `Q-SRQ-007`, `Q-UIUX-002` |
+| [SRQ-PTT-TIMELOG-USER-001](requirements/srq/SRQ-PTT-TIMELOG-USER-001.md) | `TIMELOG` | `USER` | Product Owner | Mixable Capture Modes, Rich Evidence Artifacts & Custom Category Management | `provisional` | `Q-SRQ-007`, `Q-UIUX-001` |
+| [SRQ-PTT-GOALS-USER-001](requirements/srq/SRQ-PTT-GOALS-USER-001.md) | `GOALS` | `USER` | Product Owner | Performance-Cycle Goal Evolution, Health Status & Categorized Unplanned Work | `approved` | — |
+| [SRQ-PTT-CHAL-USER-001](requirements/srq/SRQ-PTT-CHAL-USER-001.md) | `CHAL` | `USER` | Product Owner | Challenge & Knowledge-Gap Logging, Impact Metrics & Growth Action Conversion | `approved` | — |
+| [SRQ-PTT-FDBK-USER-001](requirements/srq/SRQ-PTT-FDBK-USER-001.md) | `FDBK` | `USER` | Product Owner | Manual Peer & Manager Feedback Entry, Evidence Attachments & Goal Linking | `approved` | — |
+| [SRQ-PTT-REPORT-USER-001](requirements/srq/SRQ-PTT-REPORT-USER-001.md) | `REPORT` | `USER` | Product Owner | Interactive Multi-Horizon Review Workspace, Reflection Prompts & Local AI Synthesis | `provisional` | `Q-UIUX-002` |
+
+---
+
 ## Upcoming Lifecycle Layers
 
-- **Stakeholder Requirements (`requirements/srq/`):** Pending Round 1 `BRQ` sign-off (`USER`, `DATA`, `UIUX`, `ACC`).
-- **Capability Requirements (`requirements/cap/`):** Pending `SRQ` elaboration (`SVC`, `DATA`, `UIUX`).
-- **System Requirements (`requirements/syr/`):** Detailed functional, data, state, and macOS UI contracts (`FUNC`, `DATA`, `STATE`, `VAL`, `UIUX`).
-- **Non-Functional Requirements (`requirements/nfr/`):** Privacy, local reliability, usability, backup/portability, and performance constraints (`PRIV`, `REL`, `USE`, `PERF`).
+- **Architecture Decisions & Views (`adr/` & `architecture/`):** Pending resolution of `Q-ARC-001`–`Q-ARC-003` (`ADR-002` macOS Stack, `ADR-003` Local Vault Persistence, `ADR-004` Local LLM Boundary, `ARC-PTT-CORE-001` C4 Views).
+- **Capability Requirements (`requirements/cap/`):** Pending Architecture elaboration (`SVC`, `DATA`, `UIUX`).
+- **System Requirements (`requirements/syr/`):** Detailed functional, data, state, and macOS Gate 1b UI contracts (`FUNC`, `DATA`, `STATE`, `VAL`, `UIUX`).
+- **Non-Functional Requirements (`requirements/nfr/`):** Privacy, local reliability, usability, backup/portability, and performance constraints (`PRIV`, `REL`, `USE`, `PERF`, `TEST`).

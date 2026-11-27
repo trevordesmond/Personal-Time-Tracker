@@ -11,7 +11,8 @@ status: approved
 priority: Critical
 owner: "Product Owner"
 upstream: []
-downstream: []
+downstream:
+  - SRQ-PTT-TIMELOG-USER-001
 constrained_by: []
 linked_questions:
   - Q-DOM-005

@@ -221,6 +221,8 @@ clarifications:
   linked_artifacts:
   - BRQ-PTT-GOALS-BUS-002
   - BRQ-PTT-TIMELOG-BUS-001
+  - SRQ-PTT-TIMELOG-USER-001
+  - SRQ-PTT-GOALS-USER-001
   question: Can end users customize work categories and buckets beyond the shipped
     defaults?
   answer: Yes — ship sensible engineering-friendly and staff-general defaults (Meetings,
@@ -228,4 +230,153 @@ clarifications:
     allowing end users to create, rename, and organize custom category buckets.
   why_it_matters: Ensures PTT adapts naturally to diverse engineering specialties
     and non-engineering staff roles without rigid taxonomy lock-in.
+- id: Q-SRQ-001
+  category: macOS Interaction Surface
+  status: approved
+  owner: Product Owner
+  linked_artifacts:
+  - SRQ-PTT-CORE-UIUX-001
+  - SRQ-PTT-CORE-ACC-001
+  question: How should users interact with Personal Time Tracker on macOS during the
+    workday?
+  answer: Dual macOS surface — a lightweight Menu Bar / global hotkey quick-capture
+    popover for fast in-the-flow logging plus a full Desktop Window for goal management,
+    analytics, reflections, and review generation.
+  why_it_matters: Minimizes context switching during deep work while providing rich
+    screen real estate for periodic reviews and goal alignment.
+- id: Q-SRQ-002
+  category: Work Evidence Artifact Types
+  status: approved
+  owner: Product Owner
+  linked_artifacts:
+  - SRQ-PTT-TIMELOG-USER-001
+  - SRQ-PTT-FDBK-USER-001
+  question: What types of evidence artifacts can users attach to logged work items
+    and feedback records?
+  answer: Markdown notes, external URLs/links (e.g., PRs, tickets, design docs), and
+    optional local file/screenshot references.
+  why_it_matters: Ensures logged accomplishments carry verifiable links and artifacts
+    for year-end reviews rather than bare text labels.
+- id: Q-SRQ-003
+  category: User-Selectable Capture Modes
+  status: approved
+  owner: Product Owner
+  linked_artifacts:
+  - SRQ-PTT-TIMELOG-USER-001
+  question: Which logging modes should be available to support low friction by default
+    alongside optional granularity?
+  answer: Three mixable modes — Quick Log (summary + rough effort block), Detailed
+    Entry (explicit time range, sub-tags, artifacts), and an optional Live Focus Timer.
+  why_it_matters: Translates configurable granularity into concrete user workflows
+    without forcing any user into a single rigid tracking style.
+- id: Q-SRQ-004
+  category: Summary Export & Data Portability Formats
+  status: approved
+  owner: Product Owner
+  linked_artifacts:
+  - SRQ-PTT-CORE-DATA-001
+  - SRQ-PTT-REPORT-USER-001
+  question: Which export and backup formats are required for sharing reviews and preserving
+    personal data?
+  answer: Markdown and direct clipboard copy (for review portals and 1:1 docs), formatted
+    PDF/HTML summary reports, and open JSON/CSV full-vault data backups.
+  why_it_matters: Covers immediate day-to-day sharing, formal appraisal documents,
+    and long-term local data portability.
+- id: Q-SRQ-005
+  category: Habit & Reflection Nudges
+  status: approved
+  owner: Product Owner
+  linked_artifacts:
+  - SRQ-PTT-CORE-UIUX-001
+  question: How should optional habit reminders or reflection nudges behave on macOS?
+  answer: Opt-in, user-scheduled gentle macOS notifications (such as an end-of-day
+    quick-log reminder or Friday weekly reflection check-in) that remain completely
+    silent when disabled.
+  why_it_matters: Supports habit building without interrupting deep focus or feeling
+    intrusive.
+- id: Q-SRQ-006
+  category: Goal Progress & Health Signals
+  status: approved
+  owner: Product Owner
+  linked_artifacts:
+  - SRQ-PTT-GOALS-USER-001
+  question: How do users track qualitative goal trajectory beyond accumulated hours
+    and evidence count?
+  answer: User-assessed goal health/status indicators (On Track, At Risk, Blocked,
+    Completed, Retired) plus optional milestones alongside linked evidence.
+  why_it_matters: High effort logged against a goal does not automatically mean the
+    goal is healthy; explicit status signals surface blocked or at-risk goals early.
+- id: Q-SRQ-007
+  category: Attachment Storage Semantics
+  status: open
+  owner: Product Owner
+  linked_artifacts:
+  - SRQ-PTT-CORE-DATA-001
+  - SRQ-PTT-TIMELOG-USER-001
+  question: When a user attaches a local file or screenshot as work/feedback evidence,
+    should PTT copy the file into an app-managed local vault directory (self-contained
+    backups, immune to ~/Downloads cleanup) or store macOS file bookmarks/paths only?
+  answer: null
+  why_it_matters: Directly impacts vault backup portability, disk usage, and broken-link
+    resilience across multi-year retention.
+- id: Q-UIUX-001
+  category: Live Timer Idle & Overlap UX
+  status: open
+  owner: UI/UX Lead
+  linked_artifacts:
+  - SRQ-PTT-TIMELOG-USER-001
+  question: When using the optional Live Focus Timer, how should PTT handle forgotten/runaway
+    timers (e.g., Mac sleep, idle away-from-keyboard, or overnight elapsed time) and
+    starting a new timer while another is active?
+  answer: null
+  why_it_matters: Runaway timers corrupt category/goal effort analytics if not caught
+    via a predictable trim/pause/auto-stop UX contract (Gate 1b).
+- id: Q-UIUX-002
+  category: Redaction Preview & Aggregate Reconciliation UX
+  status: open
+  owner: UI/UX Lead
+  linked_artifacts:
+  - SRQ-PTT-CORE-SEC-001
+  - SRQ-PTT-CORE-DATA-001
+  - SRQ-PTT-REPORT-USER-001
+  question: Before exporting or copying a summary, how should the UI preview redacted
+    ('Private / Exclude from Export') items and display aggregate hours when some
+    supporting entries under a category or goal are redacted?
+  answer: null
+  why_it_matters: Users must visually trust what leaves their vault and understand
+    why a category total exceeds the sum of visible non-private line items (Gate 1b).
+- id: Q-ARC-001
+  category: macOS Application Stack & Shell Architecture
+  status: open
+  owner: Architect
+  linked_artifacts: []
+  question: Which macOS application technology stack should PTT adopt for the dual
+    Menu-Bar + Desktop Window architecture (e.g., native Swift/SwiftUI with Swift
+    Charts vs. Tauri v2 Rust + TypeScript/React vs. Electron)?
+  answer: null
+  why_it_matters: Governs ADR-002, native macOS ergonomics (MenuBarExtra, global hotkeys,
+    PDF rendering), test harness design, and agent implementation velocity.
+- id: Q-ARC-002
+  category: Local Persistence & Vault Schema Strategy
+  status: open
+  owner: Architect
+  linked_artifacts: []
+  question: Should local persistence center on an embedded SQLite database (with deterministic
+    Markdown/JSON/CSV import-export) or a file-per-entry Markdown vault with a derived
+    SQLite query index?
+  answer: null
+  why_it_matters: Governs ADR-003, transactional safety, multi-year query speed, and
+    direct Obsidian/text-editor inspectability of user logs.
+- id: Q-ARC-003
+  category: Local LLM Provider Integration Boundary
+  status: open
+  owner: Architect
+  linked_artifacts: []
+  question: Which local LLM runtime interface(s) should v1 support under the strict
+    local-only privacy boundary (e.g., localhost Ollama / OpenAI-compatible loopback
+    API, Apple on-device Foundation Models, or a pluggable provider abstraction with
+    graceful offline no-AI mode)?
+  answer: null
+  why_it_matters: Governs ADR-004, macOS OS/hardware minimum version constraints,
+    and network egress sandboxing.
 ```

@@ -11,7 +11,8 @@ status: approved
 priority: Medium
 owner: "Product Owner"
 upstream: []
-downstream: []
+downstream:
+  - SRQ-PTT-FDBK-USER-001
 constrained_by: []
 linked_questions:
   - Q-DOM-003

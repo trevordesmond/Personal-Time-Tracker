@@ -11,7 +11,9 @@ status: approved
 priority: Critical
 owner: "Product Owner"
 upstream: []
-downstream: []
+downstream:
+  - SRQ-PTT-CORE-SEC-001
+  - SRQ-PTT-CORE-DATA-001
 constrained_by: []
 linked_questions:
   - Q-DOM-003

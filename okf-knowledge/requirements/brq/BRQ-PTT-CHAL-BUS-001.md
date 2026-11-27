@@ -11,7 +11,8 @@ status: approved
 priority: High
 owner: "Product Owner"
 upstream: []
-downstream: []
+downstream:
+  - SRQ-PTT-CHAL-USER-001
 constrained_by: []
 linked_questions:
   - Q-DOM-006
