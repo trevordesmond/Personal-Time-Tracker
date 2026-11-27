@@ -75,10 +75,6 @@ All 10 Business Requirements have been refined and promoted to `approved` status
 
 ---
 
-## Upcoming Lifecycle Layers
-
----
-
 ## Round 4: Stack-Agnostic System (`SYR`) & Non-Functional (`NFR`) Specifications — `APPROVED`
 
 ### System Requirements (`requirements/syr/`)
@@ -122,10 +118,12 @@ All 10 Business Requirements have been refined and promoted to `approved` status
 | [TASK-0003](tasks/TASK-0003-work-ledger-and-live-timer.md) | `TASK-0001` | `WorkLedgerService.swift`, `LiveTimerService.swift`, `WorkAndTimerTests.swift` | `completed` |
 | [TASK-0004](tasks/TASK-0004-challenges-and-feedback-services.md) | `TASK-0001` | `ChallengeService.swift`, `FeedbackService.swift`, `ChallengeAndFeedbackTests.swift` | `completed` |
 | [TASK-0005](tasks/TASK-0005-reporting-coaching-and-headless-cli.md) | `TASK-0002..0004` | `ReportAndExportService.swift`, `LocalCoachingService.swift`, `PTTContainer.swift`, `ptt-cli/**` | `completed` |
-| [TASK-0006](tasks/TASK-0006-macos-dual-surface-app.md) | `TASK-0005` | `Sources/PTTMacApp/**`, `Tests/PTTMacAppTests/**` | `ready_for_dispatch` |
+| [TASK-0006](tasks/TASK-0006-macos-dual-surface-app.md) | `TASK-0005` | `Sources/PTTMacApp/**`, `Tests/PTTMacAppTests/**` | `completed` |
 
 ---
 
 ## Upcoming Lifecycle Stages
 
-- **Phase 7 (`apps/macos-swiftui/` macOS UI — `TASK-0006`):** Native desktop + menu-bar UI (`MenuBarExtra` + global hotkey quick-capture popover, Swift Charts analytics, reflection check-ins, side-by-side redaction export preview, opt-in notifications, and VoiceOver/Keyboard compliance).
+- **Phase 7 (`apps/macos-swiftui/` macOS UI — `TASK-0006`):** Native desktop + menu-bar UI (`MenuBarExtra` + global hotkey quick-capture popover, Swift Charts analytics, reflection check-ins, side-by-side redaction export preview, opt-in notifications, and VoiceOver/Keyboard compliance) — **`COMPLETED` (`PTTMacApp`)**.
+- **Phase 8 *(Optional Multi-Stack Demo Track)*:** Implement a competing stack (`apps/macos-electron/` or `apps/macos-tauri/`) against the identical `sdet-requirements-manifest.json` & `tests/sdet-contract/` suite (`demo/stage-09-multistack-parity`).
+- **Phase 9 (`REL-PTT-v0.1`):** Full end-to-end traceability & drift reconciliation audit (`BRQ -> SRQ -> CAP -> SYR/NFR -> TASK -> TEST -> CODE`) and `v0.1.0` release sign-off.

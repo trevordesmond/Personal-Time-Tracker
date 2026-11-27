@@ -4,7 +4,7 @@ task_id: TASK-0006
 change_id: CHG-2026-001
 title: "Implement Native macOS SwiftUI Dual-Surface Desktop Workspace & Menu-Bar Quick Capture App"
 phase: "Phase 7 — Native macOS Presentation"
-status: ready_for_dispatch
+status: completed
 owner: "Agent Supervisor / Engineer"
 target_repo: "apps/macos-swiftui"
 depends_on_tasks:
@@ -65,8 +65,8 @@ Implement the native macOS SwiftUI desktop and menu-bar application (`PTTMacApp`
 
 ## 3. Target Acceptance Criteria
 
-- [ ] `SYR-PTT-CORE-UIUX-001-AC01`..`AC04`
-- [ ] `SYR-PTT-REPORT-UIUX-001-AC01`..`AC03`
-- [ ] `NFR-PTT-CORE-USE-001-AC01`..`AC02`
-- [ ] `NFR-PTT-CORE-ACC-001-AC01`..`AC02`
-- [ ] `NFR-PTT-CORE-PERF-001-AC01`
+- [x] `SYR-PTT-CORE-UIUX-001-AC01`..`AC04`
+- [x] `SYR-PTT-REPORT-UIUX-001-AC01`..`AC03`
+- [x] `NFR-PTT-CORE-USE-001-AC01`..`AC02`
+- [x] `NFR-PTT-CORE-ACC-001-AC01`..`AC02`
+- [x] `NFR-PTT-CORE-PERF-001-AC01`

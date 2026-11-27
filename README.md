@@ -41,8 +41,26 @@ Use annotated `demo/*` tags to launch a clean demo branch or Git worktree at a s
 | `demo/stage-05-syr-nfr-contract-ready` | Complete 5-Layer Requirement Baseline (`10 BRQ`, `9 SRQ`, `8 CAP`, `11 SYR`, `6 NFR`) + Compiled 25-Spec Stack-Agnostic SDET Contract | Full Spec & Contract Frozen (Ready for `TASK-####` & Test-First `RED` SDET Suite) |
 | `demo/stage-06-sdet-red-and-task-packets` | `CHG-2026-001`, 6 Bounded `TASK-####` Packets (Parallelizable DAG), Gate 2 Verifier & Black-Box SDET Suite (`33/33` Domain `SYR` ACs, TDD `RED`) | Gate 1 & Gate 2 Passed — Pre-Code TDD `RED` Baseline (Ready for Phase 6 Implementation) |
 | `demo/stage-07-domain-and-cli-green` | Native Swift `PTTCore` + `ptt-cli` (`TASK-0001..0005` Completed) Passing `13/13` Black-Box SDET Contract Tests (`TDD GREEN`) | Domain & Headless Contract `100% GREEN` (Ready for Phase 7 macOS SwiftUI UI) |
+| `demo/stage-08-macos-app-v0.1` | Full Native SwiftUI macOS App `PTTMacApp` (`TASK-0006` Completed: `MenuBarExtra` + Desktop Workspace, `Swift Charts`, Side-by-Side Redaction Preview & Gate 1b UI Tests) | All `6/6` Tasks Completed & Verified (`7/7` Swift Tests + `13/13` Black-Box SDET `GREEN`) |
 
 ```bash
 # Spin up an isolated branch from the Round 1 BRQ demo checkpoint:
 git switch -c demo-session demo/stage-01-brq-baseline
+```
+
+## Building, Running & Verifying (`apps/macos-swiftui/`)
+
+```bash
+# 1. Run deterministic OKF Control-Plane Gates (Nomenclature v2, Symmetry, Stack-Isolation, Gate 1 & Gate 2):
+python3 tools/pipeline_gate_runner.py
+
+# 2. Run all Swift Core + Gate 1b macOS UI State Contract Tests:
+swift test --package-path apps/macos-swiftui
+
+# 3. Build release binaries (ptt-cli & PTTMacApp) and run the independent Black-Box SDET Contract Suite:
+swift build -c release --package-path apps/macos-swiftui
+python3 tests/sdet-contract/run_sdet_contract.py --ptt-cli-bin apps/macos-swiftui/.build/release/ptt-cli
+
+# 4. Launch the Native macOS Desktop Workspace + Menu Bar Application:
+swift run --package-path apps/macos-swiftui PTTMacApp
 ```
