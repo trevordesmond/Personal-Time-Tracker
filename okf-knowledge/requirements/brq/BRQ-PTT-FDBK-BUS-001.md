@@ -1,0 +1,41 @@
+---
+document_type: requirement
+id: BRQ-PTT-FDBK-BUS-001
+layer: BRQ
+product: PTT
+feature: FDBK
+type: BUS
+number: "001"
+title: "Manual Peer & Management Feedback Evidence Capture"
+status: provisional
+priority: Medium
+owner: "Product Owner"
+upstream: []
+downstream: []
+constrained_by: []
+linked_questions:
+  - Q-DOM-003
+  - Q-BUS-005
+acceptance_criteria:
+  - id: BRQ-PTT-FDBK-BUS-001-AC01
+    statement: "Users can manually record qualitative feedback received from peers, cross-functional partners, or management alongside source attribution and date."
+  - id: BRQ-PTT-FDBK-BUS-001-AC02
+    statement: "Recorded feedback entries can be linked to relevant goals, logged work accomplishments, or personal development/knowledge-gap areas."
+  - id: BRQ-PTT-FDBK-BUS-001-AC03
+    statement: "Feedback capture operates entirely via manual user entry without requiring integration with external corporate HR, messaging, or review platforms."
+---
+
+# BRQ-PTT-FDBK-BUS-001: Manual Peer & Management Feedback Evidence Capture
+
+## Statement
+
+`PTT` shall provide dedicated capacity for individuals to manually record feedback received from peers, stakeholders, and management and associate that feedback with tracked goals, work evidence, or growth areas.
+
+## Rationale & Business Context
+
+Valuable recognition and constructive coaching often arrive informally—in 1:1 conversations, pull-request comments, chat threads, or post-project retros—and quickly get buried before quarterly or year-end evaluations. Allowing manual capture of peer and management feedback enriches self-logged work evidence with external validation and coaching signals while preserving `PTT`'s private, standalone, local-first boundary.
+
+## Traceability Links
+
+- **Approved Scope Clarifications:** [[clarification-ledger#Q-DOM-003]]
+- **Open Refinement Questions:** [[clarification-ledger#Q-BUS-005]]

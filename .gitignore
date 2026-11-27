@@ -1,0 +1,23 @@
+# macOS system files
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Obsidian per-user workspace state (keep shared vault markdown tracked)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+
+# Python / tooling caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Future macOS / Swift / Xcode / Node build artifacts
+.build/
+DerivedData/
+build/
+*.xcuserdata
+node_modules/
+dist/
