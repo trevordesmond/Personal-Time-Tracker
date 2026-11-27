@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2026-11-27T14:13:31.700300+00:00",
+  "generated_at": "2026-11-27T14:17:50.826326+00:00",
   "governing_adrs": [
     "ADR-002",
     "ADR-003",

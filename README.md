@@ -11,6 +11,7 @@
 
 All product requirements, architecture decisions, nomenclature governance, and clarification ledgers live in [okf-knowledge/README.md](okf-knowledge/README.md):
 
+- [Master Execution Plan, Phase Tracker & Session Handover Ledger](okf-knowledge/governance/execution-plan-and-handover-ledger.md) — **Read first when starting a new session or after context compaction**
 - [Vault Overview & Traceability Matrix](okf-knowledge/README.md)
 - [Controlled Nomenclature Registry (`PTT`)](okf-knowledge/governance/nomenclature-registry.yml)
 - [Clarification & Decision Ledger (`OPEN` / `PROVISIONAL` / `APPROVED`)](okf-knowledge/governance/clarification-ledger.md)

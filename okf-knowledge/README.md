@@ -9,6 +9,7 @@ Per [ADR-001](adr/ADR-001-markdown-canonical-knowledge-format.md), **Markdown wi
 ## Vault Map
 
 ### Governance & Architecture Decisions
+- [Master Execution Plan, Phase Tracker & Session Handover Ledger](governance/execution-plan-and-handover-ledger.md) — **Session bootstrap guide, anti-drift invariants, multi-phase roadmap, and append-only session handover log.**
 - [Controlled Nomenclature Registry](governance/nomenclature-registry.yml) — Approved product code (`PTT`), feature codes (`CORE`, `GOALS`, `TIMELOG`, `CHAL`, `FDBK`, `REPORT`), requirement layer rules, and RBAC roles.
 - [Clarification & Decision Ledger](governance/clarification-ledger.md) — Stateful registry of 27 `approved` decisions (`Q-DOM-*`, `Q-BUS-*`, `Q-SRQ-*`, `Q-UIUX-*`, `Q-ARC-*`) with zero unresolved blockers across `BRQ`, `SRQ`, `ADR`, and `CAP`.
 - **Architecture Decision Records (`adr/`):**

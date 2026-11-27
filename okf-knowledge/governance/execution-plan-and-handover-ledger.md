@@ -1,0 +1,148 @@
+---
+document_type: execution_plan_and_handover_ledger
+id: GOV-PTT-PLAN-001
+status: active
+current_phase: "Phase 4 — System (SYR) & Non-Functional (NFR) Specifications"
+last_updated: "2026-11-27"
+latest_demo_tag: "demo/stage-04-architecture-approved"
+owner: "Product Owner & Agent Supervisor"
+---
+
+# Personal Time Tracker (`PTT`) — Master Execution Plan, Phase Tracker & Session Handover Ledger
+
+> **Purpose:** This document is the authoritative **session-to-session continuity contract** for `Personal Time Tracker (PTT)`. Whenever a conversation approaches context-window limits or a new human/agent session starts, read this document first to restore full architectural, governance, and phase context without drift.
+
+---
+
+## 1. New Session Bootstrap Protocol (Read First After Any Context Reset)
+
+Every new session **must** execute these four steps before authoring specifications or code:
+
+1. **Inspect Current Phase & Latest Handover Entry:** Read **Section 2 (Current State Snapshot)** and the latest entry in **Section 6 (Append-Only Session Handover Ledger)** below.
+2. **Verify Git & Tag State:** Confirm `git status` and `git tag -l "demo/*"` match the recorded baseline; **never** force-move or delete published `demo/stage-*` tags.
+3. **Run the Deterministic Control-Plane Gate:**
+   ```bash
+   python3 tools/pipeline_gate_runner.py
+   ```
+   Confirm `0 errors` on Nomenclature v2, bidirectional link symmetry, and `ADR-002` stack-isolation linting before making changes.
+4. **Load Only Relevant Context:** Read [okf-knowledge/README.md](../README.md), [clarification-ledger.md](clarification-ledger.md), and the specific `ADR`/`CAP`/`SYR`/`TASK` artifacts targeted by the active phase rather than dumping the entire repository into context.
+
+---
+
+## 2. Current State Snapshot
+
+| Dimension | Current Value |
+|---|---|
+| **Active Phase** | **Phase 4:** System (`SYR`) & Non-Functional (`NFR`) Specifications *(Ready to start)* |
+| **Completed Phases** | Phase 1 (`BRQ` & Gate 1), Phase 2 (`SRQ` Bridge), Phase 3 (`ADR-002..005`, `ARC`, Gate 1b, `CAP` Layer & Gate Runner) |
+| **Latest Demo Checkpoint Tag** | `demo/stage-04-architecture-approved` (`84c936d`) |
+| **Prior Demo Checkpoint Tags** | `demo/stage-01-brq-baseline` (`c2e9858`), `demo/stage-02-brq-approved` (`c636fd6`), `demo/stage-03-srq-baseline` (`e17d500`) |
+| **Requirements Inventory** | **27 Approved Total:** `10 BRQ` (`approved`), `9 SRQ` (`approved`), `8 CAP` (`approved`), `0 SYR`, `0 NFR` |
+| **Architecture & Governance** | `5 ADRs` (`ADR-001`–`ADR-005` Accepted), `1 Architecture View` (`ARC-PTT-CORE-001`), `27/27 Clarifications Approved` (`0 open`, `0 provisional`) |
+| **Deterministic Gate Status** | `PASS` (`0` nomenclature/symmetry/stack-isolation errors; [sdet-requirements-manifest.json](../sdet-contract/sdet-requirements-manifest.json) generated) |
+| **Primary Target Implementation** | `apps/macos-swiftui/` (Native Swift & SwiftUI — implementation starts in Phase 6 after `SYR`/`NFR` & `RED` SDET suite) |
+
+---
+
+## 3. Non-Negotiable Domain & Architectural Invariants (Anti-Drift Rules)
+
+Future sessions and coding agents **must never** violate these approved invariants without a Product Owner / Architect clarification update and ADR amendment:
+
+1. **Nomenclature v2 & Bidirectional Symmetry ([ADR-001](../adr/ADR-001-markdown-canonical-knowledge-format.md)):**
+   - Format: `<PREFIX>-PTT-<FEATURE>-<TYPE>-<###>` using registered features (`CORE`, `GOALS`, `TIMELOG`, `CHAL`, `FDBK`, `REPORT`) in [nomenclature-registry.yml](nomenclature-registry.yml).
+   - Every `upstream` reference must have a matching `downstream` reference in the target file (enforced by `tools/pipeline_gate_runner.py`).
+2. **Control-Plane Multi-Stack Isolation ([ADR-002](../adr/ADR-002-target-stack-swiftui-and-multi-stack-isolation.md), `Q-ARC-004`):**
+   - Canonical requirements (`BRQ`, `SRQ`, `CAP`, `SYR`, `NFR`) **must remain 100% stack-agnostic** (zero `SwiftUI`, `MenuBarExtra`, `AppKit`, `Electron`, `React`, `Tauri` terms in requirement prose or ACs).
+   - Stack-specific code lives strictly under `apps/<stack-name>/` (`apps/macos-swiftui/` is Primary Target #1).
+3. **Single Primary Category + Multi-Goal Evidence Linking (`Q-BUS-001`, `Q-BUS-007`):**
+   - Every `WorkEntry` logs effort (`duration_minutes`) against **exactly one** primary `Category` so category and period totals never double-count effort.
+   - Each `WorkEntry` can link as evidence to **zero, one, or multiple** `Goal` records simultaneously.
+   - Shipped primary categories (`Meetings`, `Project-Specific`, `Technical`, `Social/Community`) and unplanned sub-types (`Operational/KTLO`, `Mentoring/Citizenship`, `Ad-Hoc Interruption`, `Administrative Overhead`) are customizable by end users.
+4. **Configurable Fiscal Cycles & Auditable Goal Evolution (`Q-DOM-004`, `Q-BUS-004`, `Q-SRQ-006`):**
+   - Performance cycles support any configurable start month (defaulting to January–December) and multi-year history retention.
+   - Mid-cycle goal edits append immutable `GoalRevision` snapshots; goals track qualitative health (`On Track`, `At Risk`, `Blocked`, `Completed`, `Retired`) + optional milestones.
+5. **Idle-Safe Single Active Timer (`Q-UIUX-001`):**
+   - At most one Live Focus Timer runs at a time (starting a new timer auto-stops and saves the prior one).
+   - System sleep or extended idle triggers a recovery prompt (`Keep all time`, `Trim idle time`, `Discard`).
+6. **Local Relational Vault & Managed Attachments ([ADR-003](../adr/ADR-003-local-sqlite-vault-and-managed-attachments.md), `Q-SRQ-007`):**
+   - Local vault directory holds `ptt-vault.sqlite` (`WAL` mode + `PRAGMA foreign_keys = ON`) + `attachments/` (copied files/screenshots with SHA-256 metadata) + portable `ptt-vault-backup-v1.json` / CSV / Markdown / HTML / PDF exports.
+7. **Privacy Redaction & Aggregate Reconciliation (`Q-BUS-005`, `Q-UIUX-002`):**
+   - Work entries, challenges, and feedback support `exclude_from_export`.
+   - Before export/copy, UI displays a side-by-side `Full Vault vs. Redacted Export` preview; redacted exports omit private narratives while preserving true primary-category hour totals and optionally emitting an anonymized `Private / Unlisted Work (Xh)` reconciliation row.
+8. **Local-Only Optional AI Coaching ([ADR-004](../adr/ADR-004-pluggable-local-llm-coaching-and-privacy-boundary.md), `Q-ARC-003`):**
+   - Defaults to offline deterministic mode. Optional providers are restricted to loopback `Ollama` (`127.0.0.1` / `::1`) and on-device `Apple Foundation Models` (macOS 26+). Outputs are stored strictly as non-destructive `DraftSuggestion` records.
+9. **Headless CLI & Black-Box SDET Contract ([ADR-005](../adr/ADR-005-implementation-agnostic-sdet-contract-and-headless-cli.md)):**
+   - Every `apps/<stack>/` implementation exposes a headless `ptt-cli --vault <dir>` contract so `tests/sdet-contract/` can verify any stack identically against `sdet-requirements-manifest.json`.
+
+---
+
+## 4. End-to-End Multi-Phase Execution Plan
+
+| Phase | Scope & Key Deliverables | Primary RBAC Roles | Demo Tag Checkpoint | Status |
+|---|---|---|---|---|
+| **Phase 1** | **Round 1 Business Requirements (`BRQ`) & Gate 1:** Author 10 `BRQ`s, Nomenclature Registry, `ADR-001`, resolve `Q-DOM-001..007` & `Q-BUS-001..007`. | Product Owner | `demo/stage-01-brq-baseline`<br>`demo/stage-02-brq-approved` | **DONE** |
+| **Phase 2** | **Round 2 Stakeholder Requirements (`SRQ`):** Author 9 `SRQ`s wired to `BRQ`s; route multi-role clarifications (`Q-SRQ-007`, `Q-UIUX-*`, `Q-ARC-*`). | Product Owner, UI/UX Lead | `demo/stage-03-srq-baseline` | **DONE** |
+| **Phase 3** | **Architecture, Gate 1b & Capability (`CAP`) Layer:** Resolve multi-role questions; author `ADR-002..005`, `ARC-PTT-CORE-001`, 8 stack-agnostic `CAP`s, and `tools/pipeline_gate_runner.py`. | Architect, UI/UX Lead | `demo/stage-04-architecture-approved` | **DONE** |
+| **Phase 4** | **System (`SYR`) & Non-Functional (`NFR`) Specifications:** Author stack-agnostic `SYR`s (SQLite/JSON schemas, `ptt-cli` JSON protocol, fiscal/category/redaction math, timer & goal state machines, Gate 1b UI state contracts) and measurable `NFR`s (`PRIV`, `REL`, `PERF`, `USE`, `ACC`, `TEST`). | Architect, UI/UX Lead, SDET Lead | `demo/stage-05-syr-nfr-contract-ready` | **NEXT** |
+| **Phase 5** | **Change Control, Task Decomposition & Test-First (`RED`) SDET Suite:** Author `CHG-2026-001`, bounded `TASK-0001..N` packets (explicit read/write paths & stop conditions), and build the black-box `tests/sdet-contract/` Python/pytest harness failing `RED` until an app binary exists. | Agent Supervisor, SDET Lead | `demo/stage-06-sdet-red-and-task-packets` | Pending |
+| **Phase 6** | **Core Domain Engine & Headless CLI (`GREEN` on `apps/macos-swiftui/`):** Implement Swift package `PTTCore` + `ptt-cli` (SQLite WAL migrations, attachment store, goals/revisions, work/timer engine, challenges/feedback, fiscal reports/redaction, local LLM adapters) and pass 100% of `tests/sdet-contract/`. | Agent Supervisor / Engineer, SDET Lead | `demo/stage-07-domain-and-cli-green` | Pending |
+| **Phase 7** | **Native macOS Desktop & Menu-Bar App (`apps/macos-swiftui/`):** Build SwiftUI `MenuBarExtra` + global hotkey popover, full Desktop Window workspace, Swift Charts analytics, reflection check-ins, side-by-side redaction preview, Markdown/HTML/PDF export, opt-in notifications, and UI/accessibility tests. | Agent Supervisor / Engineer, UI/UX Lead | `demo/stage-08-macos-app-v0.1` | Pending |
+| **Phase 8** | *(Optional Demo Track)* **Multi-Stack Parity Proof (`apps/macos-electron/` or `apps/macos-tauri/`):** Implement a competing stack from the identical `CAP`/`SYR`/`NFR` control plane, pass the same `tests/sdet-contract/` suite, and demonstrate cross-stack vault portability. | Multi-Role Demo Teams | `demo/stage-09-multistack-parity` | Optional |
+| **Phase 9** | **Reconciliation Audit, Packaging & Release Sign-Off (`REL-PTT-v0.1`):** Run full traceability & drift reconciliation across `BRQ -> SRQ -> CAP -> SYR/NFR -> TASK -> TEST -> CODE`, produce release evidence in `okf-knowledge/evidence/`, and sign off `v0.1.0`. | Release Authority | `v0.1.0` | Pending |
+
+---
+
+## 5. Detailed Breakdown of Next Immediate Phase (Phase 4 Checklist)
+
+When starting or continuing **Phase 4**, author the following stack-agnostic specifications and wire bidirectional links to the 8 `CAP` files:
+
+### 5.1 System Requirements (`okf-knowledge/requirements/syr/`)
+1. `SYR-PTT-CORE-DATA-001` (`DATA`) — Canonical SQLite table definitions (`performance_cycles`, `goals`, `goal_revisions`, `goal_milestones`, `categories`, `unplanned_subtypes`, `work_entries`, `goal_evidence_links`, `challenges`, `feedback_entries`, `attachments`, `reflection_checkins`, `ai_draft_suggestions`, `schema_migrations`) and `ptt-vault-backup-v1.json` interchange schema.
+2. `SYR-PTT-CORE-INT-001` (`INT`) — Headless `ptt-cli --vault <path>` JSON command/response contract (`ADR-005`) for automated multi-stack SDET execution.
+3. `SYR-PTT-CORE-INT-002` (`INT`) — `LocalCoachingProvider` adapter contract, loopback IP/host validation (`127.0.0.1` / `::1` enforcement, external host rejection), redaction-aware prompt assembly, and non-destructive draft persistence.
+4. `SYR-PTT-CORE-UIUX-001` (`UIUX`) — Gate 1b UI state contract for dual-surface synchronization (Menu Bar quick-capture <-> Desktop Window), keyboard navigation shortcuts, and opt-in notification scheduling states.
+5. `SYR-PTT-TIMELOG-FUNC-001` (`FUNC`) — Work entry validation, single-primary-category attribution invariant, custom category CRUD/archival rules, and managed attachment SHA-256 copy behavior.
+6. `SYR-PTT-TIMELOG-STATE-001` (`STATE`) — Live Focus Timer state machine (`IDLE`, `RUNNING`, `SLEEP_IDLE_RECOVERY_PENDING`, `STOPPED_SAVED`, `DISCARDED`), auto-stop-on-new-timer transition, and `Keep all` / `Trim idle` / `Discard` math.
+7. `SYR-PTT-GOALS-FUNC-001` (`FUNC`) — Fiscal cycle boundary date math (arbitrary start month `1..12`, fiscal quarter derivation), immutable `GoalRevision` snapshot creation on mid-cycle edits, multi-goal evidence linking without effort multiplication, and unplanned sub-type tagging.
+8. `SYR-PTT-CHAL-FUNC-001` (`FUNC`) — Challenge & knowledge-gap CRUD, optional impact metrics (`blocked_minutes`, `severity`, `recurrence_group`), and one-step promotion of knowledge-gap challenges into linked personal growth goals.
+9. `SYR-PTT-FDBK-FUNC-001` (`FUNC`) — Manual peer/stakeholder/manager feedback CRUD, multi-entity linking, attachment references, and `exclude_from_export` flagging.
+10. `SYR-PTT-REPORT-FUNC-001` (`FUNC`) — Deterministic weekly, monthly, quarterly, and year-end aggregation rules, historical cycle-over-cycle delta calculations, and `Full Vault` vs. `Redacted Export` reconciliation math (including optional `Private / Unlisted Work (Xh)` line item).
+11. `SYR-PTT-REPORT-UIUX-001` (`UIUX`) — Gate 1b UI state contract for the interactive review workspace, structured reflection check-ins, side-by-side redaction export preview, and `DraftSuggestion` AI badge states.
+
+### 5.2 Non-Functional Requirements (`okf-knowledge/requirements/nfr/`)
+1. `NFR-PTT-CORE-PRIV-001` (`PRIV`) — Zero unsolicited external network egress; loopback-only socket constraint for local HTTP LLM providers; verified redaction absence in exported Markdown/HTML/PDF byte streams.
+2. `NFR-PTT-CORE-REL-001` (`REL`) — SQLite `WAL` + `FULL`/`NORMAL` durability, foreign-key enforcement, atomic attachment copy-before-commit, and active timer crash/restart recovery without data loss.
+3. `NFR-PTT-CORE-PERF-001` (`PERF`) — Quick-capture ready latency (`< 150 ms`), single work-entry write latency (`< 50 ms`), and full year-end aggregation query latency (`< 500 ms` on a 5-year / 25,000-entry synthetic vault).
+4. `NFR-PTT-CORE-USE-001` (`USE`) & `NFR-PTT-CORE-ACC-001` (`ACC`) — Keyboard-only Quick Log completion in `<= 4` field stops, screen-reader label completeness, and Light/Dark/High-Contrast token compliance.
+5. `NFR-PTT-CORE-TEST-001` (`TEST`) — 100% of `SYR` and `NFR` acceptance criteria represented in `sdet-requirements-manifest.json` and executable headlessly via `ptt-cli` without GUI flakiness.
+
+---
+
+## 6. Session Handover Update Protocol
+
+Before ending a session, tagging a milestone, or handing off due to context-window growth:
+1. Run `python3 tools/pipeline_gate_runner.py` and ensure all checks pass (or explicitly document intentional `open` demo blockers if creating a Fail-Closed demo checkpoint).
+2. Update the YAML frontmatter (`current_phase`, `last_updated`, `latest_demo_tag`) and **Section 2 (Current State Snapshot)** at the top of this file.
+3. Append a new dated entry to **Section 7 (Append-Only Session Handover Log)** listing:
+   - Commits & tags created,
+   - Decisions / artifacts completed,
+   - Uncommitted work (ideally none — commit clean state before handover),
+   - Exact first step for the next session.
+
+---
+
+## 7. Append-Only Session Handover Log
+
+### Handover Entry `SH-001` — 2026-11-27 (Session 01: Project Inception through Approved Architecture & `CAP` Baseline)
+
+- **Active Roles Exercised:** Product Owner -> UI/UX Lead -> Architect
+- **Commits & Demo Tags Published to `origin` (`main`):**
+  1. `c2e9858` (`demo/stage-01-brq-baseline`) — Initialized OKF vault, `nomenclature-registry.yml` (`PTT`), `ADR-001`, 10 `provisional` `BRQ`s, and 6 `open` Gate 1 questions (`Q-BUS-001..006`).
+  2. `c636fd6` (`demo/stage-02-brq-approved`) — Resolved `Q-BUS-001..007` and promoted all 10 `BRQ`s to `approved` (Gate 1 PASS).
+  3. `e17d500` (`demo/stage-03-srq-baseline`) — Authored 9 `SRQ`s bidirectionally linked to `BRQ`s with 6 multi-role `open` questions (`Q-SRQ-007`, `Q-UIUX-001..002`, `Q-ARC-001..003`).
+  4. `84c936d` (`demo/stage-04-architecture-approved`) — Resolved all 6 multi-role questions + `Q-ARC-004` (multi-stack isolation); promoted all `SRQ`s to `approved`; authored `ADR-002`..`ADR-005`, `ARC-PTT-CORE-001`, 8 stack-agnostic `CAP`s, `tools/pipeline_gate_runner.py`, and compiled `sdet-requirements-manifest.json`.
+- **Key Decisions Locked:**
+  - Native Swift & SwiftUI (`apps/macos-swiftui/`) is Primary Stack #1, while `okf-knowledge/` remains strictly stack-agnostic (`ADR-002`) and verifies implementations via a shared SQLite/JSON vault (`ADR-003`) + headless `ptt-cli` (`ADR-005`).
+  - Optional v1 AI coaching uses pluggable local-only providers (`Ollama 127.0.0.1` + `Apple Foundation Models` on macOS 26+) with an offline deterministic default (`ADR-004`).
+- **Next Immediate Action for Next Session (`Phase 4`):**
+  - Execute **Section 5 (Phase 4 Checklist)**: author the 11 `SYR` files in `okf-knowledge/requirements/syr/` and 6 `NFR` files in `okf-knowledge/requirements/nfr/`, wire bidirectional `CAP <-> SYR` and `constrained_by` `NFR` links, re-run `python3 tools/pipeline_gate_runner.py` to compile the full `SYR`/`NFR` SDET manifest, and tag `demo/stage-05-syr-nfr-contract-ready`.
