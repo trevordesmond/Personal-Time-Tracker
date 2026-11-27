@@ -22,7 +22,10 @@ All product requirements, architecture decisions, nomenclature governance, and c
 - [Capability Requirements (`CAP`)](okf-knowledge/requirements/cap/)
 - [System Requirements (`SYR`)](okf-knowledge/requirements/syr/)
 - [Non-Functional Requirements (`NFR`)](okf-knowledge/requirements/nfr/)
+- [Change Proposals (`CHG-2026-001`)](okf-knowledge/changes/CHG-2026-001-ptt-v0.1-foundation/proposal.md)
+- [Bounded Agent Task Packets (`TASK-0001`–`TASK-0006`)](okf-knowledge/tasks/)
 - [Stack-Agnostic SDET Manifest](okf-knowledge/sdet-contract/sdet-requirements-manifest.json)
+- [Black-Box Multi-Stack SDET Contract Suite (`tests/sdet-contract/`)](tests/sdet-contract/README.md)
 - [Deterministic Gate & Multi-Stack Isolation Runner](tools/pipeline_gate_runner.py)
 
 ## Demo Lifecycle Checkpoints
@@ -36,6 +39,7 @@ Use annotated `demo/*` tags to launch a clean demo branch or Git worktree at a s
 | `demo/stage-03-srq-baseline` | Round 2 Stakeholder Requirements (`9 SRQ`s wired to `10 BRQ`s) + 6 Multi-Role Open Clarifications (`Product Owner`, `UI/UX Lead`, `Architect`) | Multi-Role Hold (`SRQ` / Gate 1b / Architecture) |
 | `demo/stage-04-architecture-approved` | Approved `SRQ`s, `ADR-002..005`, `ARC-PTT-CORE-001`, 8 Stack-Agnostic `CAP`s, SDET Manifest & Gate Runner | Architecture & Gate 1b Cleared (Ready for `SYR`/`NFR` & Multi-Stack Build) |
 | `demo/stage-05-syr-nfr-contract-ready` | Complete 5-Layer Requirement Baseline (`10 BRQ`, `9 SRQ`, `8 CAP`, `11 SYR`, `6 NFR`) + Compiled 25-Spec Stack-Agnostic SDET Contract | Full Spec & Contract Frozen (Ready for `TASK-####` & Test-First `RED` SDET Suite) |
+| `demo/stage-06-sdet-red-and-task-packets` | `CHG-2026-001`, 6 Bounded `TASK-####` Packets (Parallelizable DAG), Gate 2 Verifier & Black-Box SDET Suite (`33/33` Domain `SYR` ACs, TDD `RED`) | Gate 1 & Gate 2 Passed — Pre-Code TDD `RED` Baseline (Ready for Phase 6 Implementation) |
 
 ```bash
 # Spin up an isolated branch from the Round 1 BRQ demo checkpoint:

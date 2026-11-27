@@ -352,6 +352,135 @@ def generate_sdet_manifest(
     return manifest
 
 
+def _task_ancestors(task_id: str, tasks: dict[str, dict[str, Any]]) -> set[str]:
+    visited: set[str] = set()
+    stack = list(tasks.get(task_id, {}).get("depends_on_tasks", []))
+    while stack:
+        cur = stack.pop()
+        if cur not in visited:
+            visited.add(cur)
+            stack.extend(tasks.get(cur, {}).get("depends_on_tasks", []))
+    return visited
+
+
+def _glob_prefixes_overlap(pat_a: str, pat_b: str) -> bool:
+    norm_a = pat_a.removesuffix("/**").rstrip("/")
+    norm_b = pat_b.removesuffix("/**").rstrip("/")
+    if norm_a == norm_b:
+        return True
+    if pat_a.endswith("/**") and norm_b.startswith(norm_a + "/"):
+        return True
+    if pat_b.endswith("/**") and norm_a.startswith(norm_b + "/"):
+        return True
+    return False
+
+
+def evaluate_gate2_tasks_and_sdet(
+    reqs: dict[str, dict[str, Any]],
+    adrs: dict[str, dict[str, Any]],
+    tasks: dict[str, dict[str, Any]],
+) -> dict[str, Any]:
+    findings: list[dict[str, Any]] = []
+    required_prohibited = {"okf-knowledge/**", "tests/sdet-contract/**", "tools/**"}
+
+    for tid, task in sorted(tasks.items()):
+        for rid in task.get("linked_requirements", []):
+            if rid not in reqs:
+                findings.append(
+                    {
+                        "check": "GATE2_TASK_REQ_REF",
+                        "artifact": tid,
+                        "message": f"Unknown linked requirement '{rid}'.",
+                    }
+                )
+        for aid in task.get("linked_adrs", []):
+            if aid not in adrs:
+                findings.append(
+                    {
+                        "check": "GATE2_TASK_ADR_REF",
+                        "artifact": tid,
+                        "message": f"Unknown linked ADR '{aid}'.",
+                    }
+                )
+        for dep in task.get("depends_on_tasks", []):
+            if dep not in tasks:
+                findings.append(
+                    {
+                        "check": "GATE2_TASK_DEP_REF",
+                        "artifact": tid,
+                        "message": f"Unknown dependency task '{dep}'.",
+                    }
+                )
+        if not task.get("writable_paths"):
+            findings.append(
+                {
+                    "check": "GATE2_WRITABLE_PATHS",
+                    "artifact": tid,
+                    "message": "Task packet must declare non-empty writable_paths.",
+                }
+            )
+        prohibited = set(task.get("prohibited_paths", []))
+        missing_prohib = required_prohibited - prohibited
+        if missing_prohib:
+            findings.append(
+                {
+                    "check": "GATE2_PROHIBITED_PATHS",
+                    "artifact": tid,
+                    "message": f"Task missing required protected prohibited_paths: {sorted(missing_prohib)}.",
+                }
+            )
+
+    # Parallel task disjointness check
+    tids = sorted(tasks.keys())
+    for idx, t_a in enumerate(tids):
+        anc_a = _task_ancestors(t_a, tasks)
+        for t_b in tids[idx + 1 :]:
+            anc_b = _task_ancestors(t_b, tasks)
+            if t_a in anc_b or t_b in anc_a:
+                continue  # Sequentially ordered via dependency DAG
+            for wa in tasks[t_a].get("writable_paths", []):
+                for wb in tasks[t_b].get("writable_paths", []):
+                    if _glob_prefixes_overlap(wa, wb):
+                        findings.append(
+                            {
+                                "check": "GATE2_PARALLEL_WRITE_COLLISION",
+                                "artifact": f"{t_a}<->{t_b}",
+                                "message": f"Concurrent tasks have overlapping writable_paths: '{wa}' vs '{wb}'.",
+                            }
+                        )
+
+    # Verify SDET black-box suite AC coverage if tests/sdet-contract exists
+    sdet_coverage: dict[str, Any] = {}
+    sdet_dir = ROOT / "tests" / "sdet-contract"
+    if (sdet_dir / "run_sdet_contract.py").is_file():
+        sys.path.insert(0, str(sdet_dir))
+        import run_sdet_contract as sdet_runner  # type: ignore
+
+        sdet_coverage = sdet_runner.audit_manifest_ac_coverage()
+        if not sdet_coverage.get("passed", False):
+            findings.append(
+                {
+                    "check": "GATE2_SDET_AC_COVERAGE",
+                    "artifact": "tests/sdet-contract",
+                    "message": f"Missing domain SYR AC tests: {sdet_coverage.get('missing_domain_syr_acs')}",
+                }
+            )
+
+    passed = len(findings) == 0
+    return {
+        "gate": "GATE_2_TASK_BOUNDARIES_AND_SDET_CONTRACT",
+        "passed": passed,
+        "summary": (
+            f"PASS: {len(tasks)} bounded task packet(s) verified (disjoint parallel writes + protected control plane); "
+            f"SDET domain SYR AC coverage = {sdet_coverage.get('coverage_pct', 0)}%."
+            if passed
+            else f"FAIL-CLOSED: {len(findings)} Gate 2 violation(s) detected."
+        ),
+        "findings": findings,
+        "sdet_coverage": sdet_coverage,
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Run PTT AI-SDLC Deterministic Gate & SDET Contract Generator")
     parser.add_argument("--verify-task", help="Specific TASK-#### ID to check readiness for", default=None)
@@ -363,9 +492,14 @@ def main() -> int:
     adrs = load_adrs(OKF_DIR)
     tasks = load_tasks(OKF_DIR)
 
+    if args.verify_task and args.verify_task not in tasks:
+        print(f"ERROR: Unknown task ID '{args.verify_task}'", file=sys.stderr)
+        return 2
+
     findings = validate_nomenclature_and_links(reqs, registry)
     readiness_result = evaluate_readiness_gate(reqs, tasks, clarifications)
     generate_sdet_manifest(reqs, clarifications)
+    gate2_result = evaluate_gate2_tasks_and_sdet(reqs, adrs, tasks)
 
     q_counts = {"open": 0, "provisional": 0, "approved": 0}
     for q in clarifications:
@@ -388,6 +522,7 @@ def main() -> int:
             "findings": findings,
         },
         "readiness_gate": readiness_result,
+        "gate_2_task_and_sdet": gate2_result,
         "sdet_manifest_path": str(SDET_MANIFEST_FILE.relative_to(ROOT)),
     }
 
@@ -415,9 +550,12 @@ def main() -> int:
         print(f"  - [{f['check']}] {f['artifact']}: {f['message']}")
     print(f"[CHECK 2] Implementation-Agnostic SDET Manifest    : GENERATED -> {SDET_MANIFEST_FILE.relative_to(ROOT)}")
     print(f"[GATE  1] Readiness Gate                           : {readiness_result['summary']}")
+    print(f"[GATE  2] Task Boundaries & SDET AC Coverage       : {gate2_result['summary']}")
+    for gf in gate2_result["findings"]:
+        print(f"  - [{gf['check']}] {gf['artifact']}: {gf['message']}")
     print("=" * 80)
 
-    if findings or (args.verify_task and not readiness_result["passed"]):
+    if findings or not gate2_result["passed"] or (args.verify_task and not readiness_result["passed"]):
         return 2
     return 0
 

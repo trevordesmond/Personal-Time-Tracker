@@ -2,9 +2,9 @@
 document_type: execution_plan_and_handover_ledger
 id: GOV-PTT-PLAN-001
 status: active
-current_phase: "Phase 5 — Change Control, Bounded Agent Task Packets & Test-First (RED) SDET Suite"
+current_phase: "Phase 6 — Core Swift Domain Engine & Headless ptt-cli (Turn SDET Suite GREEN via TASK-0001..0005)"
 last_updated: "2026-11-27"
-latest_demo_tag: "demo/stage-05-syr-nfr-contract-ready"
+latest_demo_tag: "demo/stage-06-sdet-red-and-task-packets"
 owner: "Product Owner & Agent Supervisor"
 ---
 
@@ -33,14 +33,14 @@ Every new session **must** execute these four steps before authoring specificati
 
 | Dimension | Current Value |
 |---|---|
-| **Active Phase** | **Phase 5:** Change Control (`CHG-2026-001`), Bounded Agent Task Packets (`TASK-####`) & Test-First (`RED`) Black-Box SDET Suite *(Ready to start)* |
-| **Completed Phases** | Phase 1 (`BRQ` & Gate 1), Phase 2 (`SRQ` Bridge), Phase 3 (`ADR-002..005`, `ARC`, Gate 1b, `CAP` Layer), Phase 4 (`11 SYR` + `6 NFR` Stack-Agnostic Specs & Full SDET Manifest) |
-| **Latest Demo Checkpoint Tag** | `demo/stage-05-syr-nfr-contract-ready` |
-| **Prior Demo Checkpoint Tags** | `demo/stage-01-brq-baseline` (`c2e9858`), `demo/stage-02-brq-approved` (`c636fd6`), `demo/stage-03-srq-baseline` (`e17d500`), `demo/stage-04-architecture-approved` (`84c936d`), Handover Ledger (`940b3e6`) |
-| **Requirements Inventory** | **44 Approved Total:** `10 BRQ` (`approved`), `9 SRQ` (`approved`), `8 CAP` (`approved`), `11 SYR` (`approved`), `6 NFR` (`approved`) |
-| **Architecture & Governance** | `5 ADRs` (`ADR-001`–`ADR-005` Accepted), `1 Architecture View` (`ARC-PTT-CORE-001`), `27/27 Clarifications Approved` (`0 open`, `0 provisional`) |
-| **Deterministic Gate Status** | `PASS` (`0` nomenclature, `upstream`/`downstream` symmetry, `constrains`/`constrained_by` symmetry, or `ADR-002` stack-isolation errors; 25 verifiable `CAP`/`SYR`/`NFR` specs compiled into [sdet-requirements-manifest.json](../sdet-contract/sdet-requirements-manifest.json)) |
-| **Primary Target Implementation** | `apps/macos-swiftui/` (Native Swift & SwiftUI — implementation starts in Phase 6 after Phase 5 `RED` SDET suite & task packets) |
+| **Active Phase** | **Phase 6:** Core Swift Domain Engine & Headless `ptt-cli` (`TASK-0001`–`TASK-0005`) to turn `tests/sdet-contract/` **`GREEN`** *(Ready to start)* |
+| **Completed Phases** | Phase 1 (`BRQ` & Gate 1), Phase 2 (`SRQ` Bridge), Phase 3 (`ADR-002..005`, `ARC`, Gate 1b, `CAP` Layer), Phase 4 (`11 SYR` + `6 NFR`), Phase 5 (`CHG-2026-001`, `TASK-0001..0006`, Gate 2 & `RED` SDET Contract Suite) |
+| **Latest Demo Checkpoint Tag** | `demo/stage-06-sdet-red-and-task-packets` |
+| **Prior Demo Checkpoint Tags** | `demo/stage-01-brq-baseline` (`c2e9858`), `demo/stage-02-brq-approved` (`c636fd6`), `demo/stage-03-srq-baseline` (`e17d500`), `demo/stage-04-architecture-approved` (`84c936d`), `demo/stage-05-syr-nfr-contract-ready` (`ae5c0d5`) |
+| **Requirements Inventory** | **44 Approved Total:** `10 BRQ`, `9 SRQ`, `8 CAP`, `11 SYR`, `6 NFR` |
+| **Architecture, Tasks & SDET** | `5 ADRs`, `1 ARC`, `1 Change Proposal` (`CHG-2026-001`), `6 Bounded Task Packets` (`TASK-0001..0006`), `27/27 Clarifications Approved`, **Black-Box SDET Suite (`33/33` = `100%` domain `SYR` AC coverage, TDD State: `RED`)** |
+| **Deterministic Gate Status** | **Gate 1 `PASS` & Gate 2 `PASS`** (`0` nomenclature/symmetry/stack-isolation errors; `6` tasks verified with disjoint parallel `writable_paths` and protected control-plane paths) |
+| **Primary Target Implementation** | `apps/macos-swiftui/` (Native Swift & SwiftUI — `TASK-0001` ready for immediate dispatch in Phase 6) |
 
 ---
 
@@ -84,8 +84,8 @@ Future sessions and coding agents **must never** violate these approved invarian
 | **Phase 2** | **Round 2 Stakeholder Requirements (`SRQ`):** Author 9 `SRQ`s wired to `BRQ`s; route multi-role clarifications (`Q-SRQ-007`, `Q-UIUX-*`, `Q-ARC-*`). | Product Owner, UI/UX Lead | `demo/stage-03-srq-baseline` | **DONE** |
 | **Phase 3** | **Architecture, Gate 1b & Capability (`CAP`) Layer:** Resolve multi-role questions; author `ADR-002..005`, `ARC-PTT-CORE-001`, 8 stack-agnostic `CAP`s, and `tools/pipeline_gate_runner.py`. | Architect, UI/UX Lead | `demo/stage-04-architecture-approved` | **DONE** |
 | **Phase 4** | **System (`SYR`) & Non-Functional (`NFR`) Specifications:** Author stack-agnostic `SYR`s (SQLite/JSON schemas, `ptt-cli` JSON protocol, fiscal/category/redaction math, timer & goal state machines, Gate 1b UI state contracts) and measurable `NFR`s (`PRIV`, `REL`, `PERF`, `USE`, `ACC`, `TEST`). | Architect, UI/UX Lead, SDET Lead | `demo/stage-05-syr-nfr-contract-ready` | **DONE** |
-| **Phase 5** | **Change Control, Task Decomposition & Test-First (`RED`) SDET Suite:** Author `CHG-2026-001`, bounded `TASK-0001..N` packets (explicit read/write paths & stop conditions), and build the black-box `tests/sdet-contract/` Python/pytest harness failing `RED` until an app binary exists. | Agent Supervisor, SDET Lead | `demo/stage-06-sdet-red-and-task-packets` | **NEXT** |
-| **Phase 6** | **Core Domain Engine & Headless CLI (`GREEN` on `apps/macos-swiftui/`):** Implement Swift package `PTTCore` + `ptt-cli` (SQLite WAL migrations, attachment store, goals/revisions, work/timer engine, challenges/feedback, fiscal reports/redaction, local LLM adapters) and pass 100% of `tests/sdet-contract/`. | Agent Supervisor / Engineer, SDET Lead | `demo/stage-07-domain-and-cli-green` | Pending |
+| **Phase 5** | **Change Control, Task Decomposition & Test-First (`RED`) SDET Suite:** Author `CHG-2026-001`, bounded `TASK-0001..N` packets (explicit read/write paths & stop conditions), and build the black-box `tests/sdet-contract/` Python `unittest` harness failing `RED` until an app binary exists. | Agent Supervisor, SDET Lead | `demo/stage-06-sdet-red-and-task-packets` | **DONE** |
+| **Phase 6** | **Core Domain Engine & Headless CLI (`GREEN` on `apps/macos-swiftui/`):** Implement Swift package `PTTCore` + `ptt-cli` (`TASK-0001`–`TASK-0005`: SQLite WAL migrations, attachment store, goals/revisions, work/timer engine, challenges/feedback, fiscal reports/redaction, local LLM adapters) and pass 100% of `tests/sdet-contract/`. | Agent Supervisor / Engineer, SDET Lead | `demo/stage-07-domain-and-cli-green` | **NEXT** |
 | **Phase 7** | **Native macOS Desktop & Menu-Bar App (`apps/macos-swiftui/`):** Build SwiftUI `MenuBarExtra` + global hotkey popover, full Desktop Window workspace, Swift Charts analytics, reflection check-ins, side-by-side redaction preview, Markdown/HTML/PDF export, opt-in notifications, and UI/accessibility tests. | Agent Supervisor / Engineer, UI/UX Lead | `demo/stage-08-macos-app-v0.1` | Pending |
 | **Phase 8** | *(Optional Demo Track)* **Multi-Stack Parity Proof (`apps/macos-electron/` or `apps/macos-tauri/`):** Implement a competing stack from the identical `CAP`/`SYR`/`NFR` control plane, pass the same `tests/sdet-contract/` suite, and demonstrate cross-stack vault portability. | Multi-Role Demo Teams | `demo/stage-09-multistack-parity` | Optional |
 | **Phase 9** | **Reconciliation Audit, Packaging & Release Sign-Off (`REL-PTT-v0.1`):** Run full traceability & drift reconciliation across `BRQ -> SRQ -> CAP -> SYR/NFR -> TASK -> TEST -> CODE`, produce release evidence in `okf-knowledge/evidence/`, and sign off `v0.1.0`. | Release Authority | `v0.1.0` | Pending |
@@ -172,3 +172,17 @@ Before ending a session, tagging a milestone, or handing off due to context-wind
 - **Next Immediate Action (`Phase 5`):**
   1. Execute **Section 5.3 (Active Phase 5 Checklist)**: author `okf-knowledge/changes/CHG-2026-001-ptt-v0.1-foundation/proposal.md` and bounded agent task packets `TASK-0001`..`TASK-0006` in `okf-knowledge/tasks/`.
   2. Implement the stack-agnostic black-box `tests/sdet-contract/` Python `pytest` suite reading `sdet-requirements-manifest.json` and targeting `--ptt-cli-bin`, verifying `RED` failure state prior to Phase 6 implementation (`demo/stage-06-sdet-red-and-task-packets`).
+
+### Handover Entry `SH-003` — 2026-11-27 (Phase 5 Completed: `CHG-2026-001`, Bounded `TASK-0001..0006` & `RED` Black-Box SDET Suite)
+
+- **Active Roles Exercised:** Agent Supervisor -> SDET / QA Lead
+- **Artifacts Completed:**
+  1. Authored [CHG-2026-001](../changes/CHG-2026-001-ptt-v0.1-foundation/proposal.md) and **6 bounded agent task packets** (`TASK-0001`–`TASK-0006`) in `okf-knowledge/tasks/`, with `TASK-0002`, `TASK-0003`, and `TASK-0004` structured as parallelizable siblings with strictly disjoint `writable_paths` and protected `prohibited_paths` (`okf-knowledge/**`, `tests/sdet-contract/**`, `tools/**`).
+  2. Authored the zero-dependency Python 3 `unittest` **Black-Box Multi-Stack SDET Contract Suite** (`tests/sdet-contract/`):
+     - Documented exact `ptt-cli` JSON wire protocol in `tests/sdet-contract/README.md`.
+     - Implemented 5 contract test modules (`test_01`..`test_05`) covering **33 / 33 (`100%`)** of domain `SYR` acceptance criteria + 10 headless `NFR` ACs (`43` total `@verifies_ac` mappings), including SQLite WAL/FK/table inspection, SHA-256 attachment rollback safety, April–March fiscal quarter math, goal revision snapshots, single-category multi-goal zero-double-counting, live timer sleep/idle recovery with `--now` clock injection, loopback Ollama prompt redaction, external AI host `PTT-ERR-PRIVACY-ENDPOINT` blocking, zero-leak Markdown/HTML/PDF/JSON exports, and the 25,000-entry / 5-year `<500ms` year-end rollup benchmark.
+     - Verified `TDD State: RED` (`okf-knowledge/evidence/latest-sdet-report.json`) prior to any application code.
+  3. Upgraded `tools/pipeline_gate_runner.py` with **Gate 2** (`evaluate_gate2_tasks_and_sdet`), deterministically verifying task requirement/ADR links, protected control-plane paths, parallel writable-path disjointness, and 100% SDET manifest AC coverage (`PASS`).
+  4. Committed and tagged Phase 5 baseline on `main` as `demo/stage-06-sdet-red-and-task-packets` (`0` uncommitted files).
+- **Next Immediate Action (`Phase 6`):**
+  1. Execute **Phase 6** in `apps/macos-swiftui/`: implement `TASK-0001`, then `TASK-0002` + `TASK-0003` + `TASK-0004` (in parallel or sequence respecting boundaries), then `TASK-0005` (`ptt-cli`), and run `python3 tests/sdet-contract/run_sdet_contract.py --ptt-cli-bin apps/macos-swiftui/.build/release/ptt-cli` until 100% **`GREEN`**.

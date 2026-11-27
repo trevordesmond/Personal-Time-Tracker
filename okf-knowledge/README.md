@@ -110,8 +110,23 @@ All 10 Business Requirements have been refined and promoted to `approved` status
 
 ---
 
+## Round 5: Change Control, Bounded Agent Task Packets & Black-Box SDET Suite (`RED` Ready)
+
+- **Change Proposal:** [CHG-2026-001: Personal Time Tracker v0.1 Foundation](changes/CHG-2026-001-ptt-v0.1-foundation/proposal.md)
+- **Black-Box Multi-Stack SDET Suite (`33/33` = `100%` Domain `SYR` AC Coverage):** [tests/sdet-contract/README.md](../tests/sdet-contract/README.md) & [latest-sdet-report.json](evidence/latest-sdet-report.json) (`TDD State: RED` pending Phase 6 build)
+
+| Task ID | Prerequisites | Disjoint Target Scope | Status |
+|---|---|---|---|
+| [TASK-0001](tasks/TASK-0001-sqlite-vault-and-interchange.md) | None | `Package.swift`, `Models/**`, `Storage/**`, `StorageTests.swift` | `ready_for_dispatch` |
+| [TASK-0002](tasks/TASK-0002-fiscal-cycles-and-goals-engine.md) | `TASK-0001` | `FiscalCalendar.swift`, `GoalService.swift`, `GoalServiceTests.swift` | `ready_for_dispatch` |
+| [TASK-0003](tasks/TASK-0003-work-ledger-and-live-timer.md) | `TASK-0001` | `WorkLedgerService.swift`, `LiveTimerService.swift`, `WorkAndTimerTests.swift` | `ready_for_dispatch` |
+| [TASK-0004](tasks/TASK-0004-challenges-and-feedback-services.md) | `TASK-0001` | `ChallengeService.swift`, `FeedbackService.swift`, `ChallengeAndFeedbackTests.swift` | `ready_for_dispatch` |
+| [TASK-0005](tasks/TASK-0005-reporting-coaching-and-headless-cli.md) | `TASK-0002..0004` | `ReportAndExportService.swift`, `LocalCoachingService.swift`, `PTTContainer.swift`, `ptt-cli/**` | `ready_for_dispatch` |
+| [TASK-0006](tasks/TASK-0006-macos-dual-surface-app.md) | `TASK-0005` | `Sources/PTTMacApp/**`, `Tests/PTTMacAppTests/**` | `ready_for_dispatch` |
+
+---
+
 ## Upcoming Lifecycle Stages
 
-- **Phase 5 (`changes/` & `tasks/` + `tests/sdet-contract/`):** Change proposal `CHG-2026-001`, bounded `TASK-0001..N` packets, and `RED` black-box SDET contract suite.
-- **Phase 6 (`apps/macos-swiftui/` Core + `ptt-cli`):** Turn `tests/sdet-contract/` `GREEN` against the native Swift domain & SQLite engine.
-- **Phase 7 (`apps/macos-swiftui/` macOS UI):** Native desktop + menu-bar UI, charts, side-by-side export preview, and notifications.
+- **Phase 6 (`apps/macos-swiftui/` Core + `ptt-cli` — `TASK-0001..0005`):** Implement native Swift domain & SQLite engine and turn `tests/sdet-contract/` `GREEN`.
+- **Phase 7 (`apps/macos-swiftui/` macOS UI — `TASK-0006`):** Native desktop + menu-bar UI, charts, side-by-side export preview, and notifications.

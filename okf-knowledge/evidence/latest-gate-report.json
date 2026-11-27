@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-27T14:48:01.893924+00:00",
+  "timestamp": "2026-11-27T15:18:07.779872+00:00",
   "counts": {
     "requirements_total": 44,
     "by_layer": {
@@ -10,7 +10,7 @@
       "NFR": 6
     },
     "adrs": 5,
-    "tasks": 0,
+    "tasks": 6,
     "clarifications": {
       "open": 0,
       "provisional": 0,
@@ -27,6 +27,29 @@
     "summary": "PASS: All linked questions approved; control plane ready for downstream elaboration / task dispatch.",
     "blocked_requirements": [],
     "blocked_tasks": []
+  },
+  "gate_2_task_and_sdet": {
+    "gate": "GATE_2_TASK_BOUNDARIES_AND_SDET_CONTRACT",
+    "passed": true,
+    "summary": "PASS: 6 bounded task packet(s) verified (disjoint parallel writes + protected control plane); SDET domain SYR AC coverage = 100.0%.",
+    "findings": [],
+    "sdet_coverage": {
+      "required_domain_syr_acs": 33,
+      "covered_domain_syr_acs": 33,
+      "coverage_pct": 100.0,
+      "missing_domain_syr_acs": [],
+      "uiux_syr_acs_delegated_to_ui_suite": [
+        "SYR-PTT-CORE-UIUX-001-AC01",
+        "SYR-PTT-CORE-UIUX-001-AC02",
+        "SYR-PTT-CORE-UIUX-001-AC03",
+        "SYR-PTT-CORE-UIUX-001-AC04",
+        "SYR-PTT-REPORT-UIUX-001-AC01",
+        "SYR-PTT-REPORT-UIUX-001-AC02",
+        "SYR-PTT-REPORT-UIUX-001-AC03"
+      ],
+      "total_registered_ac_links": 43,
+      "passed": true
+    }
   },
   "sdet_manifest_path": "okf-knowledge/sdet-contract/sdet-requirements-manifest.json"
 }
