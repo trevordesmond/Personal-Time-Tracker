@@ -77,6 +77,41 @@ All 10 Business Requirements have been refined and promoted to `approved` status
 
 ## Upcoming Lifecycle Layers
 
-- **System Requirements (`requirements/syr/`):** Detailed stack-agnostic functional calculations, SQLite/JSON schemas, timer/goal state transitions, and Gate 1b UI state contracts (`FUNC`, `DATA`, `STATE`, `VAL`, `UIUX`).
-- **Non-Functional Requirements (`requirements/nfr/`):** Measurable privacy, crash-safe reliability, capture/query latency, accessibility, and multi-stack contract testability (`PRIV`, `REL`, `PERF`, `USE`, `ACC`, `TEST`).
-- **Bounded Agent Task Packets (`tasks/` & `changes/`):** Scoped implementation packets targeting `apps/macos-swiftui/` (and reusable for alternative stack demos).
+---
+
+## Round 4: Stack-Agnostic System (`SYR`) & Non-Functional (`NFR`) Specifications — `APPROVED`
+
+### System Requirements (`requirements/syr/`)
+
+| Requirement ID | Feature | Type | Owner | Title | Status |
+|---|---|---|---|---|---|
+| [SYR-PTT-CORE-DATA-001](requirements/syr/SYR-PTT-CORE-DATA-001.md) | `CORE` | `DATA` | Architect | Canonical SQLite Vault Schema, Seed Taxonomy & Portable JSON/CSV Interchange Contract | `approved` |
+| [SYR-PTT-CORE-INT-001](requirements/syr/SYR-PTT-CORE-INT-001.md) | `CORE` | `INT` | Architect | Headless Domain CLI Contract (`ptt-cli`) & Deterministic Error Envelope | `approved` |
+| [SYR-PTT-CORE-INT-002](requirements/syr/SYR-PTT-CORE-INT-002.md) | `CORE` | `INT` | Architect | `LocalCoachingProvider` Loopback/On-Device Enforcement, Redaction Gate & Non-Destructive Drafts | `approved` |
+| [SYR-PTT-CORE-UIUX-001](requirements/syr/SYR-PTT-CORE-UIUX-001.md) | `CORE` | `UIUX` | UI/UX Lead | Gate 1b UI State Contract for Dual-Surface Synchronization, Keyboard Capture & Notification States | `approved` |
+| [SYR-PTT-TIMELOG-FUNC-001](requirements/syr/SYR-PTT-TIMELOG-FUNC-001.md) | `TIMELOG` | `FUNC` | Architect | Single-Primary-Category Work Entry Validation, Custom Category Lifecycle & Evidence Ingestion | `approved` |
+| [SYR-PTT-TIMELOG-STATE-001](requirements/syr/SYR-PTT-TIMELOG-STATE-001.md) | `TIMELOG` | `STATE` | Architect | Live Focus Timer Singleton State Machine, Auto-Stop Handoff & Sleep/Idle Recovery | `approved` |
+| [SYR-PTT-GOALS-FUNC-001](requirements/syr/SYR-PTT-GOALS-FUNC-001.md) | `GOALS` | `FUNC` | Architect | Fiscal Cycle Date Math, Immutable Goal Revision History, Health Badges & Unplanned Classification | `approved` |
+| [SYR-PTT-CHAL-FUNC-001](requirements/syr/SYR-PTT-CHAL-FUNC-001.md) | `CHAL` | `FUNC` | Architect | Challenge & Knowledge-Gap CRUD, Optional Impact Metrics & Growth-Goal Promotion | `approved` |
+| [SYR-PTT-FDBK-FUNC-001](requirements/syr/SYR-PTT-FDBK-FUNC-001.md) | `FDBK` | `FUNC` | Architect | Manual Peer & Manager Feedback Persistence, Cross-Entity Linking & Redaction Flagging | `approved` |
+| [SYR-PTT-REPORT-FUNC-001](requirements/syr/SYR-PTT-REPORT-FUNC-001.md) | `REPORT` | `FUNC` | Architect | Multi-Horizon Aggregation Invariants, Redaction Reconciliation Math & Export Rendering | `approved` |
+| [SYR-PTT-REPORT-UIUX-001](requirements/syr/SYR-PTT-REPORT-UIUX-001.md) | `REPORT` | `UIUX` | UI/UX Lead | Gate 1b UI State Contract for Side-by-Side Redaction Preview, Reflection Check-Ins & AI Draft Badges | `approved` |
+
+### Non-Functional Requirements (`requirements/nfr/`)
+
+| Requirement ID | Feature | Type | Owner | Key Parameter Budgets | Status |
+|---|---|---|---|---|---|
+| [NFR-PTT-CORE-PRIV-001](requirements/nfr/NFR-PTT-CORE-PRIV-001.md) | `CORE` | `PRIV` | Architect | `0` non-loopback sockets; `127.0.0.0/8` & `::1/128` AI CIDR; `0` redacted substring leaks | `approved` |
+| [NFR-PTT-CORE-REL-001](requirements/nfr/NFR-PTT-CORE-REL-001.md) | `CORE` | `REL` | Architect | SQLite `WAL`, `synchronous>=NORMAL`, `foreign_keys=ON`, `0` orphan attachments, crash-safe timer | `approved` |
+| [NFR-PTT-CORE-PERF-001](requirements/nfr/NFR-PTT-CORE-PERF-001.md) | `CORE` | `PERF` | Architect | Quick-capture `<150ms` p95; write `<50ms` p95; 5-yr / 25k-entry year-end rollup `<500ms` p95 | `approved` |
+| [NFR-PTT-CORE-USE-001](requirements/nfr/NFR-PTT-CORE-USE-001.md) | `CORE` | `USE` | UI/UX Lead | `<=3` mandatory Quick Log inputs; `<=4` tab stops; explicit pre-export redaction counts | `approved` |
+| [NFR-PTT-CORE-ACC-001](requirements/nfr/NFR-PTT-CORE-ACC-001.md) | `CORE` | `ACC` | UI/UX Lead | `0` pointer-only primary actions; VoiceOver labels; `>=4.5:1` text contrast across system modes | `approved` |
+| [NFR-PTT-CORE-TEST-001](requirements/nfr/NFR-PTT-CORE-TEST-001.md) | `CORE` | `TEST` | Architect | `100%` domain `SYR` AC coverage in `tests/sdet-contract/`; deterministic `--now` clock injection | `approved` |
+
+---
+
+## Upcoming Lifecycle Stages
+
+- **Phase 5 (`changes/` & `tasks/` + `tests/sdet-contract/`):** Change proposal `CHG-2026-001`, bounded `TASK-0001..N` packets, and `RED` black-box SDET contract suite.
+- **Phase 6 (`apps/macos-swiftui/` Core + `ptt-cli`):** Turn `tests/sdet-contract/` `GREEN` against the native Swift domain & SQLite engine.
+- **Phase 7 (`apps/macos-swiftui/` macOS UI):** Native desktop + menu-bar UI, charts, side-by-side export preview, and notifications.

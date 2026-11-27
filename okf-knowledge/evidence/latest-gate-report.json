@@ -1,13 +1,13 @@
 {
-  "timestamp": "2026-11-27T14:17:50.827068+00:00",
+  "timestamp": "2026-11-27T14:48:01.893924+00:00",
   "counts": {
-    "requirements_total": 27,
+    "requirements_total": 44,
     "by_layer": {
       "BRQ": 10,
       "SRQ": 9,
       "CAP": 8,
-      "SYR": 0,
-      "NFR": 0
+      "SYR": 11,
+      "NFR": 6
     },
     "adrs": 5,
     "tasks": 0,

@@ -12,8 +12,15 @@ priority: Critical
 owner: "Architect"
 upstream:
   - SRQ-PTT-TIMELOG-USER-001
-downstream: []
-constrained_by: []
+downstream:
+  - SYR-PTT-TIMELOG-FUNC-001
+  - SYR-PTT-TIMELOG-STATE-001
+  - SYR-PTT-CORE-INT-001
+constrained_by:
+  - NFR-PTT-CORE-REL-001
+  - NFR-PTT-CORE-PERF-001
+  - NFR-PTT-CORE-USE-001
+  - NFR-PTT-CORE-TEST-001
 linked_adrs:
   - ADR-003
   - ADR-005

@@ -12,8 +12,11 @@ priority: High
 owner: "Architect"
 upstream:
   - SRQ-PTT-CHAL-USER-001
-downstream: []
-constrained_by: []
+downstream:
+  - SYR-PTT-CHAL-FUNC-001
+  - SYR-PTT-CORE-INT-001
+constrained_by:
+  - NFR-PTT-CORE-TEST-001
 linked_adrs:
   - ADR-003
   - ADR-005

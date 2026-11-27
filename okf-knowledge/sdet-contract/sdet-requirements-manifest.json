@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2026-11-27T14:17:50.826326+00:00",
+  "generated_at": "2026-11-27T14:48:01.893029+00:00",
   "governing_adrs": [
     "ADR-002",
     "ADR-003",
@@ -27,12 +27,19 @@
       "upstream": [
         "SRQ-PTT-CHAL-USER-001"
       ],
-      "downstream": [],
-      "constrained_by": [],
+      "downstream": [
+        "SYR-PTT-CHAL-FUNC-001",
+        "SYR-PTT-CORE-INT-001"
+      ],
+      "constrained_by": [
+        "NFR-PTT-CORE-TEST-001"
+      ],
+      "constrains": [],
       "linked_adrs": [
         "ADR-003",
         "ADR-005"
       ],
+      "parameters": {},
       "clarification_states": {
         "Q-DOM-006": "approved",
         "Q-BUS-003": "approved",
@@ -67,12 +74,21 @@
         "SRQ-PTT-CORE-DATA-001",
         "SRQ-PTT-CORE-SEC-001"
       ],
-      "downstream": [],
-      "constrained_by": [],
+      "downstream": [
+        "SYR-PTT-CORE-DATA-001",
+        "SYR-PTT-CORE-INT-001"
+      ],
+      "constrained_by": [
+        "NFR-PTT-CORE-PRIV-001",
+        "NFR-PTT-CORE-REL-001",
+        "NFR-PTT-CORE-TEST-001"
+      ],
+      "constrains": [],
       "linked_adrs": [
         "ADR-003",
         "ADR-005"
       ],
+      "parameters": {},
       "clarification_states": {
         "Q-SRQ-004": "approved",
         "Q-SRQ-007": "approved",
@@ -108,12 +124,19 @@
         "SRQ-PTT-CORE-SEC-001",
         "SRQ-PTT-REPORT-USER-001"
       ],
-      "downstream": [],
-      "constrained_by": [],
+      "downstream": [
+        "SYR-PTT-CORE-INT-002",
+        "SYR-PTT-REPORT-UIUX-001"
+      ],
+      "constrained_by": [
+        "NFR-PTT-CORE-PRIV-001"
+      ],
+      "constrains": [],
       "linked_adrs": [
         "ADR-004",
         "ADR-005"
       ],
+      "parameters": {},
       "clarification_states": {
         "Q-BUS-006": "approved",
         "Q-ARC-003": "approved",
@@ -148,11 +171,20 @@
         "SRQ-PTT-CORE-UIUX-001",
         "SRQ-PTT-CORE-ACC-001"
       ],
-      "downstream": [],
-      "constrained_by": [],
+      "downstream": [
+        "SYR-PTT-CORE-UIUX-001",
+        "SYR-PTT-REPORT-UIUX-001"
+      ],
+      "constrained_by": [
+        "NFR-PTT-CORE-PERF-001",
+        "NFR-PTT-CORE-USE-001",
+        "NFR-PTT-CORE-ACC-001"
+      ],
+      "constrains": [],
       "linked_adrs": [
         "ADR-002"
       ],
+      "parameters": {},
       "clarification_states": {
         "Q-SRQ-001": "approved",
         "Q-SRQ-005": "approved",
@@ -187,12 +219,19 @@
       "upstream": [
         "SRQ-PTT-FDBK-USER-001"
       ],
-      "downstream": [],
-      "constrained_by": [],
+      "downstream": [
+        "SYR-PTT-FDBK-FUNC-001",
+        "SYR-PTT-CORE-INT-001"
+      ],
+      "constrained_by": [
+        "NFR-PTT-CORE-TEST-001"
+      ],
+      "constrains": [],
       "linked_adrs": [
         "ADR-003",
         "ADR-005"
       ],
+      "parameters": {},
       "clarification_states": {
         "Q-DOM-003": "approved",
         "Q-BUS-005": "approved",
@@ -222,12 +261,19 @@
       "upstream": [
         "SRQ-PTT-GOALS-USER-001"
       ],
-      "downstream": [],
-      "constrained_by": [],
+      "downstream": [
+        "SYR-PTT-GOALS-FUNC-001",
+        "SYR-PTT-CORE-INT-001"
+      ],
+      "constrained_by": [
+        "NFR-PTT-CORE-TEST-001"
+      ],
+      "constrains": [],
       "linked_adrs": [
         "ADR-003",
         "ADR-005"
       ],
+      "parameters": {},
       "clarification_states": {
         "Q-DOM-004": "approved",
         "Q-BUS-001": "approved",
@@ -266,13 +312,23 @@
         "SRQ-PTT-CORE-DATA-001",
         "SRQ-PTT-CORE-SEC-001"
       ],
-      "downstream": [],
-      "constrained_by": [],
+      "downstream": [
+        "SYR-PTT-REPORT-FUNC-001",
+        "SYR-PTT-REPORT-UIUX-001",
+        "SYR-PTT-CORE-INT-001"
+      ],
+      "constrained_by": [
+        "NFR-PTT-CORE-PRIV-001",
+        "NFR-PTT-CORE-PERF-001",
+        "NFR-PTT-CORE-TEST-001"
+      ],
+      "constrains": [],
       "linked_adrs": [
         "ADR-003",
         "ADR-004",
         "ADR-005"
       ],
+      "parameters": {},
       "clarification_states": {
         "Q-DOM-001": "approved",
         "Q-BUS-002": "approved",
@@ -310,12 +366,23 @@
       "upstream": [
         "SRQ-PTT-TIMELOG-USER-001"
       ],
-      "downstream": [],
-      "constrained_by": [],
+      "downstream": [
+        "SYR-PTT-TIMELOG-FUNC-001",
+        "SYR-PTT-TIMELOG-STATE-001",
+        "SYR-PTT-CORE-INT-001"
+      ],
+      "constrained_by": [
+        "NFR-PTT-CORE-REL-001",
+        "NFR-PTT-CORE-PERF-001",
+        "NFR-PTT-CORE-USE-001",
+        "NFR-PTT-CORE-TEST-001"
+      ],
+      "constrains": [],
       "linked_adrs": [
         "ADR-003",
         "ADR-005"
       ],
+      "parameters": {},
       "clarification_states": {
         "Q-BUS-001": "approved",
         "Q-BUS-007": "approved",
@@ -340,6 +407,976 @@
         {
           "id": "CAP-PTT-TIMELOG-SVC-001-AC04",
           "statement": "Work entries support Markdown notes, external URL references, managed local attachments, and optional 'Private / Exclude from Export' flags."
+        }
+      ]
+    },
+    {
+      "id": "NFR-PTT-CORE-ACC-001",
+      "layer": "NFR",
+      "feature": "CORE",
+      "type": "ACC",
+      "title": "Keyboard-Only Operability, Screen-Reader Label Completeness & Appearance Contrast",
+      "status": "approved",
+      "owner": "UI/UX Lead",
+      "source_file": "okf-knowledge/requirements/nfr/NFR-PTT-CORE-ACC-001.md",
+      "upstream": [],
+      "downstream": [],
+      "constrained_by": [],
+      "constrains": [
+        "CAP-PTT-CORE-UIUX-001",
+        "SYR-PTT-CORE-UIUX-001",
+        "SYR-PTT-REPORT-UIUX-001"
+      ],
+      "linked_adrs": [
+        "ADR-002"
+      ],
+      "parameters": {
+        "min_wcag_text_contrast_ratio": 4.5,
+        "pointer_only_primary_actions_allowed": 0
+      },
+      "clarification_states": {
+        "Q-DOM-007": "approved",
+        "Q-SRQ-001": "approved"
+      },
+      "ready_for_automated_signoff": true,
+      "acceptance_criteria": [
+        {
+          "id": "NFR-PTT-CORE-ACC-001-AC01",
+          "statement": "Zero primary actions across quick capture, goal management, challenge/feedback logging, reflection prompts, and export preview require mouse/trackpad pointer interaction (0 pointer-only primary actions)."
+        },
+        {
+          "id": "NFR-PTT-CORE-ACC-001-AC02",
+          "statement": "All interactive controls expose non-empty accessibility labels/roles to macOS VoiceOver, goal health and AI draft badges pair color with explicit text/icon tokens, and text elements maintain >= 4.5:1 contrast across Light, Dark, and Increased-Contrast system appearances."
+        }
+      ]
+    },
+    {
+      "id": "NFR-PTT-CORE-PERF-001",
+      "layer": "NFR",
+      "feature": "CORE",
+      "type": "PERF",
+      "title": "Quick-Capture Responsiveness, Single-Entry Write Latency & Multi-Year Rollup Budget",
+      "status": "approved",
+      "owner": "Architect",
+      "source_file": "okf-knowledge/requirements/nfr/NFR-PTT-CORE-PERF-001.md",
+      "upstream": [],
+      "downstream": [],
+      "constrained_by": [],
+      "constrains": [
+        "CAP-PTT-CORE-UIUX-001",
+        "CAP-PTT-TIMELOG-SVC-001",
+        "CAP-PTT-REPORT-DATA-001",
+        "SYR-PTT-CORE-DATA-001",
+        "SYR-PTT-TIMELOG-FUNC-001",
+        "SYR-PTT-REPORT-FUNC-001"
+      ],
+      "linked_adrs": [
+        "ADR-002",
+        "ADR-003",
+        "ADR-005"
+      ],
+      "parameters": {
+        "quick_capture_open_p95_ms": 150,
+        "work_entry_write_p95_ms": 50,
+        "year_end_rollup_25k_entries_p95_ms": 500,
+        "synthetic_benchmark_entries": 25000,
+        "synthetic_benchmark_years": 5
+      },
+      "clarification_states": {
+        "Q-DOM-005": "approved",
+        "Q-BUS-004": "approved",
+        "Q-SRQ-001": "approved",
+        "Q-ARC-002": "approved"
+      },
+      "ready_for_automated_signoff": true,
+      "acceptance_criteria": [
+        {
+          "id": "NFR-PTT-CORE-PERF-001-AC01",
+          "statement": "Invoking the menu-bar / global-hotkey quick-capture surface renders an interactive focused input field within 150ms (p95) on Apple Silicon macOS."
+        },
+        {
+          "id": "NFR-PTT-CORE-PERF-001-AC02",
+          "statement": "Committing a single work entry (excluding multi-megabyte external file copies) completes within 50ms (p95)."
+        },
+        {
+          "id": "NFR-PTT-CORE-PERF-001-AC03",
+          "statement": "Generating a full fiscal year-end alignment summary (including category totals, multi-goal rollups, unplanned breakdown, challenges, feedback, and historical cycle deltas) against a 5-year / 25,000-entry benchmark vault completes within 500ms (p95) excluding optional LLM inference."
+        }
+      ]
+    },
+    {
+      "id": "NFR-PTT-CORE-PRIV-001",
+      "layer": "NFR",
+      "feature": "CORE",
+      "type": "PRIV",
+      "title": "Zero External Network Egress, Loopback-Only AI Boundary & Zero-Leak Export Redaction",
+      "status": "approved",
+      "owner": "Architect",
+      "source_file": "okf-knowledge/requirements/nfr/NFR-PTT-CORE-PRIV-001.md",
+      "upstream": [],
+      "downstream": [],
+      "constrained_by": [],
+      "constrains": [
+        "CAP-PTT-CORE-DATA-001",
+        "CAP-PTT-CORE-INT-001",
+        "CAP-PTT-REPORT-DATA-001",
+        "SYR-PTT-CORE-INT-002",
+        "SYR-PTT-REPORT-FUNC-001",
+        "SYR-PTT-REPORT-UIUX-001"
+      ],
+      "linked_adrs": [
+        "ADR-003",
+        "ADR-004",
+        "ADR-005"
+      ],
+      "parameters": {
+        "external_telemetry_connections_allowed": 0,
+        "allowed_ai_network_cidrs": [
+          "127.0.0.0/8",
+          "::1/128"
+        ],
+        "redacted_substring_leak_tolerance": 0
+      },
+      "clarification_states": {
+        "Q-DOM-003": "approved",
+        "Q-BUS-005": "approved",
+        "Q-BUS-006": "approved",
+        "Q-ARC-003": "approved"
+      },
+      "ready_for_automated_signoff": true,
+      "acceptance_criteria": [
+        {
+          "id": "NFR-PTT-CORE-PRIV-001-AC01",
+          "statement": "Under normal operation, backup/restore, and periodic summary generation, the application initiates 0 outbound non-loopback network connections (0 analytics, telemetry, crash-reporting, or cloud-sync endpoints)."
+        },
+        {
+          "id": "NFR-PTT-CORE-PRIV-001-AC02",
+          "statement": "When optional local HTTP LLM coaching is enabled, outbound sockets are restricted strictly to 127.0.0.0/8 or ::1/128; any configured external IP or non-loopback DNS hostname is rejected prior to connection establishment."
+        },
+        {
+          "id": "NFR-PTT-CORE-PRIV-001-AC03",
+          "statement": "Exported Markdown, HTML, PDF, and redacted JSON outputs contain 0 occurrences of title, notes_md, external_urls, source_name, or attachment filenames belonging to records marked exclude_from_export=1."
+        }
+      ]
+    },
+    {
+      "id": "NFR-PTT-CORE-REL-001",
+      "layer": "NFR",
+      "feature": "CORE",
+      "type": "REL",
+      "title": "Transactional SQLite WAL Durability, Atomic Attachment Copy & Crash-Safe Timer Recovery",
+      "status": "approved",
+      "owner": "Architect",
+      "source_file": "okf-knowledge/requirements/nfr/NFR-PTT-CORE-REL-001.md",
+      "upstream": [],
+      "downstream": [],
+      "constrained_by": [],
+      "constrains": [
+        "CAP-PTT-CORE-DATA-001",
+        "CAP-PTT-TIMELOG-SVC-001",
+        "SYR-PTT-CORE-DATA-001",
+        "SYR-PTT-TIMELOG-FUNC-001",
+        "SYR-PTT-TIMELOG-STATE-001"
+      ],
+      "linked_adrs": [
+        "ADR-003"
+      ],
+      "parameters": {
+        "sqlite_journal_mode": "WAL",
+        "sqlite_synchronous_min": "NORMAL",
+        "foreign_key_enforcement": true,
+        "orphan_attachment_tolerance_on_rollback": 0
+      },
+      "clarification_states": {
+        "Q-SRQ-007": "approved",
+        "Q-UIUX-001": "approved",
+        "Q-ARC-002": "approved"
+      },
+      "ready_for_automated_signoff": true,
+      "acceptance_criteria": [
+        {
+          "id": "NFR-PTT-CORE-REL-001-AC01",
+          "statement": "All database connections enforce PRAGMA journal_mode=WAL, PRAGMA synchronous>=NORMAL, PRAGMA busy_timeout>=5000, and PRAGMA foreign_keys=ON so concurrent menu-bar and desktop-window accesses never corrupt ptt-vault.sqlite."
+        },
+        {
+          "id": "NFR-PTT-CORE-REL-001-AC02",
+          "statement": "If attachment file copying or database validation fails mid-operation, the transaction rolls back cleanly leaving 0 partial database rows and cleaning up any uncommitted staged attachment copy."
+        },
+        {
+          "id": "NFR-PTT-CORE-REL-001-AC03",
+          "statement": "Terminating and relaunching the application process while a Live Focus Timer is in RUNNING or SLEEP_IDLE_RECOVERY_PENDING state restores the exact persisted timer start timestamp and metadata with 0 lost sessions."
+        }
+      ]
+    },
+    {
+      "id": "NFR-PTT-CORE-TEST-001",
+      "layer": "NFR",
+      "feature": "CORE",
+      "type": "TEST",
+      "title": "100% Manifest-Driven SDET Contract Traceability & Cross-Stack Behavioral Determinism",
+      "status": "approved",
+      "owner": "Architect",
+      "source_file": "okf-knowledge/requirements/nfr/NFR-PTT-CORE-TEST-001.md",
+      "upstream": [],
+      "downstream": [],
+      "constrained_by": [],
+      "constrains": [
+        "CAP-PTT-CORE-DATA-001",
+        "CAP-PTT-TIMELOG-SVC-001",
+        "CAP-PTT-GOALS-SVC-001",
+        "CAP-PTT-CHAL-SVC-001",
+        "CAP-PTT-FDBK-SVC-001",
+        "CAP-PTT-REPORT-DATA-001",
+        "SYR-PTT-CORE-INT-001",
+        "SYR-PTT-GOALS-FUNC-001",
+        "SYR-PTT-CHAL-FUNC-001",
+        "SYR-PTT-FDBK-FUNC-001"
+      ],
+      "linked_adrs": [
+        "ADR-002",
+        "ADR-005"
+      ],
+      "parameters": {
+        "required_domain_syr_ac_coverage_pct": 100,
+        "clock_injection_supported": true
+      },
+      "clarification_states": {
+        "Q-ARC-004": "approved"
+      },
+      "ready_for_automated_signoff": true,
+      "acceptance_criteria": [
+        {
+          "id": "NFR-PTT-CORE-TEST-001-AC01",
+          "statement": "100% of domain/data/interface SYR acceptance criteria in sdet-requirements-manifest.json map to automated black-box test assertions in tests/sdet-contract/ executable against any stack's ptt-cli binary via --ptt-cli-bin <path>."
+        },
+        {
+          "id": "NFR-PTT-CORE-TEST-001-AC02",
+          "statement": "ptt-cli supports deterministic timestamp/clock injection (via explicit payload timestamps or --now <ISO-8601-UTC>) so timer state transitions, sleep/idle recovery, and multi-year fiscal rollups execute reproducibly in sub-second automated test runs with zero wall-clock sleeps."
+        }
+      ]
+    },
+    {
+      "id": "NFR-PTT-CORE-USE-001",
+      "layer": "NFR",
+      "feature": "CORE",
+      "type": "USE",
+      "title": "Low-Friction Quick-Log Interaction Budget & Export Redaction Clarity",
+      "status": "approved",
+      "owner": "UI/UX Lead",
+      "source_file": "okf-knowledge/requirements/nfr/NFR-PTT-CORE-USE-001.md",
+      "upstream": [],
+      "downstream": [],
+      "constrained_by": [],
+      "constrains": [
+        "CAP-PTT-CORE-UIUX-001",
+        "CAP-PTT-TIMELOG-SVC-001",
+        "SYR-PTT-CORE-UIUX-001",
+        "SYR-PTT-REPORT-UIUX-001"
+      ],
+      "linked_adrs": [
+        "ADR-002"
+      ],
+      "parameters": {
+        "max_mandatory_quick_log_fields": 3,
+        "max_keyboard_tab_stops_to_submit": 4
+      },
+      "clarification_states": {
+        "Q-DOM-005": "approved",
+        "Q-SRQ-001": "approved",
+        "Q-UIUX-002": "approved"
+      },
+      "ready_for_automated_signoff": true,
+      "acceptance_criteria": [
+        {
+          "id": "NFR-PTT-CORE-USE-001-AC01",
+          "statement": "Submitting a default Quick Log requires at most 3 user inputs (title/summary, primary category\u2014pre-populated with smart last-used default\u2014and effort duration preset/minutes) and at most 4 keyboard tab stops from open to submit."
+        },
+        {
+          "id": "NFR-PTT-CORE-USE-001-AC02",
+          "statement": "Every export confirmation view displays explicit counts of included vs. redacted items and reconciled total hours prior to writing to clipboard or disk."
+        }
+      ]
+    },
+    {
+      "id": "SYR-PTT-CHAL-FUNC-001",
+      "layer": "SYR",
+      "feature": "CHAL",
+      "type": "FUNC",
+      "title": "Challenge & Knowledge-Gap CRUD, Optional Impact Metrics & Growth-Goal Promotion",
+      "status": "approved",
+      "owner": "Architect",
+      "source_file": "okf-knowledge/requirements/syr/SYR-PTT-CHAL-FUNC-001.md",
+      "upstream": [
+        "CAP-PTT-CHAL-SVC-001"
+      ],
+      "downstream": [],
+      "constrained_by": [
+        "NFR-PTT-CORE-TEST-001"
+      ],
+      "constrains": [],
+      "linked_adrs": [
+        "ADR-003",
+        "ADR-005"
+      ],
+      "parameters": {
+        "challenge_dimensions": [
+          "technical",
+          "educational",
+          "communication",
+          "custom"
+        ],
+        "severity_levels": [
+          "low",
+          "medium",
+          "high",
+          "critical"
+        ]
+      },
+      "clarification_states": {
+        "Q-DOM-006": "approved",
+        "Q-BUS-003": "approved",
+        "Q-BUS-005": "approved"
+      },
+      "ready_for_automated_signoff": true,
+      "acceptance_criteria": [
+        {
+          "id": "SYR-PTT-CHAL-FUNC-001-AC01",
+          "statement": "Logging a challenge requires only title, dimension ('technical' | 'educational' | 'communication' | 'custom'), and occurred_date; qualitative notes_md, blocked_minutes (>= 0), severity, recurrence_key, work_entry_id, linked goal_ids, attachments, and exclude_from_export (default 0) are optional."
+        },
+        {
+          "id": "SYR-PTT-CHAL-FUNC-001-AC02",
+          "statement": "Challenges sharing a non-null recurrence_key are grouped in periodic queries to report occurrence count and cumulative blocked_minutes across the queried date window."
+        },
+        {
+          "id": "SYR-PTT-CHAL-FUNC-001-AC03",
+          "statement": "Invoking challenge.promote-to-goal on a challenge atomically creates either a new personal_growth goal (with origin_challenge_id set to the challenge ID) or a new goal_milestone on a specified existing goal, and links the challenge in challenge_links."
+        }
+      ]
+    },
+    {
+      "id": "SYR-PTT-CORE-DATA-001",
+      "layer": "SYR",
+      "feature": "CORE",
+      "type": "DATA",
+      "title": "Canonical SQLite Vault Schema, Seed Taxonomy & Portable JSON/CSV Interchange Contract",
+      "status": "approved",
+      "owner": "Architect",
+      "source_file": "okf-knowledge/requirements/syr/SYR-PTT-CORE-DATA-001.md",
+      "upstream": [
+        "CAP-PTT-CORE-DATA-001"
+      ],
+      "downstream": [],
+      "constrained_by": [
+        "NFR-PTT-CORE-REL-001",
+        "NFR-PTT-CORE-PERF-001"
+      ],
+      "constrains": [],
+      "linked_adrs": [
+        "ADR-003",
+        "ADR-005"
+      ],
+      "parameters": {
+        "vault_db_filename": "ptt-vault.sqlite",
+        "attachments_dirname": "attachments",
+        "backup_schema_version": "ptt-vault-backup-v1",
+        "sqlite_journal_mode": "WAL",
+        "sqlite_foreign_keys": true,
+        "default_primary_categories": [
+          "Meetings",
+          "Project-Specific",
+          "Technical",
+          "Social/Community"
+        ],
+        "default_unplanned_subtypes": [
+          "Operational/KTLO",
+          "Mentoring/Citizenship",
+          "Ad-Hoc Interruption",
+          "Administrative Overhead"
+        ]
+      },
+      "clarification_states": {
+        "Q-SRQ-004": "approved",
+        "Q-SRQ-007": "approved",
+        "Q-ARC-002": "approved",
+        "Q-ARC-004": "approved"
+      },
+      "ready_for_automated_signoff": true,
+      "acceptance_criteria": [
+        {
+          "id": "SYR-PTT-CORE-DATA-001-AC01",
+          "statement": "Initializing a vault directory creates ptt-vault.sqlite with PRAGMA journal_mode=WAL and PRAGMA foreign_keys=ON, creates the attachments/ subdirectory, records migration version in schema_migrations, and seeds the 4 default primary categories and 4 default unplanned-work sub-types."
+        },
+        {
+          "id": "SYR-PTT-CORE-DATA-001-AC02",
+          "statement": "The relational schema persists performance_cycles, goals, goal_revisions, goal_milestones, categories, unplanned_subtypes, work_entries, goal_evidence_links, active_timer_state, challenges, challenge_links, feedback_entries, feedback_links, attachments, reflection_checkins, and ai_draft_suggestions with strict foreign-key constraints."
+        },
+        {
+          "id": "SYR-PTT-CORE-DATA-001-AC03",
+          "statement": "Ingesting a local file or screenshot attachment copies the binary into <vault>/attachments/<sha256_prefix16>-<sanitized_filename>, records byte size, MIME type, SHA-256 digest, and relative path in attachments, and verifies digest integrity on backup restore."
+        },
+        {
+          "id": "SYR-PTT-CORE-DATA-001-AC04",
+          "statement": "Exporting and restoring a full vault via ptt-vault-backup-v1.json (+ attachments/) round-trips 100% of canonical entities, IDs, timestamps (ISO-8601 UTC), and referential links across machines and across alternative stack implementations; tabular CSV export emits UTF-8 RFC-4180 files for work_entries, goals, challenges, and feedback_entries."
+        }
+      ]
+    },
+    {
+      "id": "SYR-PTT-CORE-INT-001",
+      "layer": "SYR",
+      "feature": "CORE",
+      "type": "INT",
+      "title": "Headless Domain CLI Contract (ptt-cli) & Deterministic Error Envelope",
+      "status": "approved",
+      "owner": "Architect",
+      "source_file": "okf-knowledge/requirements/syr/SYR-PTT-CORE-INT-001.md",
+      "upstream": [
+        "CAP-PTT-CORE-DATA-001",
+        "CAP-PTT-TIMELOG-SVC-001",
+        "CAP-PTT-GOALS-SVC-001",
+        "CAP-PTT-CHAL-SVC-001",
+        "CAP-PTT-FDBK-SVC-001",
+        "CAP-PTT-REPORT-DATA-001"
+      ],
+      "downstream": [],
+      "constrained_by": [
+        "NFR-PTT-CORE-TEST-001"
+      ],
+      "constrains": [],
+      "linked_adrs": [
+        "ADR-002",
+        "ADR-005"
+      ],
+      "parameters": {
+        "cli_binary_name": "ptt-cli",
+        "required_global_flag": "--vault",
+        "envelope_ok_field": "ok",
+        "error_codes": [
+          "PTT-ERR-VALIDATION",
+          "PTT-ERR-NOT-FOUND",
+          "PTT-ERR-CONFLICT",
+          "PTT-ERR-PRIVACY-ENDPOINT",
+          "PTT-ERR-IO"
+        ]
+      },
+      "clarification_states": {
+        "Q-ARC-004": "approved"
+      },
+      "ready_for_automated_signoff": true,
+      "acceptance_criteria": [
+        {
+          "id": "SYR-PTT-CORE-INT-001-AC01",
+          "statement": "Every application stack implementation exposes a headless executable named ptt-cli accepting --vault <vault_dir> and JSON request payloads (via --json <payload> or stdin) and writing a single UTF-8 JSON response envelope to stdout."
+        },
+        {
+          "id": "SYR-PTT-CORE-INT-001-AC02",
+          "statement": "ptt-cli implements deterministic subcommands covering vault init/backup/restore/csv-export, cycle configure/list, category create/update/archive/list, goal create/revise/milestone/list, work log/update/list, timer start/status/wake/stop, challenge log/promote-to-goal/list, feedback log/list, reflection save/get, coach configure/draft, and report generate/export."
+        },
+        {
+          "id": "SYR-PTT-CORE-INT-001-AC03",
+          "statement": "Successful commands exit with code 0 and {\"ok\": true, \"data\": ...}; invalid inputs or policy violations exit with non-zero status and {\"ok\": false, \"error\": {\"code\": \"PTT-ERR-*\", \"message\": \"...\"}} without partial database writes."
+        }
+      ]
+    },
+    {
+      "id": "SYR-PTT-CORE-INT-002",
+      "layer": "SYR",
+      "feature": "CORE",
+      "type": "INT",
+      "title": "LocalCoachingProvider Loopback/On-Device Enforcement, Redaction Gate & Non-Destructive Drafts",
+      "status": "approved",
+      "owner": "Architect",
+      "source_file": "okf-knowledge/requirements/syr/SYR-PTT-CORE-INT-002.md",
+      "upstream": [
+        "CAP-PTT-CORE-INT-001"
+      ],
+      "downstream": [],
+      "constrained_by": [
+        "NFR-PTT-CORE-PRIV-001"
+      ],
+      "constrains": [],
+      "linked_adrs": [
+        "ADR-004",
+        "ADR-005"
+      ],
+      "parameters": {
+        "default_provider_mode": "disabled",
+        "supported_provider_modes": [
+          "disabled",
+          "ollama_loopback",
+          "apple_foundation_models"
+        ],
+        "allowed_loopback_hosts": [
+          "127.0.0.1",
+          "::1",
+          "localhost"
+        ],
+        "endpoint_violation_error_code": "PTT-ERR-PRIVACY-ENDPOINT"
+      },
+      "clarification_states": {
+        "Q-DOM-003": "approved",
+        "Q-BUS-005": "approved",
+        "Q-BUS-006": "approved",
+        "Q-ARC-003": "approved"
+      },
+      "ready_for_automated_signoff": true,
+      "acceptance_criteria": [
+        {
+          "id": "SYR-PTT-CORE-INT-002-AC01",
+          "statement": "Coaching provider configuration defaults to mode='disabled'; all core logging, goal tracking, analytics, reflection prompts, and export workflows execute deterministically with zero LLM dependencies when disabled or when a local runtime is unreachable."
+        },
+        {
+          "id": "SYR-PTT-CORE-INT-002-AC02",
+          "statement": "Configuring mode='ollama_loopback' validates the target URL and rejects any host other than 127.0.0.1, ::1, or localhost (resolved strictly to loopback) with error code PTT-ERR-PRIVACY-ENDPOINT before opening any network socket."
+        },
+        {
+          "id": "SYR-PTT-CORE-INT-002-AC03",
+          "statement": "When assembling an LLM prompt for audience_scope='redacted_export', the prompt builder strips titles, notes, URLs, and narratives of all work_entries, challenges, and feedback_entries where exclude_from_export=1; items with exclude_from_export=1 are included in prompts only when the user explicitly requests audience_scope='personal_coaching'."
+        },
+        {
+          "id": "SYR-PTT-CORE-INT-002-AC04",
+          "statement": "LLM responses are persisted exclusively in ai_draft_suggestions with provider_id, model_name, and audience_scope metadata, leaving work_entries, goals, challenges, and feedback_entries byte-for-byte unchanged."
+        }
+      ]
+    },
+    {
+      "id": "SYR-PTT-CORE-UIUX-001",
+      "layer": "SYR",
+      "feature": "CORE",
+      "type": "UIUX",
+      "title": "Gate 1b UI State Contract for Dual-Surface Synchronization, Keyboard Capture & Notification States",
+      "status": "approved",
+      "owner": "UI/UX Lead",
+      "source_file": "okf-knowledge/requirements/syr/SYR-PTT-CORE-UIUX-001.md",
+      "upstream": [
+        "CAP-PTT-CORE-UIUX-001"
+      ],
+      "downstream": [],
+      "constrained_by": [
+        "NFR-PTT-CORE-USE-001",
+        "NFR-PTT-CORE-ACC-001"
+      ],
+      "constrains": [],
+      "linked_adrs": [
+        "ADR-002"
+      ],
+      "parameters": {
+        "surface_modes": [
+          "MENU_BAR_QUICK_CAPTURE",
+          "DESKTOP_WORKSPACE"
+        ],
+        "quick_capture_tabs": [
+          "QUICK_LOG",
+          "LIVE_TIMER",
+          "FAST_CHALLENGE"
+        ],
+        "notification_states": [
+          "DISABLED_SILENT",
+          "SCHEDULED_DAILY_LOG",
+          "SCHEDULED_WEEKLY_REFLECTION"
+        ]
+      },
+      "clarification_states": {
+        "Q-SRQ-001": "approved",
+        "Q-SRQ-005": "approved",
+        "Q-UIUX-001": "approved"
+      },
+      "ready_for_automated_signoff": true,
+      "acceptance_criteria": [
+        {
+          "id": "SYR-PTT-CORE-UIUX-001-AC01",
+          "statement": "Mutations committed in MENU_BAR_QUICK_CAPTURE (work log saved, live timer started/stopped, or fast challenge logged) immediately propagate to DESKTOP_WORKSPACE views backed by the same vault without requiring manual window refresh or application restart."
+        },
+        {
+          "id": "SYR-PTT-CORE-UIUX-001-AC02",
+          "statement": "MENU_BAR_QUICK_CAPTURE opens with keyboard focus placed in the summary input field and allows tabbing sequentially through primary category, duration/timer toggle, optional goal tags, and keyboard submit (Command+Return or Return) plus Escape dismissal."
+        },
+        {
+          "id": "SYR-PTT-CORE-UIUX-001-AC03",
+          "statement": "When a Live Focus Timer is in RUNNING or SLEEP_IDLE_RECOVERY_PENDING state, the menu-bar indicator displays an explicit active or attention-needed badge so forgotten timers are immediately visible across macOS spaces."
+        },
+        {
+          "id": "SYR-PTT-CORE-UIUX-001-AC04",
+          "statement": "Notification scheduling defaults to DISABLED_SILENT; enabling SCHEDULED_DAILY_LOG or SCHEDULED_WEEKLY_REFLECTION fires local macOS notifications strictly at user-chosen days/times and suppresses duplicate alerts if the user has already logged an entry or completed the weekly reflection for that window."
+        }
+      ]
+    },
+    {
+      "id": "SYR-PTT-FDBK-FUNC-001",
+      "layer": "SYR",
+      "feature": "FDBK",
+      "type": "FUNC",
+      "title": "Manual Peer & Manager Feedback Persistence, Cross-Entity Linking & Redaction Flagging",
+      "status": "approved",
+      "owner": "Architect",
+      "source_file": "okf-knowledge/requirements/syr/SYR-PTT-FDBK-FUNC-001.md",
+      "upstream": [
+        "CAP-PTT-FDBK-SVC-001"
+      ],
+      "downstream": [],
+      "constrained_by": [
+        "NFR-PTT-CORE-TEST-001"
+      ],
+      "constrains": [],
+      "linked_adrs": [
+        "ADR-003",
+        "ADR-005"
+      ],
+      "parameters": {
+        "source_roles": [
+          "peer",
+          "manager",
+          "stakeholder",
+          "self_other"
+        ],
+        "link_target_types": [
+          "goal",
+          "work_entry",
+          "challenge"
+        ]
+      },
+      "clarification_states": {
+        "Q-DOM-003": "approved",
+        "Q-BUS-005": "approved",
+        "Q-SRQ-002": "approved"
+      },
+      "ready_for_automated_signoff": true,
+      "acceptance_criteria": [
+        {
+          "id": "SYR-PTT-FDBK-FUNC-001-AC01",
+          "statement": "Logging a feedback entry requires source_name, source_role ('peer' | 'manager' | 'stakeholder' | 'self_other'), received_date, and non-empty notes_md, while optionally accepting external_urls, managed file/screenshot attachments, and exclude_from_export (default 0)."
+        },
+        {
+          "id": "SYR-PTT-FDBK-FUNC-001-AC02",
+          "statement": "Feedback entries link via feedback_links to 0..N verified goal, work_entry, or challenge IDs; referencing a non-existent target ID fails atomically with PTT-ERR-NOT-FOUND."
+        },
+        {
+          "id": "SYR-PTT-FDBK-FUNC-001-AC03",
+          "statement": "Feedback entries with exclude_from_export=0 appear under linked goals and period summaries in both Full Vault and Redacted Export modes; entries with exclude_from_export=1 appear in Full Vault personal coaching views and are omitted completely from Redacted Export outputs."
+        }
+      ]
+    },
+    {
+      "id": "SYR-PTT-GOALS-FUNC-001",
+      "layer": "SYR",
+      "feature": "GOALS",
+      "type": "FUNC",
+      "title": "Fiscal Cycle Date Math, Immutable Goal Revision History, Health Badges & Unplanned Classification",
+      "status": "approved",
+      "owner": "Architect",
+      "source_file": "okf-knowledge/requirements/syr/SYR-PTT-GOALS-FUNC-001.md",
+      "upstream": [
+        "CAP-PTT-GOALS-SVC-001"
+      ],
+      "downstream": [],
+      "constrained_by": [
+        "NFR-PTT-CORE-TEST-001"
+      ],
+      "constrains": [],
+      "linked_adrs": [
+        "ADR-003",
+        "ADR-005"
+      ],
+      "parameters": {
+        "default_fiscal_start_month": 1,
+        "valid_start_months": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "goal_kinds": [
+          "assigned",
+          "personal_growth"
+        ],
+        "goal_health_statuses": [
+          "on_track",
+          "at_risk",
+          "blocked",
+          "completed",
+          "retired"
+        ]
+      },
+      "clarification_states": {
+        "Q-DOM-004": "approved",
+        "Q-BUS-001": "approved",
+        "Q-BUS-002": "approved",
+        "Q-BUS-004": "approved",
+        "Q-BUS-007": "approved",
+        "Q-SRQ-006": "approved"
+      },
+      "ready_for_automated_signoff": true,
+      "acceptance_criteria": [
+        {
+          "id": "SYR-PTT-GOALS-FUNC-001-AC01",
+          "statement": "Configuring a performance cycle with start_month M (1..12, default 1) deterministically computes the 12-month cycle window [YYYY-MM-01 .. end_of_month+11] and partitions it into 4 sequential 3-month fiscal quarters (Q1..Q4); multiple historical and active cycles coexist in performance_cycles."
+        },
+        {
+          "id": "SYR-PTT-GOALS-FUNC-001-AC02",
+          "statement": "Creating a goal requires cycle_id, non-empty title, goal_kind ('assigned' | 'personal_growth'), and initial health_status (default 'on_track'); optional milestones can be added and toggled between incomplete and completed."
+        },
+        {
+          "id": "SYR-PTT-GOALS-FUNC-001-AC03",
+          "statement": "Revising any goal attribute (title, description, priority, or health_status including 'retired') appends an immutable row in goal_revisions with incremented revision_number, full previous_snapshot_json, change_summary, and UTC timestamp while preserving all existing goal_evidence_links."
+        },
+        {
+          "id": "SYR-PTT-GOALS-FUNC-001-AC04",
+          "statement": "Any work entry with zero rows in goal_evidence_links is classified in alignment calculations as Unplanned / Non-Goal work, optionally tagged with a default or user-created unplanned_subtype_id; linking one or more goal_ids clears unplanned_subtype_id or rejects conflicting goal+unplanned payloads with PTT-ERR-VALIDATION."
+        }
+      ]
+    },
+    {
+      "id": "SYR-PTT-REPORT-FUNC-001",
+      "layer": "SYR",
+      "feature": "REPORT",
+      "type": "FUNC",
+      "title": "Multi-Horizon Aggregation Invariants, Redaction Reconciliation Math & Export Rendering",
+      "status": "approved",
+      "owner": "Architect",
+      "source_file": "okf-knowledge/requirements/syr/SYR-PTT-REPORT-FUNC-001.md",
+      "upstream": [
+        "CAP-PTT-REPORT-DATA-001"
+      ],
+      "downstream": [],
+      "constrained_by": [
+        "NFR-PTT-CORE-PRIV-001",
+        "NFR-PTT-CORE-PERF-001"
+      ],
+      "constrains": [],
+      "linked_adrs": [
+        "ADR-003",
+        "ADR-004",
+        "ADR-005"
+      ],
+      "parameters": {
+        "supported_horizons": [
+          "weekly",
+          "monthly",
+          "quarterly",
+          "year_end"
+        ],
+        "export_formats": [
+          "markdown",
+          "html",
+          "pdf",
+          "json"
+        ],
+        "redacted_reconciliation_label_template": "Private / Unlisted Work ({hours}h)"
+      },
+      "clarification_states": {
+        "Q-DOM-001": "approved",
+        "Q-BUS-001": "approved",
+        "Q-BUS-002": "approved",
+        "Q-BUS-003": "approved",
+        "Q-BUS-004": "approved",
+        "Q-BUS-005": "approved",
+        "Q-SRQ-004": "approved",
+        "Q-UIUX-002": "approved"
+      },
+      "ready_for_automated_signoff": true,
+      "acceptance_criteria": [
+        {
+          "id": "SYR-PTT-REPORT-FUNC-001-AC01",
+          "statement": "For any weekly, monthly, fiscal-quarterly, or fiscal-year-end window, sum(category_minutes) across primary categories equals total_logged_minutes (100% invariant), and goal_aligned_minutes + unplanned_minutes equals total_logged_minutes without double-counting multi-goal work entries."
+        },
+        {
+          "id": "SYR-PTT-REPORT-FUNC-001-AC02",
+          "statement": "Per-goal alignment rollups report linked_entry_count, supporting_evidence_minutes (attributing each linked entry's duration to that goal's individual evidence view while marking shared multi-goal entries clearly so cross-goal sums are never mistaken for additive total hours), goal health status, milestone completion ratio, revision history, linked feedback, and linked challenges."
+        },
+        {
+          "id": "SYR-PTT-REPORT-FUNC-001-AC03",
+          "statement": "Generating a report in view_mode='redacted_export' omits titles, notes, URLs, and attachments of all work_entries, challenges, and feedback_entries with exclude_from_export=1, preserves exact total_logged_minutes and per-primary-category minute totals, and\u2014when include_unlisted_reconciliation_line=true (default true)\u2014emits an anonymized reconciliation line 'Private / Unlisted Work ({hours}h)' equal to sum(duration_minutes where exclude_from_export=1)."
+        },
+        {
+          "id": "SYR-PTT-REPORT-FUNC-001-AC04",
+          "statement": "Historical cycle comparison computes percentage-point and minute deltas for primary categories, unplanned work share, and total blocked_minutes against a selected prior period or prior performance cycle; curated exports render deterministically to Markdown, standalone HTML, and PDF."
+        }
+      ]
+    },
+    {
+      "id": "SYR-PTT-REPORT-UIUX-001",
+      "layer": "SYR",
+      "feature": "REPORT",
+      "type": "UIUX",
+      "title": "Gate 1b UI State Contract for Side-by-Side Redaction Preview, Reflection Check-Ins & AI Draft Badges",
+      "status": "approved",
+      "owner": "UI/UX Lead",
+      "source_file": "okf-knowledge/requirements/syr/SYR-PTT-REPORT-UIUX-001.md",
+      "upstream": [
+        "CAP-PTT-REPORT-DATA-001",
+        "CAP-PTT-CORE-INT-001",
+        "CAP-PTT-CORE-UIUX-001"
+      ],
+      "downstream": [],
+      "constrained_by": [
+        "NFR-PTT-CORE-PRIV-001",
+        "NFR-PTT-CORE-USE-001",
+        "NFR-PTT-CORE-ACC-001"
+      ],
+      "constrains": [],
+      "linked_adrs": [
+        "ADR-002",
+        "ADR-004"
+      ],
+      "parameters": {
+        "export_preview_panes": [
+          "FULL_VAULT_SOURCE",
+          "REDACTED_EXPORT_OUTPUT"
+        ],
+        "ai_badge_tokens": [
+          "COACHING_DISABLED",
+          "LOCAL_AI_DRAFT_UNREVIEWED",
+          "USER_EDITED_DRAFT"
+        ],
+        "default_reflection_prompts": [
+          "Where did my time match or drift from my top goals this period?",
+          "Which unplanned commitments or challenges absorbed capacity, and what should change?",
+          "What concrete accomplishment or learning should I carry forward?"
+        ]
+      },
+      "clarification_states": {
+        "Q-BUS-005": "approved",
+        "Q-BUS-006": "approved",
+        "Q-UIUX-002": "approved"
+      },
+      "ready_for_automated_signoff": true,
+      "acceptance_criteria": [
+        {
+          "id": "SYR-PTT-REPORT-UIUX-001-AC01",
+          "statement": "Triggering Copy to Clipboard or File Export from any periodic or year-end summary opens a two-pane preview displaying FULL_VAULT_SOURCE (highlighting excluded private items with redaction badges) alongside REDACTED_EXPORT_OUTPUT (exact output to be copied/saved), plus a toggle for the anonymized 'Private / Unlisted Work (Xh)' reconciliation row."
+        },
+        {
+          "id": "SYR-PTT-REPORT-UIUX-001-AC02",
+          "statement": "Each weekly, monthly, quarterly, and year-end summary view presents editable structured self-reflection prompts (seeded with default_reflection_prompts) that save directly to reflection_checkins whether local AI coaching is enabled or COACHING_DISABLED."
+        },
+        {
+          "id": "SYR-PTT-REPORT-UIUX-001-AC03",
+          "statement": "Any text generated by LocalCoachingProvider displays an explicit LOCAL_AI_DRAFT_UNREVIEWED badge (including provider/model label) until edited and accepted by the user (USER_EDITED_DRAFT), and includes a one-click Discard Draft control."
+        }
+      ]
+    },
+    {
+      "id": "SYR-PTT-TIMELOG-FUNC-001",
+      "layer": "SYR",
+      "feature": "TIMELOG",
+      "type": "FUNC",
+      "title": "Single-Primary-Category Work Entry Validation, Custom Category Lifecycle & Evidence Ingestion",
+      "status": "approved",
+      "owner": "Architect",
+      "source_file": "okf-knowledge/requirements/syr/SYR-PTT-TIMELOG-FUNC-001.md",
+      "upstream": [
+        "CAP-PTT-TIMELOG-SVC-001"
+      ],
+      "downstream": [],
+      "constrained_by": [
+        "NFR-PTT-CORE-REL-001",
+        "NFR-PTT-CORE-PERF-001"
+      ],
+      "constrains": [],
+      "linked_adrs": [
+        "ADR-003",
+        "ADR-005"
+      ],
+      "parameters": {
+        "min_duration_minutes": 1,
+        "max_single_entry_minutes": 1440,
+        "capture_modes": [
+          "quick_log",
+          "detailed_entry",
+          "live_timer"
+        ]
+      },
+      "clarification_states": {
+        "Q-BUS-001": "approved",
+        "Q-BUS-007": "approved",
+        "Q-SRQ-002": "approved",
+        "Q-SRQ-003": "approved",
+        "Q-SRQ-007": "approved"
+      },
+      "ready_for_automated_signoff": true,
+      "acceptance_criteria": [
+        {
+          "id": "SYR-PTT-TIMELOG-FUNC-001-AC01",
+          "statement": "Creating or updating a work entry requires a non-empty title, a valid non-archived primary_category_id (or preserves an archived category on historical edits), an occurred_date, and duration_minutes between 1 and 1440; missing or out-of-range fields fail with PTT-ERR-VALIDATION."
+        },
+        {
+          "id": "SYR-PTT-TIMELOG-FUNC-001-AC02",
+          "statement": "Linking a work entry to zero, one, or multiple goal_ids inserts deduplicated rows in goal_evidence_links while storing duration_minutes once on work_entries so sum(duration_minutes) grouped by primary_category_id always equals 100% of total logged minutes for any date window."
+        },
+        {
+          "id": "SYR-PTT-TIMELOG-FUNC-001-AC03",
+          "statement": "Users can create custom primary categories, rename categories, change sort_order, and archive categories; archiving a category hides it from new-entry pickers while preserving full historical attribution and category totals on prior work entries, and duplicate active category names fail with PTT-ERR-CONFLICT."
+        },
+        {
+          "id": "SYR-PTT-TIMELOG-FUNC-001-AC04",
+          "statement": "Work entries accept Markdown notes, validated http/https/local-scheme external URLs, and 0..N file/screenshot paths that are atomically copied into <vault>/attachments/ before the transaction commits."
+        }
+      ]
+    },
+    {
+      "id": "SYR-PTT-TIMELOG-STATE-001",
+      "layer": "SYR",
+      "feature": "TIMELOG",
+      "type": "STATE",
+      "title": "Live Focus Timer Singleton State Machine, Auto-Stop Handoff & Sleep/Idle Recovery",
+      "status": "approved",
+      "owner": "Architect",
+      "source_file": "okf-knowledge/requirements/syr/SYR-PTT-TIMELOG-STATE-001.md",
+      "upstream": [
+        "CAP-PTT-TIMELOG-SVC-001"
+      ],
+      "downstream": [],
+      "constrained_by": [
+        "NFR-PTT-CORE-REL-001"
+      ],
+      "constrains": [],
+      "linked_adrs": [
+        "ADR-003",
+        "ADR-005"
+      ],
+      "parameters": {
+        "default_idle_threshold_seconds": 900,
+        "timer_states": [
+          "IDLE",
+          "RUNNING",
+          "SLEEP_IDLE_RECOVERY_PENDING",
+          "STOPPED_SAVED",
+          "DISCARDED"
+        ],
+        "idle_resolution_actions": [
+          "KEEP_ALL",
+          "TRIM_IDLE",
+          "DISCARD"
+        ]
+      },
+      "clarification_states": {
+        "Q-SRQ-003": "approved",
+        "Q-UIUX-001": "approved"
+      },
+      "ready_for_automated_signoff": true,
+      "acceptance_criteria": [
+        {
+          "id": "SYR-PTT-TIMELOG-STATE-001-AC01",
+          "statement": "Starting a Live Focus Timer transitions active_timer_state from IDLE to RUNNING with title, primary_category_id, optional goal_ids, and UTC started_at persisted in SQLite so process restarts preserve the running session."
+        },
+        {
+          "id": "SYR-PTT-TIMELOG-STATE-001-AC02",
+          "statement": "Starting a new timer while active_timer_state is RUNNING atomically stops and commits the prior running session as a saved live_timer work entry (rounded up to a minimum of 1 minute) before transitioning the new timer into RUNNING."
+        },
+        {
+          "id": "SYR-PTT-TIMELOG-STATE-001-AC03",
+          "statement": "When macOS wakes from system sleep or user inactivity exceeds default_idle_threshold_seconds (900s, user-configurable) during a RUNNING session, active_timer_state transitions to SLEEP_IDLE_RECOVERY_PENDING recording detected_idle_seconds."
+        },
+        {
+          "id": "SYR-PTT-TIMELOG-STATE-001-AC04",
+          "statement": "Resolving SLEEP_IDLE_RECOVERY_PENDING applies deterministic duration math: KEEP_ALL commits full elapsed time, TRIM_IDLE subtracts detected_idle_seconds from elapsed time (clamped to >= 1 minute if active time > 0, otherwise discarded), and DISCARD clears active_timer_state to IDLE without creating a work entry."
         }
       ]
     }

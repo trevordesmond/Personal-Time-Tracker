@@ -178,6 +178,46 @@ def validate_nomenclature_and_links(
                     }
                 )
 
+        for nfr_id in req.get("constrained_by", []):
+            if nfr_id not in reqs:
+                findings.append(
+                    {
+                        "check": "TRACEABILITY_MISSING_TARGET",
+                        "severity": "ERROR",
+                        "artifact": req_id,
+                        "message": f"Constraining NFR '{nfr_id}' does not exist.",
+                    }
+                )
+            elif req_id not in reqs[nfr_id].get("constrains", []):
+                findings.append(
+                    {
+                        "check": "TRACEABILITY_ASYMMETRIC_CONSTRAINT",
+                        "severity": "ERROR",
+                        "artifact": req_id,
+                        "message": f"NFR '{nfr_id}' does not list '{req_id}' in constrains.",
+                    }
+                )
+
+        for target_id in req.get("constrains", []):
+            if target_id not in reqs:
+                findings.append(
+                    {
+                        "check": "TRACEABILITY_MISSING_TARGET",
+                        "severity": "ERROR",
+                        "artifact": req_id,
+                        "message": f"Constrained target '{target_id}' does not exist.",
+                    }
+                )
+            elif req_id not in reqs[target_id].get("constrained_by", []):
+                findings.append(
+                    {
+                        "check": "TRACEABILITY_ASYMMETRIC_CONSTRAINT",
+                        "severity": "ERROR",
+                        "artifact": req_id,
+                        "message": f"Constrained target '{target_id}' does not list '{req_id}' in constrained_by.",
+                    }
+                )
+
         # ADR-002 stack-isolation check (strip wiki/markdown link targets before scanning prose)
         prose_parts = [req.get("title", "")] + [
             ac.get("statement", "") for ac in req.get("acceptance_criteria", [])
@@ -285,7 +325,9 @@ def generate_sdet_manifest(
                 "upstream": req.get("upstream", []),
                 "downstream": req.get("downstream", []),
                 "constrained_by": req.get("constrained_by", []),
+                "constrains": req.get("constrains", []),
                 "linked_adrs": req.get("linked_adrs", []),
+                "parameters": req.get("parameters", {}),
                 "clarification_states": q_statuses,
                 "ready_for_automated_signoff": all(s == "approved" for s in q_statuses.values()),
                 "acceptance_criteria": req.get("acceptance_criteria", []),

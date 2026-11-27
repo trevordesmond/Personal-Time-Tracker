@@ -14,8 +14,14 @@ upstream:
   - SRQ-PTT-REPORT-USER-001
   - SRQ-PTT-CORE-DATA-001
   - SRQ-PTT-CORE-SEC-001
-downstream: []
-constrained_by: []
+downstream:
+  - SYR-PTT-REPORT-FUNC-001
+  - SYR-PTT-REPORT-UIUX-001
+  - SYR-PTT-CORE-INT-001
+constrained_by:
+  - NFR-PTT-CORE-PRIV-001
+  - NFR-PTT-CORE-PERF-001
+  - NFR-PTT-CORE-TEST-001
 linked_adrs:
   - ADR-003
   - ADR-004

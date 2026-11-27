@@ -2,9 +2,9 @@
 document_type: execution_plan_and_handover_ledger
 id: GOV-PTT-PLAN-001
 status: active
-current_phase: "Phase 4 — System (SYR) & Non-Functional (NFR) Specifications"
+current_phase: "Phase 5 — Change Control, Bounded Agent Task Packets & Test-First (RED) SDET Suite"
 last_updated: "2026-11-27"
-latest_demo_tag: "demo/stage-04-architecture-approved"
+latest_demo_tag: "demo/stage-05-syr-nfr-contract-ready"
 owner: "Product Owner & Agent Supervisor"
 ---
 
@@ -33,14 +33,14 @@ Every new session **must** execute these four steps before authoring specificati
 
 | Dimension | Current Value |
 |---|---|
-| **Active Phase** | **Phase 4:** System (`SYR`) & Non-Functional (`NFR`) Specifications *(Ready to start)* |
-| **Completed Phases** | Phase 1 (`BRQ` & Gate 1), Phase 2 (`SRQ` Bridge), Phase 3 (`ADR-002..005`, `ARC`, Gate 1b, `CAP` Layer & Gate Runner) |
-| **Latest Demo Checkpoint Tag** | `demo/stage-04-architecture-approved` (`84c936d`) |
-| **Prior Demo Checkpoint Tags** | `demo/stage-01-brq-baseline` (`c2e9858`), `demo/stage-02-brq-approved` (`c636fd6`), `demo/stage-03-srq-baseline` (`e17d500`) |
-| **Requirements Inventory** | **27 Approved Total:** `10 BRQ` (`approved`), `9 SRQ` (`approved`), `8 CAP` (`approved`), `0 SYR`, `0 NFR` |
+| **Active Phase** | **Phase 5:** Change Control (`CHG-2026-001`), Bounded Agent Task Packets (`TASK-####`) & Test-First (`RED`) Black-Box SDET Suite *(Ready to start)* |
+| **Completed Phases** | Phase 1 (`BRQ` & Gate 1), Phase 2 (`SRQ` Bridge), Phase 3 (`ADR-002..005`, `ARC`, Gate 1b, `CAP` Layer), Phase 4 (`11 SYR` + `6 NFR` Stack-Agnostic Specs & Full SDET Manifest) |
+| **Latest Demo Checkpoint Tag** | `demo/stage-05-syr-nfr-contract-ready` |
+| **Prior Demo Checkpoint Tags** | `demo/stage-01-brq-baseline` (`c2e9858`), `demo/stage-02-brq-approved` (`c636fd6`), `demo/stage-03-srq-baseline` (`e17d500`), `demo/stage-04-architecture-approved` (`84c936d`), Handover Ledger (`940b3e6`) |
+| **Requirements Inventory** | **44 Approved Total:** `10 BRQ` (`approved`), `9 SRQ` (`approved`), `8 CAP` (`approved`), `11 SYR` (`approved`), `6 NFR` (`approved`) |
 | **Architecture & Governance** | `5 ADRs` (`ADR-001`–`ADR-005` Accepted), `1 Architecture View` (`ARC-PTT-CORE-001`), `27/27 Clarifications Approved` (`0 open`, `0 provisional`) |
-| **Deterministic Gate Status** | `PASS` (`0` nomenclature/symmetry/stack-isolation errors; [sdet-requirements-manifest.json](../sdet-contract/sdet-requirements-manifest.json) generated) |
-| **Primary Target Implementation** | `apps/macos-swiftui/` (Native Swift & SwiftUI — implementation starts in Phase 6 after `SYR`/`NFR` & `RED` SDET suite) |
+| **Deterministic Gate Status** | `PASS` (`0` nomenclature, `upstream`/`downstream` symmetry, `constrains`/`constrained_by` symmetry, or `ADR-002` stack-isolation errors; 25 verifiable `CAP`/`SYR`/`NFR` specs compiled into [sdet-requirements-manifest.json](../sdet-contract/sdet-requirements-manifest.json)) |
+| **Primary Target Implementation** | `apps/macos-swiftui/` (Native Swift & SwiftUI — implementation starts in Phase 6 after Phase 5 `RED` SDET suite & task packets) |
 
 ---
 
@@ -83,8 +83,8 @@ Future sessions and coding agents **must never** violate these approved invarian
 | **Phase 1** | **Round 1 Business Requirements (`BRQ`) & Gate 1:** Author 10 `BRQ`s, Nomenclature Registry, `ADR-001`, resolve `Q-DOM-001..007` & `Q-BUS-001..007`. | Product Owner | `demo/stage-01-brq-baseline`<br>`demo/stage-02-brq-approved` | **DONE** |
 | **Phase 2** | **Round 2 Stakeholder Requirements (`SRQ`):** Author 9 `SRQ`s wired to `BRQ`s; route multi-role clarifications (`Q-SRQ-007`, `Q-UIUX-*`, `Q-ARC-*`). | Product Owner, UI/UX Lead | `demo/stage-03-srq-baseline` | **DONE** |
 | **Phase 3** | **Architecture, Gate 1b & Capability (`CAP`) Layer:** Resolve multi-role questions; author `ADR-002..005`, `ARC-PTT-CORE-001`, 8 stack-agnostic `CAP`s, and `tools/pipeline_gate_runner.py`. | Architect, UI/UX Lead | `demo/stage-04-architecture-approved` | **DONE** |
-| **Phase 4** | **System (`SYR`) & Non-Functional (`NFR`) Specifications:** Author stack-agnostic `SYR`s (SQLite/JSON schemas, `ptt-cli` JSON protocol, fiscal/category/redaction math, timer & goal state machines, Gate 1b UI state contracts) and measurable `NFR`s (`PRIV`, `REL`, `PERF`, `USE`, `ACC`, `TEST`). | Architect, UI/UX Lead, SDET Lead | `demo/stage-05-syr-nfr-contract-ready` | **NEXT** |
-| **Phase 5** | **Change Control, Task Decomposition & Test-First (`RED`) SDET Suite:** Author `CHG-2026-001`, bounded `TASK-0001..N` packets (explicit read/write paths & stop conditions), and build the black-box `tests/sdet-contract/` Python/pytest harness failing `RED` until an app binary exists. | Agent Supervisor, SDET Lead | `demo/stage-06-sdet-red-and-task-packets` | Pending |
+| **Phase 4** | **System (`SYR`) & Non-Functional (`NFR`) Specifications:** Author stack-agnostic `SYR`s (SQLite/JSON schemas, `ptt-cli` JSON protocol, fiscal/category/redaction math, timer & goal state machines, Gate 1b UI state contracts) and measurable `NFR`s (`PRIV`, `REL`, `PERF`, `USE`, `ACC`, `TEST`). | Architect, UI/UX Lead, SDET Lead | `demo/stage-05-syr-nfr-contract-ready` | **DONE** |
+| **Phase 5** | **Change Control, Task Decomposition & Test-First (`RED`) SDET Suite:** Author `CHG-2026-001`, bounded `TASK-0001..N` packets (explicit read/write paths & stop conditions), and build the black-box `tests/sdet-contract/` Python/pytest harness failing `RED` until an app binary exists. | Agent Supervisor, SDET Lead | `demo/stage-06-sdet-red-and-task-packets` | **NEXT** |
 | **Phase 6** | **Core Domain Engine & Headless CLI (`GREEN` on `apps/macos-swiftui/`):** Implement Swift package `PTTCore` + `ptt-cli` (SQLite WAL migrations, attachment store, goals/revisions, work/timer engine, challenges/feedback, fiscal reports/redaction, local LLM adapters) and pass 100% of `tests/sdet-contract/`. | Agent Supervisor / Engineer, SDET Lead | `demo/stage-07-domain-and-cli-green` | Pending |
 | **Phase 7** | **Native macOS Desktop & Menu-Bar App (`apps/macos-swiftui/`):** Build SwiftUI `MenuBarExtra` + global hotkey popover, full Desktop Window workspace, Swift Charts analytics, reflection check-ins, side-by-side redaction preview, Markdown/HTML/PDF export, opt-in notifications, and UI/accessibility tests. | Agent Supervisor / Engineer, UI/UX Lead | `demo/stage-08-macos-app-v0.1` | Pending |
 | **Phase 8** | *(Optional Demo Track)* **Multi-Stack Parity Proof (`apps/macos-electron/` or `apps/macos-tauri/`):** Implement a competing stack from the identical `CAP`/`SYR`/`NFR` control plane, pass the same `tests/sdet-contract/` suite, and demonstrate cross-stack vault portability. | Multi-Role Demo Teams | `demo/stage-09-multistack-parity` | Optional |
@@ -116,6 +116,20 @@ When starting or continuing **Phase 4**, author the following stack-agnostic spe
 4. `NFR-PTT-CORE-USE-001` (`USE`) & `NFR-PTT-CORE-ACC-001` (`ACC`) — Keyboard-only Quick Log completion in `<= 4` field stops, screen-reader label completeness, and Light/Dark/High-Contrast token compliance.
 5. `NFR-PTT-CORE-TEST-001` (`TEST`) — 100% of `SYR` and `NFR` acceptance criteria represented in `sdet-requirements-manifest.json` and executable headlessly via `ptt-cli` without GUI flakiness.
 
+### 5.3 Active Phase 5 Checklist (Change Control, Bounded Task Packets & `RED` SDET Suite)
+1. **Change Proposal (`okf-knowledge/changes/CHG-2026-001-ptt-v0.1-foundation/proposal.md`):**
+   - Bind baseline tag `demo/stage-05-syr-nfr-contract-ready`, impacted `CAP`/`SYR`/`NFR` IDs, and primary stack target `apps/macos-swiftui/`.
+2. **Bounded Agent Task Packets (`okf-knowledge/tasks/TASK-0001..0006`):**
+   - `TASK-0001`: SQLite `WAL` vault engine, migrations, seeded taxonomy, SHA-256 attachment store, and JSON/CSV backup/restore (`SYR-PTT-CORE-DATA-001`, `NFR-PTT-CORE-REL-001`).
+   - `TASK-0002`: Fiscal cycle date math, goal CRUD, immutable `goal_revisions` snapshots, milestones, and unplanned sub-type engine (`SYR-PTT-GOALS-FUNC-001`).
+   - `TASK-0003`: Single-primary-category work ledger, custom categories, and singleton sleep/idle-safe live timer state machine (`SYR-PTT-TIMELOG-FUNC-001`, `SYR-PTT-TIMELOG-STATE-001`).
+   - `TASK-0004`: Challenge & knowledge-gap tracker (with `promote-to-goal`) and manual peer/manager feedback repository (`SYR-PTT-CHAL-FUNC-001`, `SYR-PTT-FDBK-FUNC-001`).
+   - `TASK-0005`: Multi-horizon aggregation/redaction reconciliation engine, Markdown/HTML/PDF exporters, `LocalCoachingProvider` loopback/on-device adapters, and `ptt-cli` binary (`SYR-PTT-CORE-INT-001`, `SYR-PTT-CORE-INT-002`, `SYR-PTT-REPORT-FUNC-001`).
+   - `TASK-0006`: Native macOS Desktop Workspace + Menu Bar quick-capture app in `apps/macos-swiftui/` (`SYR-PTT-CORE-UIUX-001`, `SYR-PTT-REPORT-UIUX-001`, `NFR-PTT-CORE-USE-001`, `NFR-PTT-CORE-ACC-001`).
+3. **Test-First (`RED`) Black-Box SDET Suite (`tests/sdet-contract/`):**
+   - Author Python `pytest` suite parameterized by `--ptt-cli-bin` that loads `okf-knowledge/sdet-contract/sdet-requirements-manifest.json`, asserts 100% domain `SYR-*-AC##` & `NFR` coverage mappings, and fails `RED` cleanly until `ptt-cli` is built in Phase 6.
+   - Enhance `tools/pipeline_gate_runner.py` (Gate 2) to validate `TASK-####` read/write/prohibited path boundaries and SDET test-to-AC coverage.
+
 ---
 
 ## 6. Session Handover Update Protocol
@@ -146,3 +160,15 @@ Before ending a session, tagging a milestone, or handing off due to context-wind
   - Optional v1 AI coaching uses pluggable local-only providers (`Ollama 127.0.0.1` + `Apple Foundation Models` on macOS 26+) with an offline deterministic default (`ADR-004`).
 - **Next Immediate Action for Next Session (`Phase 4`):**
   - Execute **Section 5 (Phase 4 Checklist)**: author the 11 `SYR` files in `okf-knowledge/requirements/syr/` and 6 `NFR` files in `okf-knowledge/requirements/nfr/`, wire bidirectional `CAP <-> SYR` and `constrained_by` `NFR` links, re-run `python3 tools/pipeline_gate_runner.py` to compile the full `SYR`/`NFR` SDET manifest, and tag `demo/stage-05-syr-nfr-contract-ready`.
+
+### Handover Entry `SH-002` — 2026-11-27 (Phase 4 Completed: Full Stack-Agnostic `SYR` & `NFR` Contract Baseline)
+
+- **Active Roles Exercised:** Architect -> UI/UX Lead -> SDET / QA Lead
+- **Artifacts Completed:**
+  1. Authored all **11 System Requirements (`SYR`)** in `okf-knowledge/requirements/syr/` covering the SQLite WAL schema & `ptt-vault-backup-v1.json` interchange (`SYR-PTT-CORE-DATA-001`), headless `ptt-cli` JSON envelope (`SYR-PTT-CORE-INT-001`), `LocalCoachingProvider` loopback/redaction contract (`SYR-PTT-CORE-INT-002`), Gate 1b UI state contracts (`SYR-PTT-CORE-UIUX-001`, `SYR-PTT-REPORT-UIUX-001`), single-primary-category work entry & custom category lifecycle (`SYR-PTT-TIMELOG-FUNC-001`), live timer singleton & sleep/idle state machine (`SYR-PTT-TIMELOG-STATE-001`), fiscal cycle date math & immutable goal revisions (`SYR-PTT-GOALS-FUNC-001`), challenge impact & gap-to-goal promotion (`SYR-PTT-CHAL-FUNC-001`), manual feedback persistence (`SYR-PTT-FDBK-FUNC-001`), and multi-horizon aggregation + redaction reconciliation math (`SYR-PTT-REPORT-FUNC-001`).
+  2. Authored all **6 Non-Functional Requirements (`NFR`)** in `okf-knowledge/requirements/nfr/` with machine-readable `parameters` budgets (`NFR-PTT-CORE-PRIV-001`, `NFR-PTT-CORE-REL-001`, `NFR-PTT-CORE-PERF-001`, `NFR-PTT-CORE-USE-001`, `NFR-PTT-CORE-ACC-001`, `NFR-PTT-CORE-TEST-001`).
+  3. Wired 100% symmetrical `CAP <-> SYR` (`upstream`/`downstream`) and `NFR <-> CAP/SYR` (`constrains`/`constrained_by`) links, and enhanced `tools/pipeline_gate_runner.py` to enforce `constrains`/`constrained_by` symmetry and export `parameters` into `sdet-requirements-manifest.json`.
+  4. Committed and tagged Phase 4 baseline on `main` as `demo/stage-05-syr-nfr-contract-ready` (`0` uncommitted files).
+- **Next Immediate Action (`Phase 5`):**
+  1. Execute **Section 5.3 (Active Phase 5 Checklist)**: author `okf-knowledge/changes/CHG-2026-001-ptt-v0.1-foundation/proposal.md` and bounded agent task packets `TASK-0001`..`TASK-0006` in `okf-knowledge/tasks/`.
+  2. Implement the stack-agnostic black-box `tests/sdet-contract/` Python `pytest` suite reading `sdet-requirements-manifest.json` and targeting `--ptt-cli-bin`, verifying `RED` failure state prior to Phase 6 implementation (`demo/stage-06-sdet-red-and-task-packets`).

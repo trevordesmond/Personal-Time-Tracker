@@ -13,8 +13,13 @@ owner: "Architect"
 upstream:
   - SRQ-PTT-CORE-UIUX-001
   - SRQ-PTT-CORE-ACC-001
-downstream: []
-constrained_by: []
+downstream:
+  - SYR-PTT-CORE-UIUX-001
+  - SYR-PTT-REPORT-UIUX-001
+constrained_by:
+  - NFR-PTT-CORE-PERF-001
+  - NFR-PTT-CORE-USE-001
+  - NFR-PTT-CORE-ACC-001
 linked_adrs:
   - ADR-002
 linked_questions:
