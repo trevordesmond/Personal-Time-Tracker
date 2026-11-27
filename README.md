@@ -14,9 +14,13 @@ All product requirements, architecture decisions, nomenclature governance, and c
 - [Vault Overview & Traceability Matrix](okf-knowledge/README.md)
 - [Controlled Nomenclature Registry (`PTT`)](okf-knowledge/governance/nomenclature-registry.yml)
 - [Clarification & Decision Ledger (`OPEN` / `PROVISIONAL` / `APPROVED`)](okf-knowledge/governance/clarification-ledger.md)
-- [ADR-001: Markdown & Nomenclature v2 Canonical Knowledge Format](okf-knowledge/adr/ADR-001-markdown-canonical-knowledge-format.md)
+- [Architecture Decision Records (`ADR-001`–`ADR-005`)](okf-knowledge/adr/)
+- [System & Multi-Stack Architecture (`ARC-PTT-CORE-001`)](okf-knowledge/architecture/ARC-PTT-CORE-001-system-and-multi-stack-architecture.md)
 - [Business Requirements (`BRQ`)](okf-knowledge/requirements/brq/)
 - [Stakeholder Requirements (`SRQ`)](okf-knowledge/requirements/srq/)
+- [Capability Requirements (`CAP`)](okf-knowledge/requirements/cap/)
+- [Stack-Agnostic SDET Manifest](okf-knowledge/sdet-contract/sdet-requirements-manifest.json)
+- [Deterministic Gate & Multi-Stack Isolation Runner](tools/pipeline_gate_runner.py)
 
 ## Demo Lifecycle Checkpoints
 
@@ -27,6 +31,7 @@ Use annotated `demo/*` tags to launch a clean demo branch or Git worktree at a s
 | `demo/stage-01-brq-baseline` | Round 1 Provisional Business Requirements (`BRQ`) + 6 Open `Q-BUS-*` Clarifications | Pre-Gate 1 (Fail-Closed Hold) |
 | `demo/stage-02-brq-approved` | Gate 1 Approved Business Requirements (`BRQ`) + 14 Approved Clarifications (`Q-DOM-*`, `Q-BUS-*`) | Gate 1 Passed (Ready for `SRQ` & Architecture) |
 | `demo/stage-03-srq-baseline` | Round 2 Stakeholder Requirements (`9 SRQ`s wired to `10 BRQ`s) + 6 Multi-Role Open Clarifications (`Product Owner`, `UI/UX Lead`, `Architect`) | Multi-Role Hold (`SRQ` / Gate 1b / Architecture) |
+| `demo/stage-04-architecture-approved` | Approved `SRQ`s, `ADR-002..005`, `ARC-PTT-CORE-001`, 8 Stack-Agnostic `CAP`s, SDET Manifest & Gate Runner | Architecture & Gate 1b Cleared (Ready for `SYR`/`NFR` & Multi-Stack Build) |
 
 ```bash
 # Spin up an isolated branch from the Round 1 BRQ demo checkpoint:

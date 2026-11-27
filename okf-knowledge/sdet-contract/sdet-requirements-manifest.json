@@ -1,0 +1,347 @@
+{
+  "schema_version": "2.0",
+  "generated_at": "2026-11-27T14:13:31.700300+00:00",
+  "governing_adrs": [
+    "ADR-002",
+    "ADR-003",
+    "ADR-004",
+    "ADR-005"
+  ],
+  "product_code": "PTT",
+  "implementation_agnostic": true,
+  "supported_targets": [
+    "apps/macos-swiftui (Primary Target Stack #1 \u2014 Native Swift & SwiftUI)",
+    "apps/macos-electron (Optional Multi-Stack Parity Target \u2014 Electron + TypeScript/React)",
+    "apps/macos-tauri (Optional Multi-Stack Parity Target \u2014 Tauri v2 + Rust)"
+  ],
+  "verifiable_requirements": [
+    {
+      "id": "CAP-PTT-CHAL-SVC-001",
+      "layer": "CAP",
+      "feature": "CHAL",
+      "type": "SVC",
+      "title": "Multi-Dimensional Challenge & Knowledge-Gap Tracker with Growth-Goal Promotion",
+      "status": "approved",
+      "owner": "Architect",
+      "source_file": "okf-knowledge/requirements/cap/CAP-PTT-CHAL-SVC-001.md",
+      "upstream": [
+        "SRQ-PTT-CHAL-USER-001"
+      ],
+      "downstream": [],
+      "constrained_by": [],
+      "linked_adrs": [
+        "ADR-003",
+        "ADR-005"
+      ],
+      "clarification_states": {
+        "Q-DOM-006": "approved",
+        "Q-BUS-003": "approved",
+        "Q-BUS-005": "approved"
+      },
+      "ready_for_automated_signoff": true,
+      "acceptance_criteria": [
+        {
+          "id": "CAP-PTT-CHAL-SVC-001-AC01",
+          "statement": "The challenge service records and queries challenges classified across Technical/Operational, Educational/Knowledge-Gap, and Communication/Coordination dimensions (plus custom tags), requiring only qualitative notes by default."
+        },
+        {
+          "id": "CAP-PTT-CHAL-SVC-001-AC02",
+          "statement": "Challenge records optionally store blocked/lost duration, severity level, recurrence grouping, links to impacted work entries or goals, and 'Private / Exclude from Export' redaction flags."
+        },
+        {
+          "id": "CAP-PTT-CHAL-SVC-001-AC03",
+          "statement": "The service supports promoting an Educational/Knowledge-Gap challenge into a linked personal growth goal or milestone while retaining traceability back to the originating challenge."
+        }
+      ]
+    },
+    {
+      "id": "CAP-PTT-CORE-DATA-001",
+      "layer": "CAP",
+      "feature": "CORE",
+      "type": "DATA",
+      "title": "Local Relational Vault, Managed Attachment Store & Portable Multi-Year Backup Engine",
+      "status": "approved",
+      "owner": "Architect",
+      "source_file": "okf-knowledge/requirements/cap/CAP-PTT-CORE-DATA-001.md",
+      "upstream": [
+        "SRQ-PTT-CORE-DATA-001",
+        "SRQ-PTT-CORE-SEC-001"
+      ],
+      "downstream": [],
+      "constrained_by": [],
+      "linked_adrs": [
+        "ADR-003",
+        "ADR-005"
+      ],
+      "clarification_states": {
+        "Q-SRQ-004": "approved",
+        "Q-SRQ-007": "approved",
+        "Q-ARC-002": "approved",
+        "Q-ARC-004": "approved"
+      },
+      "ready_for_automated_signoff": true,
+      "acceptance_criteria": [
+        {
+          "id": "CAP-PTT-CORE-DATA-001-AC01",
+          "statement": "The system persists all goals, revisions, categories, work entries, evidence links, challenges, feedback, reflections, and AI drafts in a local relational vault enforcing foreign-key integrity and versioned schema migrations."
+        },
+        {
+          "id": "CAP-PTT-CORE-DATA-001-AC02",
+          "statement": "Attached local files and screenshots are copied into an app-managed vault attachments directory with integrity metadata so archives never break if external source files move or are deleted."
+        },
+        {
+          "id": "CAP-PTT-CORE-DATA-001-AC03",
+          "statement": "The system exports and restores complete multi-year vaults via schema-versioned JSON (bundled with managed attachments) and tabular CSV exports, with zero background network synchronization."
+        }
+      ]
+    },
+    {
+      "id": "CAP-PTT-CORE-INT-001",
+      "layer": "CAP",
+      "feature": "CORE",
+      "type": "INT",
+      "title": "Pluggable Local-Only LLM Coaching & Non-Destructive Summarization Adapter",
+      "status": "approved",
+      "owner": "Architect",
+      "source_file": "okf-knowledge/requirements/cap/CAP-PTT-CORE-INT-001.md",
+      "upstream": [
+        "SRQ-PTT-CORE-SEC-001",
+        "SRQ-PTT-REPORT-USER-001"
+      ],
+      "downstream": [],
+      "constrained_by": [],
+      "linked_adrs": [
+        "ADR-004",
+        "ADR-005"
+      ],
+      "clarification_states": {
+        "Q-BUS-006": "approved",
+        "Q-ARC-003": "approved",
+        "Q-DOM-003": "approved"
+      },
+      "ready_for_automated_signoff": true,
+      "acceptance_criteria": [
+        {
+          "id": "CAP-PTT-CORE-INT-001-AC01",
+          "statement": "The system provides a pluggable local coaching interface supporting a default disabled/deterministic mode alongside local-only LLM adapters (loopback localhost endpoints on 127.0.0.1 / ::1 and macOS on-device foundation models)."
+        },
+        {
+          "id": "CAP-PTT-CORE-INT-001-AC02",
+          "statement": "Non-loopback external network endpoints are rejected by validation, and prompt construction honors user 'Private / Exclude from Export' redaction boundaries when drafting external review narratives."
+        },
+        {
+          "id": "CAP-PTT-CORE-INT-001-AC03",
+          "statement": "Generated coaching observations and narrative summaries are stored strictly as attributed, editable draft records and never overwrite canonical user-authored entries."
+        }
+      ]
+    },
+    {
+      "id": "CAP-PTT-CORE-UIUX-001",
+      "layer": "CAP",
+      "feature": "CORE",
+      "type": "UIUX",
+      "title": "Dual-Surface Desktop & Quick-Capture Shell with Keyboard-Complete Accessibility & Gentle Nudges",
+      "status": "approved",
+      "owner": "Architect",
+      "source_file": "okf-knowledge/requirements/cap/CAP-PTT-CORE-UIUX-001.md",
+      "upstream": [
+        "SRQ-PTT-CORE-UIUX-001",
+        "SRQ-PTT-CORE-ACC-001"
+      ],
+      "downstream": [],
+      "constrained_by": [],
+      "linked_adrs": [
+        "ADR-002"
+      ],
+      "clarification_states": {
+        "Q-SRQ-001": "approved",
+        "Q-SRQ-005": "approved",
+        "Q-ARC-001": "approved",
+        "Q-ARC-004": "approved"
+      },
+      "ready_for_automated_signoff": true,
+      "acceptance_criteria": [
+        {
+          "id": "CAP-PTT-CORE-UIUX-001-AC01",
+          "statement": "The application provides a persistent macOS menu-bar / global-hotkey quick-capture surface alongside a full desktop workspace window sharing the same live local vault state."
+        },
+        {
+          "id": "CAP-PTT-CORE-UIUX-001-AC02",
+          "statement": "All capture, navigation, and review controls support keyboard-complete operation, screen-reader accessibility labels, and macOS Light/Dark/High-Contrast appearance modes."
+        },
+        {
+          "id": "CAP-PTT-CORE-UIUX-001-AC03",
+          "statement": "An opt-in local notification scheduler delivers user-configured habit and reflection reminders and emits zero notifications when disabled."
+        }
+      ]
+    },
+    {
+      "id": "CAP-PTT-FDBK-SVC-001",
+      "layer": "CAP",
+      "feature": "FDBK",
+      "type": "SVC",
+      "title": "Manual Peer & Manager Feedback Repository with Attribution, Attachments & Redaction",
+      "status": "approved",
+      "owner": "Architect",
+      "source_file": "okf-knowledge/requirements/cap/CAP-PTT-FDBK-SVC-001.md",
+      "upstream": [
+        "SRQ-PTT-FDBK-USER-001"
+      ],
+      "downstream": [],
+      "constrained_by": [],
+      "linked_adrs": [
+        "ADR-003",
+        "ADR-005"
+      ],
+      "clarification_states": {
+        "Q-DOM-003": "approved",
+        "Q-BUS-005": "approved",
+        "Q-SRQ-002": "approved"
+      },
+      "ready_for_automated_signoff": true,
+      "acceptance_criteria": [
+        {
+          "id": "CAP-PTT-FDBK-SVC-001-AC01",
+          "statement": "The feedback service stores manually entered peer, stakeholder, and management feedback records with source attribution, role/context, date received, Markdown notes, external URLs, and managed vault attachments."
+        },
+        {
+          "id": "CAP-PTT-FDBK-SVC-001-AC02",
+          "statement": "Feedback records support many-to-many associations with goals, work entries, and growth/knowledge-gap areas, as well as per-record 'Private / Exclude from Export' flags."
+        }
+      ]
+    },
+    {
+      "id": "CAP-PTT-GOALS-SVC-001",
+      "layer": "CAP",
+      "feature": "GOALS",
+      "type": "SVC",
+      "title": "Fiscal-Cycle Goal Lifecycle, Revision History, Multi-Goal Evidence & Unplanned Work Engine",
+      "status": "approved",
+      "owner": "Architect",
+      "source_file": "okf-knowledge/requirements/cap/CAP-PTT-GOALS-SVC-001.md",
+      "upstream": [
+        "SRQ-PTT-GOALS-USER-001"
+      ],
+      "downstream": [],
+      "constrained_by": [],
+      "linked_adrs": [
+        "ADR-003",
+        "ADR-005"
+      ],
+      "clarification_states": {
+        "Q-DOM-004": "approved",
+        "Q-BUS-001": "approved",
+        "Q-BUS-002": "approved",
+        "Q-BUS-004": "approved",
+        "Q-BUS-007": "approved",
+        "Q-SRQ-006": "approved"
+      },
+      "ready_for_automated_signoff": true,
+      "acceptance_criteria": [
+        {
+          "id": "CAP-PTT-GOALS-SVC-001-AC01",
+          "statement": "The goal engine manages configurable annual/fiscal performance cycles (customizable start month + multi-year retention), assigned organizational goals, self-directed personal growth goals, qualitative health statuses (On Track, At Risk, Blocked, Completed, Retired), and optional milestones."
+        },
+        {
+          "id": "CAP-PTT-GOALS-SVC-001-AC02",
+          "statement": "Mid-cycle modifications to a goal append immutable revision history snapshots so prior goal wording, priority, and accumulated evidence remain auditable at year-end."
+        },
+        {
+          "id": "CAP-PTT-GOALS-SVC-001-AC03",
+          "statement": "Work entries associate with zero, one, or multiple goals via many-to-many evidence links without multiplying logged duration in aggregate period/category totals, and unlinked work entries support default and custom unplanned-work sub-types."
+        }
+      ]
+    },
+    {
+      "id": "CAP-PTT-REPORT-DATA-001",
+      "layer": "CAP",
+      "feature": "REPORT",
+      "type": "DATA",
+      "title": "Fiscal-Aware Multi-Horizon Aggregation, Side-by-Side Redaction Preview & Multi-Format Export Engine",
+      "status": "approved",
+      "owner": "Architect",
+      "source_file": "okf-knowledge/requirements/cap/CAP-PTT-REPORT-DATA-001.md",
+      "upstream": [
+        "SRQ-PTT-REPORT-USER-001",
+        "SRQ-PTT-CORE-DATA-001",
+        "SRQ-PTT-CORE-SEC-001"
+      ],
+      "downstream": [],
+      "constrained_by": [],
+      "linked_adrs": [
+        "ADR-003",
+        "ADR-004",
+        "ADR-005"
+      ],
+      "clarification_states": {
+        "Q-DOM-001": "approved",
+        "Q-BUS-002": "approved",
+        "Q-BUS-003": "approved",
+        "Q-BUS-004": "approved",
+        "Q-BUS-005": "approved",
+        "Q-SRQ-004": "approved",
+        "Q-UIUX-002": "approved"
+      },
+      "ready_for_automated_signoff": true,
+      "acceptance_criteria": [
+        {
+          "id": "CAP-PTT-REPORT-DATA-001-AC01",
+          "statement": "The reporting engine computes deterministic weekly, monthly, quarterly, and year-end aggregations aligned to the user's configured fiscal/performance calendar and supports cycle-over-cycle historical comparisons."
+        },
+        {
+          "id": "CAP-PTT-REPORT-DATA-001-AC02",
+          "statement": "Generated views reconcile primary-category effort totals, goal-aligned vs. categorized unplanned work, goal revision timelines, peer/manager feedback, quantified challenge impacts, and saved reflection check-ins."
+        },
+        {
+          "id": "CAP-PTT-REPORT-DATA-001-AC03",
+          "statement": "The export pipeline produces side-by-side 'Full Vault' and 'Redacted Export' representations across Markdown/clipboard, HTML, and PDF outputs\u2014stripping 'Private / Exclude from Export' narratives while preserving true aggregate category totals and optionally rendering an anonymized 'Private / Unlisted Work (Xh)' reconciliation row."
+        }
+      ]
+    },
+    {
+      "id": "CAP-PTT-TIMELOG-SVC-001",
+      "layer": "CAP",
+      "feature": "TIMELOG",
+      "type": "SVC",
+      "title": "Single-Primary-Category Work Ledger, Mixable Capture Modes & Idle-Safe Live Timer",
+      "status": "approved",
+      "owner": "Architect",
+      "source_file": "okf-knowledge/requirements/cap/CAP-PTT-TIMELOG-SVC-001.md",
+      "upstream": [
+        "SRQ-PTT-TIMELOG-USER-001"
+      ],
+      "downstream": [],
+      "constrained_by": [],
+      "linked_adrs": [
+        "ADR-003",
+        "ADR-005"
+      ],
+      "clarification_states": {
+        "Q-BUS-001": "approved",
+        "Q-BUS-007": "approved",
+        "Q-SRQ-002": "approved",
+        "Q-SRQ-003": "approved",
+        "Q-UIUX-001": "approved"
+      },
+      "ready_for_automated_signoff": true,
+      "acceptance_criteria": [
+        {
+          "id": "CAP-PTT-TIMELOG-SVC-001-AC01",
+          "statement": "The work ledger supports creating, editing, and querying work entries across Quick Log, Detailed Entry, and Live Focus Timer modes while enforcing exactly one primary category per entry."
+        },
+        {
+          "id": "CAP-PTT-TIMELOG-SVC-001-AC02",
+          "statement": "The category service ships engineering-friendly and role-general default categories (Meetings, Project-Specific, Technical, Social/Community) and supports creating, renaming, reordering, and archiving custom user categories."
+        },
+        {
+          "id": "CAP-PTT-TIMELOG-SVC-001-AC03",
+          "statement": "The live timer service enforces a single active timer invariant (auto-stopping and saving any prior running timer upon new timer start) and detects system sleep or extended idle intervals to trigger user keep/trim/discard recovery."
+        },
+        {
+          "id": "CAP-PTT-TIMELOG-SVC-001-AC04",
+          "statement": "Work entries support Markdown notes, external URL references, managed local attachments, and optional 'Private / Exclude from Export' flags."
+        }
+      ]
+    }
+  ]
+}

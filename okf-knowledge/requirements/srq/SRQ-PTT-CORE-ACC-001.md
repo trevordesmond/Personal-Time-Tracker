@@ -13,7 +13,8 @@ owner: "UI/UX Lead"
 upstream:
   - BRQ-PTT-CORE-BUS-001
   - BRQ-PTT-CORE-RISK-001
-downstream: []
+downstream:
+  - CAP-PTT-CORE-UIUX-001
 constrained_by: []
 linked_questions:
   - Q-DOM-007

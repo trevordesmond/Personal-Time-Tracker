@@ -12,7 +12,8 @@ priority: Medium
 owner: "Product Owner"
 upstream:
   - BRQ-PTT-FDBK-BUS-001
-downstream: []
+downstream:
+  - CAP-PTT-FDBK-SVC-001
 constrained_by: []
 linked_questions:
   - Q-DOM-003

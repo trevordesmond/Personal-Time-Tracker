@@ -308,75 +308,114 @@ clarifications:
     goal is healthy; explicit status signals surface blocked or at-risk goals early.
 - id: Q-SRQ-007
   category: Attachment Storage Semantics
-  status: open
+  status: approved
   owner: Product Owner
   linked_artifacts:
+  - ADR-003
   - SRQ-PTT-CORE-DATA-001
   - SRQ-PTT-TIMELOG-USER-001
+  - CAP-PTT-CORE-DATA-001
   question: When a user attaches a local file or screenshot as work/feedback evidence,
     should PTT copy the file into an app-managed local vault directory (self-contained
     backups, immune to ~/Downloads cleanup) or store macOS file bookmarks/paths only?
-  answer: null
-  why_it_matters: Directly impacts vault backup portability, disk usage, and broken-link
-    resilience across multi-year retention.
+  answer: Copy attached files and screenshots into an app-managed local vault attachments
+    directory so multi-year archives and vault backups remain self-contained and never
+    break if source files move or are deleted.
+  why_it_matters: Guarantees multi-year attachment durability and portable single-vault
+    backups across machines and alternative stack implementations.
 - id: Q-UIUX-001
   category: Live Timer Idle & Overlap UX
-  status: open
+  status: approved
   owner: UI/UX Lead
   linked_artifacts:
   - SRQ-PTT-TIMELOG-USER-001
+  - CAP-PTT-TIMELOG-SVC-001
   question: When using the optional Live Focus Timer, how should PTT handle forgotten/runaway
     timers (e.g., Mac sleep, idle away-from-keyboard, or overnight elapsed time) and
     starting a new timer while another is active?
-  answer: null
-  why_it_matters: Runaway timers corrupt category/goal effort analytics if not caught
-    via a predictable trim/pause/auto-stop UX contract (Gate 1b).
+  answer: Enforce at most one active timer at a time (starting a new timer automatically
+    stops and saves the running timer) and present a recovery prompt after Mac sleep
+    or extended idle ('Keep all time', 'Trim idle time', or 'Discard').
+  why_it_matters: Prevents runaway overnight or lunch timers from corrupting category
+    and goal effort analytics (Gate 1b).
 - id: Q-UIUX-002
   category: Redaction Preview & Aggregate Reconciliation UX
-  status: open
+  status: approved
   owner: UI/UX Lead
   linked_artifacts:
   - SRQ-PTT-CORE-SEC-001
   - SRQ-PTT-CORE-DATA-001
   - SRQ-PTT-REPORT-USER-001
+  - CAP-PTT-REPORT-DATA-001
   question: Before exporting or copying a summary, how should the UI preview redacted
     ('Private / Exclude from Export') items and display aggregate hours when some
     supporting entries under a category or goal are redacted?
-  answer: null
-  why_it_matters: Users must visually trust what leaves their vault and understand
-    why a category total exceeds the sum of visible non-private line items (Gate 1b).
+  answer: Provide a side-by-side 'Full Vault vs. Redacted Export' preview before export/copy,
+    preserve full aggregate primary-category totals, and support an optional anonymized
+    'Private / Unlisted Work (Xh)' reconciliation line item.
+  why_it_matters: Gives users complete visual assurance over redacted exports while
+    explaining any delta between visible line items and category/period totals (Gate
+    1b).
 - id: Q-ARC-001
   category: macOS Application Stack & Shell Architecture
-  status: open
+  status: approved
   owner: Architect
-  linked_artifacts: []
+  linked_artifacts:
+  - ADR-002
+  - ARC-PTT-CORE-001
   question: Which macOS application technology stack should PTT adopt for the dual
     Menu-Bar + Desktop Window architecture (e.g., native Swift/SwiftUI with Swift
     Charts vs. Tauri v2 Rust + TypeScript/React vs. Electron)?
-  answer: null
-  why_it_matters: Governs ADR-002, native macOS ergonomics (MenuBarExtra, global hotkeys,
-    PDF rendering), test harness design, and agent implementation velocity.
+  answer: "Adopt Native Swift & SwiftUI (MenuBarExtra, Swift Charts, native PDF/hotkey integration, Swift Testing / XCTest) as Primary Target Implementation #1 under apps/macos-swiftui/, while keeping all canonical requirements stack-agnostic."
+  why_it_matters: Delivers first-class macOS ergonomics for v1 while preserving clean
+    separation between the OKF control plane and stack-specific code.
 - id: Q-ARC-002
   category: Local Persistence & Vault Schema Strategy
-  status: open
+  status: approved
   owner: Architect
-  linked_artifacts: []
+  linked_artifacts:
+  - ADR-003
+  - ARC-PTT-CORE-001
+  - CAP-PTT-CORE-DATA-001
   question: Should local persistence center on an embedded SQLite database (with deterministic
     Markdown/JSON/CSV import-export) or a file-per-entry Markdown vault with a derived
     SQLite query index?
-  answer: null
-  why_it_matters: Governs ADR-003, transactional safety, multi-year query speed, and
-    direct Obsidian/text-editor inspectability of user logs.
+  answer: Center on an embedded SQLite database in WAL mode with strict relational
+    integrity, paired with an app-managed attachments folder and deterministic, schema-versioned
+    JSON/CSV/Markdown import-export.
+  why_it_matters: Ensures transactional integrity for single-category/multi-goal math
+    and defines a stack-portable SQLite + JSON vault format usable by any implementation.
 - id: Q-ARC-003
   category: Local LLM Provider Integration Boundary
-  status: open
+  status: approved
   owner: Architect
-  linked_artifacts: []
+  linked_artifacts:
+  - ADR-004
+  - ARC-PTT-CORE-001
+  - CAP-PTT-CORE-INT-001
   question: Which local LLM runtime interface(s) should v1 support under the strict
     local-only privacy boundary (e.g., localhost Ollama / OpenAI-compatible loopback
     API, Apple on-device Foundation Models, or a pluggable provider abstraction with
     graceful offline no-AI mode)?
-  answer: null
-  why_it_matters: Governs ADR-004, macOS OS/hardware minimum version constraints,
-    and network egress sandboxing.
+  answer: "Define a pluggable LocalCoachingProvider interface defaulting to deterministic offline no-AI mode, with local-only adapters for localhost Ollama (strictly 127.0.0.1 / ::1 loopback) and Apple on-device Foundation Models (macOS 26+)."
+  why_it_matters: Guarantees zero external cloud egress while supporting both open-weights
+    local models via Ollama and zero-setup Apple Silicon on-device inference.
+- id: Q-ARC-004
+  category: Multi-Stack Reimplementability & Control-Plane Isolation
+  status: approved
+  owner: Architect
+  linked_artifacts:
+  - ADR-002
+  - ADR-005
+  - ARC-PTT-CORE-001
+  question: How should the architecture preserve the ability for multiple engineers/agents
+    to implement the same PTT requirements across different core technology stacks
+    (e.g., Swift/SwiftUI vs. Electron/React vs. Tauri/Rust) with verifiable behavioral
+    parity?
+  answer: Enforce strict stack-agnosticism across all BRQ/SRQ/CAP/SYR/NFR specifications,
+    isolate each implementation under apps/<stack-name>/, standardize the portable
+    vault/export JSON & SQLite contracts, and verify every stack against okf-knowledge/sdet-contract/sdet-requirements-manifest.json
+    plus a common headless CLI contract.
+  why_it_matters: Enables both future stack migrations and multi-team AI-PIPELINE demos
+    where competing stacks are proven equivalent against one canonical specification.
 ```

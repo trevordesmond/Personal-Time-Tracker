@@ -13,7 +13,8 @@ owner: "Product Owner"
 upstream:
   - BRQ-PTT-GOALS-BUS-001
   - BRQ-PTT-GOALS-BUS-002
-downstream: []
+downstream:
+  - CAP-PTT-GOALS-SVC-001
 constrained_by: []
 linked_questions:
   - Q-BUS-001
