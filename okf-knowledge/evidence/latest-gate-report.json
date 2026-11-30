@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-27T16:46:40.185582+00:00",
+  "timestamp": "2026-11-30T07:04:13.395535+00:00",
   "counts": {
     "requirements_total": 44,
     "by_layer": {
@@ -51,5 +51,29 @@
       "passed": true
     }
   },
-  "sdet_manifest_path": "okf-knowledge/sdet-contract/sdet-requirements-manifest.json"
+  "gate_3_release_reconciliation": {
+    "gate": "GATE_3_END_TO_END_RECONCILIATION_AND_RELEASE_SIGNOFF",
+    "passed": true,
+    "summary": "PASS: 0 drift violations across 44 requirements -> 6 completed tasks -> 55/55 (100.0%) SYR+NFR ACs -> 28 governed stack files.",
+    "findings": [],
+    "metrics": {
+      "requirements_approved": 44,
+      "requirements_total": 44,
+      "adrs_accepted": 5,
+      "tasks_completed": 6,
+      "tasks_total": 6,
+      "syr_acs_verified": 40,
+      "syr_acs_total": 40,
+      "nfr_acs_verified": 15,
+      "nfr_acs_total": 15,
+      "all_verifiable_acs_verified": 55,
+      "all_verifiable_acs_total": 55,
+      "all_verifiable_ac_coverage_pct": 100.0,
+      "tracked_stack_files": 28,
+      "unowned_stack_files": 0
+    },
+    "reconciliation_matrix_path": "okf-knowledge/evidence/release-reconciliation-matrix.json"
+  },
+  "sdet_manifest_path": "okf-knowledge/sdet-contract/sdet-requirements-manifest.json",
+  "reconciliation_matrix_path": "okf-knowledge/evidence/release-reconciliation-matrix.json"
 }

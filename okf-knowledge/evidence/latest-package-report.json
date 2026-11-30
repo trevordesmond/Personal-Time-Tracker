@@ -1,0 +1,86 @@
+{
+  "release_id": "REL-PTT-v0.1.0",
+  "timestamp": "2026-11-30T07:04:07.402559+00:00",
+  "version": "0.1.0",
+  "build_number": "1",
+  "architecture": "arm64",
+  "bundle_identifier": "com.ptt.macos.PersonalTimeTracker",
+  "plist_lint_passed": true,
+  "codesign_verified": true,
+  "zero_third_party_dylibs_verified": true,
+  "linked_system_libraries": {
+    "PTTMacApp": [
+      "/usr/lib/libsqlite3.dylib",
+      "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+      "/usr/lib/libobjc.A.dylib",
+      "/usr/lib/libSystem.B.dylib",
+      "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+      "/System/Library/Frameworks/Charts.framework/Versions/A/Charts",
+      "/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics",
+      "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+      "/System/Library/Frameworks/CryptoKit.framework/Versions/A/CryptoKit",
+      "/System/Library/Frameworks/SwiftUI.framework/Versions/A/SwiftUI",
+      "/System/Library/Frameworks/UserNotifications.framework/Versions/A/UserNotifications",
+      "/usr/lib/swift/libswiftCore.dylib",
+      "/usr/lib/swift/libswiftCoreAudio.dylib",
+      "/usr/lib/swift/libswiftCoreFoundation.dylib",
+      "/usr/lib/swift/libswiftCoreImage.dylib",
+      "/usr/lib/swift/libswiftDarwin.dylib",
+      "/usr/lib/swift/libswiftDispatch.dylib",
+      "/usr/lib/swift/libswiftIOKit.dylib",
+      "/usr/lib/swift/libswiftMetal.dylib",
+      "/usr/lib/swift/libswiftOSLog.dylib",
+      "/usr/lib/swift/libswiftObjectiveC.dylib",
+      "/usr/lib/swift/libswiftObservation.dylib",
+      "/usr/lib/swift/libswiftQuartzCore.dylib",
+      "/usr/lib/swift/libswiftSpatial.dylib",
+      "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib",
+      "/usr/lib/swift/libswiftXPC.dylib",
+      "/usr/lib/swift/libswift_Concurrency.dylib",
+      "/usr/lib/swift/libswiftos.dylib",
+      "/usr/lib/swift/libswiftsimd.dylib"
+    ],
+    "ptt_cli": [
+      "/usr/lib/libsqlite3.dylib",
+      "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+      "/usr/lib/libobjc.A.dylib",
+      "/usr/lib/libSystem.B.dylib",
+      "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+      "/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics",
+      "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+      "/System/Library/Frameworks/CryptoKit.framework/Versions/A/CryptoKit",
+      "/usr/lib/swift/libswiftCore.dylib",
+      "/usr/lib/swift/libswiftCoreFoundation.dylib",
+      "/usr/lib/swift/libswiftDarwin.dylib",
+      "/usr/lib/swift/libswiftDispatch.dylib",
+      "/usr/lib/swift/libswiftIOKit.dylib",
+      "/usr/lib/swift/libswiftObjectiveC.dylib",
+      "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib",
+      "/usr/lib/swift/libswiftXPC.dylib",
+      "/usr/lib/swift/libswiftos.dylib"
+    ],
+    "non_system_libraries": []
+  },
+  "artifacts": [
+    {
+      "name": "Personal Time Tracker.app/Contents/MacOS/PTTMacApp",
+      "byte_size": 3527104,
+      "sha256": "87d81c99a1100b0bd6dcf15f464210b4e1cd700fde1fabf38cdfdacdd8721402"
+    },
+    {
+      "name": "Personal Time Tracker.app/Contents/MacOS/ptt-cli",
+      "byte_size": 1636192,
+      "sha256": "e4a76c63ac2d76fb75d55f38bd27ddc03282a4a2ebc6e1af5d9e1a8a60e4977c"
+    },
+    {
+      "name": "PersonalTimeTracker-v0.1.0-macos-arm64.zip",
+      "byte_size": 1249511,
+      "sha256": "7d769baf9b4d45a2a56fbf486172aae40cb8be010179d82fe5e253c46993b319"
+    },
+    {
+      "name": "PersonalTimeTracker-v0.1.0-macos-arm64.dmg",
+      "byte_size": 2182850,
+      "sha256": "b6a6dad8c8be9a19a5cef6094f0417e02c3381c20589248632775b3768ddaa0e"
+    }
+  ]
+}

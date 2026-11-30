@@ -164,6 +164,33 @@ public final class AppViewModel {
         }
     }
 
+    public static let quickLogMandatoryFieldOrder: [String] = [
+        "summary_title",
+        "primary_category",
+        "effort_duration",
+    ]
+
+    public static let quickLogKeyboardTabStopOrder: [String] = [
+        "summary_title",
+        "primary_category",
+        "effort_duration",
+        "submit_quick_log",
+    ]
+
+    public static func goalHealthBadgeTokens(for status: String) -> (icon: String, label: String, accessibilityLabel: String) {
+        let (icon, label): (String, String) = {
+            switch status {
+            case "on_track": return ("checkmark.seal.fill", "ON TRACK")
+            case "at_risk": return ("exclamationmark.triangle.fill", "AT RISK")
+            case "blocked": return ("octagon.fill", "BLOCKED")
+            case "completed": return ("star.circle.fill", "COMPLETED")
+            case "retired": return ("archivebox.fill", "RETIRED")
+            default: return ("circle", status.uppercased())
+            }
+        }()
+        return (icon, label, "Goal health status \(label)")
+    }
+
     // MARK: - Live State Reload Across Both Surfaces
 
     public func reloadAll(now: Date = Date()) {

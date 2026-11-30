@@ -1,0 +1,1957 @@
+{
+  "schema_version": "1.0",
+  "release_id": "REL-PTT-v0.1.0",
+  "generated_at": "2026-11-30T07:04:13.395104+00:00",
+  "target_stack_root": "apps/macos-swiftui",
+  "reconciled": true,
+  "drift_violations_count": 0,
+  "metrics": {
+    "requirements_approved": 44,
+    "requirements_total": 44,
+    "adrs_accepted": 5,
+    "tasks_completed": 6,
+    "tasks_total": 6,
+    "syr_acs_verified": 40,
+    "syr_acs_total": 40,
+    "nfr_acs_verified": 15,
+    "nfr_acs_total": 15,
+    "all_verifiable_acs_verified": 55,
+    "all_verifiable_acs_total": 55,
+    "all_verifiable_ac_coverage_pct": 100.0,
+    "tracked_stack_files": 28,
+    "unowned_stack_files": 0
+  },
+  "findings": [],
+  "brq_to_code_chains": [
+    {
+      "brq_id": "BRQ-PTT-CHAL-BUS-001",
+      "title": "Multi-Dimensional Challenge & Knowledge-Gap Capture for Context and Growth",
+      "srqs": [
+        "SRQ-PTT-CHAL-USER-001"
+      ],
+      "caps": [
+        "CAP-PTT-CHAL-SVC-001"
+      ],
+      "syrs": [
+        "SYR-PTT-CHAL-FUNC-001",
+        "SYR-PTT-CORE-INT-001"
+      ],
+      "constraining_nfrs": [
+        "NFR-PTT-CORE-TEST-001"
+      ],
+      "tasks": [
+        "TASK-0002",
+        "TASK-0003",
+        "TASK-0004",
+        "TASK-0005"
+      ],
+      "automated_tests": [
+        "tests/sdet-contract/test_01_vault_and_interchange.TestVaultAndInterchangeContract.test_managed_attachment_sha256_copy_and_atomic_rollback_on_failure",
+        "tests/sdet-contract/test_01_vault_and_interchange.TestVaultAndInterchangeContract.test_vault_init_creates_wal_schema_and_seeds_defaults",
+        "tests/sdet-contract/test_04_challenges_and_feedback.TestChallengesAndFeedbackContract.test_challenge_dimensions_recurrence_rollups_and_promote_to_goal"
+      ],
+      "stack_test_files": [
+        "apps/macos-swiftui/Tests/PTTCoreTests/ChallengeAndFeedbackTests.swift",
+        "apps/macos-swiftui/Tests/PTTCoreTests/GoalServiceTests.swift",
+        "apps/macos-swiftui/Tests/PTTCoreTests/ReportAndCLITests.swift",
+        "apps/macos-swiftui/Tests/PTTCoreTests/WorkAndTimerTests.swift"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Sources/PTTCore/PTTContainer.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/ChallengeService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/FeedbackService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/FiscalCalendar.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/GoalService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/LiveTimerService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/LocalCoachingService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/ReportAndExportService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/WorkLedgerService.swift",
+        "apps/macos-swiftui/Sources/ptt-cli/main.swift"
+      ]
+    },
+    {
+      "brq_id": "BRQ-PTT-CORE-BUS-001",
+      "title": "Educational Personal Time Awareness & Sustainable Work Recording",
+      "srqs": [
+        "SRQ-PTT-CORE-ACC-001",
+        "SRQ-PTT-CORE-UIUX-001",
+        "SRQ-PTT-REPORT-USER-001"
+      ],
+      "caps": [
+        "CAP-PTT-CORE-INT-001",
+        "CAP-PTT-CORE-UIUX-001",
+        "CAP-PTT-REPORT-DATA-001"
+      ],
+      "syrs": [
+        "SYR-PTT-CORE-INT-001",
+        "SYR-PTT-CORE-INT-002",
+        "SYR-PTT-CORE-UIUX-001",
+        "SYR-PTT-REPORT-FUNC-001",
+        "SYR-PTT-REPORT-UIUX-001"
+      ],
+      "constraining_nfrs": [
+        "NFR-PTT-CORE-ACC-001",
+        "NFR-PTT-CORE-PERF-001",
+        "NFR-PTT-CORE-PRIV-001",
+        "NFR-PTT-CORE-TEST-001",
+        "NFR-PTT-CORE-USE-001"
+      ],
+      "tasks": [
+        "TASK-0001",
+        "TASK-0002",
+        "TASK-0003",
+        "TASK-0004",
+        "TASK-0005",
+        "TASK-0006"
+      ],
+      "automated_tests": [
+        "apps/macos-swiftui/Tests/PTTMacAppTests/PTTMacAppStateContractTests.swift::dualSurfaceSyncTimerBadgesAndSilentReminderSuppression",
+        "apps/macos-swiftui/Tests/PTTMacAppTests/PTTMacAppStateContractTests.swift::sideBySideRedactionPreviewReflectionsAndAIDraftBadges",
+        "tests/sdet-contract/test_01_vault_and_interchange.TestVaultAndInterchangeContract.test_managed_attachment_sha256_copy_and_atomic_rollback_on_failure",
+        "tests/sdet-contract/test_01_vault_and_interchange.TestVaultAndInterchangeContract.test_vault_init_creates_wal_schema_and_seeds_defaults",
+        "tests/sdet-contract/test_05_reports_redaction_and_coaching.TestReportingRedactionCoachingAndPerfContract.test_local_coaching_loopback_enforcement_prompt_redaction_and_non_destructive_drafts",
+        "tests/sdet-contract/test_05_reports_redaction_and_coaching.TestReportingRedactionCoachingAndPerfContract.test_multi_horizon_rollups_deltas_redaction_reconciliation_and_zero_leak_exports"
+      ],
+      "stack_test_files": [
+        "apps/macos-swiftui/Tests/PTTCoreTests/ChallengeAndFeedbackTests.swift",
+        "apps/macos-swiftui/Tests/PTTCoreTests/GoalServiceTests.swift",
+        "apps/macos-swiftui/Tests/PTTCoreTests/ReportAndCLITests.swift",
+        "apps/macos-swiftui/Tests/PTTCoreTests/StorageTests.swift",
+        "apps/macos-swiftui/Tests/PTTCoreTests/WorkAndTimerTests.swift",
+        "apps/macos-swiftui/Tests/PTTMacAppTests/PTTMacAppStateContractTests.swift"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Package.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/ClockProvider.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/DomainModels.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/PTTError.swift",
+        "apps/macos-swiftui/Sources/PTTCore/PTTContainer.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/ChallengeService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/FeedbackService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/FiscalCalendar.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/GoalService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/LiveTimerService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/LocalCoachingService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/ReportAndExportService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/WorkLedgerService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Storage/SQLiteDatabase.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Storage/VaultStorage.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/AppViewModel.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/DesktopWorkspaceView.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/ExportRedactionPreviewSheet.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/MenuBarQuickCaptureView.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/NotificationScheduler.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/PTTMacApp.swift",
+        "apps/macos-swiftui/Sources/ptt-cli/main.swift"
+      ]
+    },
+    {
+      "brq_id": "BRQ-PTT-CORE-POL-001",
+      "title": "Individual Data Ownership & Non-Surveillance Privacy Governance",
+      "srqs": [
+        "SRQ-PTT-CORE-DATA-001",
+        "SRQ-PTT-CORE-SEC-001"
+      ],
+      "caps": [
+        "CAP-PTT-CORE-DATA-001",
+        "CAP-PTT-CORE-INT-001",
+        "CAP-PTT-REPORT-DATA-001"
+      ],
+      "syrs": [
+        "SYR-PTT-CORE-DATA-001",
+        "SYR-PTT-CORE-INT-001",
+        "SYR-PTT-CORE-INT-002",
+        "SYR-PTT-REPORT-FUNC-001",
+        "SYR-PTT-REPORT-UIUX-001"
+      ],
+      "constraining_nfrs": [
+        "NFR-PTT-CORE-ACC-001",
+        "NFR-PTT-CORE-PERF-001",
+        "NFR-PTT-CORE-PRIV-001",
+        "NFR-PTT-CORE-REL-001",
+        "NFR-PTT-CORE-TEST-001",
+        "NFR-PTT-CORE-USE-001"
+      ],
+      "tasks": [
+        "TASK-0001",
+        "TASK-0002",
+        "TASK-0003",
+        "TASK-0004",
+        "TASK-0005",
+        "TASK-0006"
+      ],
+      "automated_tests": [
+        "apps/macos-swiftui/Tests/PTTMacAppTests/PTTMacAppStateContractTests.swift::sideBySideRedactionPreviewReflectionsAndAIDraftBadges",
+        "tests/sdet-contract/test_01_vault_and_interchange.TestVaultAndInterchangeContract.test_managed_attachment_sha256_copy_and_atomic_rollback_on_failure",
+        "tests/sdet-contract/test_01_vault_and_interchange.TestVaultAndInterchangeContract.test_portable_json_backup_restore_and_csv_export_roundtrip",
+        "tests/sdet-contract/test_01_vault_and_interchange.TestVaultAndInterchangeContract.test_vault_init_creates_wal_schema_and_seeds_defaults",
+        "tests/sdet-contract/test_05_reports_redaction_and_coaching.TestReportingRedactionCoachingAndPerfContract.test_local_coaching_loopback_enforcement_prompt_redaction_and_non_destructive_drafts",
+        "tests/sdet-contract/test_05_reports_redaction_and_coaching.TestReportingRedactionCoachingAndPerfContract.test_multi_horizon_rollups_deltas_redaction_reconciliation_and_zero_leak_exports"
+      ],
+      "stack_test_files": [
+        "apps/macos-swiftui/Tests/PTTCoreTests/ChallengeAndFeedbackTests.swift",
+        "apps/macos-swiftui/Tests/PTTCoreTests/GoalServiceTests.swift",
+        "apps/macos-swiftui/Tests/PTTCoreTests/ReportAndCLITests.swift",
+        "apps/macos-swiftui/Tests/PTTCoreTests/StorageTests.swift",
+        "apps/macos-swiftui/Tests/PTTCoreTests/WorkAndTimerTests.swift",
+        "apps/macos-swiftui/Tests/PTTMacAppTests/PTTMacAppStateContractTests.swift"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Package.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/ClockProvider.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/DomainModels.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/PTTError.swift",
+        "apps/macos-swiftui/Sources/PTTCore/PTTContainer.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/ChallengeService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/FeedbackService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/FiscalCalendar.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/GoalService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/LiveTimerService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/LocalCoachingService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/ReportAndExportService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/WorkLedgerService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Storage/SQLiteDatabase.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Storage/VaultStorage.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/AppViewModel.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/DesktopWorkspaceView.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/ExportRedactionPreviewSheet.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/MenuBarQuickCaptureView.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/NotificationScheduler.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/PTTMacApp.swift",
+        "apps/macos-swiftui/Sources/ptt-cli/main.swift"
+      ]
+    },
+    {
+      "brq_id": "BRQ-PTT-CORE-RISK-001",
+      "title": "Mitigation of Tracking Abandonment & Performance Recency Bias",
+      "srqs": [
+        "SRQ-PTT-CORE-ACC-001",
+        "SRQ-PTT-CORE-UIUX-001",
+        "SRQ-PTT-TIMELOG-USER-001"
+      ],
+      "caps": [
+        "CAP-PTT-CORE-UIUX-001",
+        "CAP-PTT-TIMELOG-SVC-001"
+      ],
+      "syrs": [
+        "SYR-PTT-CORE-INT-001",
+        "SYR-PTT-CORE-UIUX-001",
+        "SYR-PTT-REPORT-UIUX-001",
+        "SYR-PTT-TIMELOG-FUNC-001",
+        "SYR-PTT-TIMELOG-STATE-001"
+      ],
+      "constraining_nfrs": [
+        "NFR-PTT-CORE-ACC-001",
+        "NFR-PTT-CORE-PERF-001",
+        "NFR-PTT-CORE-PRIV-001",
+        "NFR-PTT-CORE-REL-001",
+        "NFR-PTT-CORE-TEST-001",
+        "NFR-PTT-CORE-USE-001"
+      ],
+      "tasks": [
+        "TASK-0001",
+        "TASK-0002",
+        "TASK-0003",
+        "TASK-0004",
+        "TASK-0005",
+        "TASK-0006"
+      ],
+      "automated_tests": [
+        "apps/macos-swiftui/Tests/PTTMacAppTests/PTTMacAppStateContractTests.swift::dualSurfaceSyncTimerBadgesAndSilentReminderSuppression",
+        "apps/macos-swiftui/Tests/PTTMacAppTests/PTTMacAppStateContractTests.swift::sideBySideRedactionPreviewReflectionsAndAIDraftBadges",
+        "tests/sdet-contract/test_01_vault_and_interchange.TestVaultAndInterchangeContract.test_managed_attachment_sha256_copy_and_atomic_rollback_on_failure",
+        "tests/sdet-contract/test_01_vault_and_interchange.TestVaultAndInterchangeContract.test_vault_init_creates_wal_schema_and_seeds_defaults",
+        "tests/sdet-contract/test_03_work_ledger_and_timer.TestWorkLedgerAndLiveTimerContract.test_live_timer_singleton_auto_handoff_crash_persistence_and_idle_recovery",
+        "tests/sdet-contract/test_03_work_ledger_and_timer.TestWorkLedgerAndLiveTimerContract.test_single_primary_category_multi_goal_no_double_counting_and_custom_categories"
+      ],
+      "stack_test_files": [
+        "apps/macos-swiftui/Tests/PTTCoreTests/ChallengeAndFeedbackTests.swift",
+        "apps/macos-swiftui/Tests/PTTCoreTests/GoalServiceTests.swift",
+        "apps/macos-swiftui/Tests/PTTCoreTests/ReportAndCLITests.swift",
+        "apps/macos-swiftui/Tests/PTTCoreTests/StorageTests.swift",
+        "apps/macos-swiftui/Tests/PTTCoreTests/WorkAndTimerTests.swift",
+        "apps/macos-swiftui/Tests/PTTMacAppTests/PTTMacAppStateContractTests.swift"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Package.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/ClockProvider.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/DomainModels.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/PTTError.swift",
+        "apps/macos-swiftui/Sources/PTTCore/PTTContainer.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/ChallengeService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/FeedbackService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/FiscalCalendar.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/GoalService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/LiveTimerService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/LocalCoachingService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/ReportAndExportService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/WorkLedgerService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Storage/SQLiteDatabase.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Storage/VaultStorage.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/AppViewModel.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/DesktopWorkspaceView.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/ExportRedactionPreviewSheet.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/MenuBarQuickCaptureView.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/NotificationScheduler.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/PTTMacApp.swift",
+        "apps/macos-swiftui/Sources/ptt-cli/main.swift"
+      ]
+    },
+    {
+      "brq_id": "BRQ-PTT-FDBK-BUS-001",
+      "title": "Manual Peer & Management Feedback Evidence Capture",
+      "srqs": [
+        "SRQ-PTT-FDBK-USER-001"
+      ],
+      "caps": [
+        "CAP-PTT-FDBK-SVC-001"
+      ],
+      "syrs": [
+        "SYR-PTT-CORE-INT-001",
+        "SYR-PTT-FDBK-FUNC-001"
+      ],
+      "constraining_nfrs": [
+        "NFR-PTT-CORE-TEST-001"
+      ],
+      "tasks": [
+        "TASK-0002",
+        "TASK-0003",
+        "TASK-0004",
+        "TASK-0005"
+      ],
+      "automated_tests": [
+        "tests/sdet-contract/test_01_vault_and_interchange.TestVaultAndInterchangeContract.test_managed_attachment_sha256_copy_and_atomic_rollback_on_failure",
+        "tests/sdet-contract/test_01_vault_and_interchange.TestVaultAndInterchangeContract.test_vault_init_creates_wal_schema_and_seeds_defaults",
+        "tests/sdet-contract/test_04_challenges_and_feedback.TestChallengesAndFeedbackContract.test_manual_feedback_links_missing_target_error_and_redaction_filtering"
+      ],
+      "stack_test_files": [
+        "apps/macos-swiftui/Tests/PTTCoreTests/ChallengeAndFeedbackTests.swift",
+        "apps/macos-swiftui/Tests/PTTCoreTests/GoalServiceTests.swift",
+        "apps/macos-swiftui/Tests/PTTCoreTests/ReportAndCLITests.swift",
+        "apps/macos-swiftui/Tests/PTTCoreTests/WorkAndTimerTests.swift"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Sources/PTTCore/PTTContainer.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/ChallengeService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/FeedbackService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/FiscalCalendar.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/GoalService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/LiveTimerService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/LocalCoachingService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/ReportAndExportService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/WorkLedgerService.swift",
+        "apps/macos-swiftui/Sources/ptt-cli/main.swift"
+      ]
+    },
+    {
+      "brq_id": "BRQ-PTT-GOALS-BUS-001",
+      "title": "Dynamic Annual & Personal Growth Goal Lifecycle",
+      "srqs": [
+        "SRQ-PTT-CHAL-USER-001",
+        "SRQ-PTT-GOALS-USER-001"
+      ],
+      "caps": [
+        "CAP-PTT-CHAL-SVC-001",
+        "CAP-PTT-GOALS-SVC-001"
+      ],
+      "syrs": [
+        "SYR-PTT-CHAL-FUNC-001",
+        "SYR-PTT-CORE-INT-001",
+        "SYR-PTT-GOALS-FUNC-001"
+      ],
+      "constraining_nfrs": [
+        "NFR-PTT-CORE-TEST-001"
+      ],
+      "tasks": [
+        "TASK-0002",
+        "TASK-0003",
+        "TASK-0004",
+        "TASK-0005"
+      ],
+      "automated_tests": [
+        "tests/sdet-contract/test_01_vault_and_interchange.TestVaultAndInterchangeContract.test_managed_attachment_sha256_copy_and_atomic_rollback_on_failure",
+        "tests/sdet-contract/test_01_vault_and_interchange.TestVaultAndInterchangeContract.test_vault_init_creates_wal_schema_and_seeds_defaults",
+        "tests/sdet-contract/test_02_goals_and_fiscal_cycles.TestGoalsAndFiscalCyclesContract.test_configurable_fiscal_cycle_quarters_and_multi_year_coexistence",
+        "tests/sdet-contract/test_02_goals_and_fiscal_cycles.TestGoalsAndFiscalCyclesContract.test_goal_lifecycle_milestones_and_immutable_revision_snapshots",
+        "tests/sdet-contract/test_02_goals_and_fiscal_cycles.TestGoalsAndFiscalCyclesContract.test_unplanned_work_classification_and_conflict_validation",
+        "tests/sdet-contract/test_04_challenges_and_feedback.TestChallengesAndFeedbackContract.test_challenge_dimensions_recurrence_rollups_and_promote_to_goal"
+      ],
+      "stack_test_files": [
+        "apps/macos-swiftui/Tests/PTTCoreTests/ChallengeAndFeedbackTests.swift",
+        "apps/macos-swiftui/Tests/PTTCoreTests/GoalServiceTests.swift",
+        "apps/macos-swiftui/Tests/PTTCoreTests/ReportAndCLITests.swift",
+        "apps/macos-swiftui/Tests/PTTCoreTests/WorkAndTimerTests.swift"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Sources/PTTCore/PTTContainer.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/ChallengeService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/FeedbackService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/FiscalCalendar.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/GoalService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/LiveTimerService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/LocalCoachingService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/ReportAndExportService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/WorkLedgerService.swift",
+        "apps/macos-swiftui/Sources/ptt-cli/main.swift"
+      ]
+    },
+    {
+      "brq_id": "BRQ-PTT-GOALS-BUS-002",
+      "title": "Continuous Goal-Evidence Accumulation & Unplanned Work Visibility",
+      "srqs": [
+        "SRQ-PTT-GOALS-USER-001"
+      ],
+      "caps": [
+        "CAP-PTT-GOALS-SVC-001"
+      ],
+      "syrs": [
+        "SYR-PTT-CORE-INT-001",
+        "SYR-PTT-GOALS-FUNC-001"
+      ],
+      "constraining_nfrs": [
+        "NFR-PTT-CORE-TEST-001"
+      ],
+      "tasks": [
+        "TASK-0002",
+        "TASK-0003",
+        "TASK-0004",
+        "TASK-0005"
+      ],
+      "automated_tests": [
+        "tests/sdet-contract/test_01_vault_and_interchange.TestVaultAndInterchangeContract.test_managed_attachment_sha256_copy_and_atomic_rollback_on_failure",
+        "tests/sdet-contract/test_01_vault_and_interchange.TestVaultAndInterchangeContract.test_vault_init_creates_wal_schema_and_seeds_defaults",
+        "tests/sdet-contract/test_02_goals_and_fiscal_cycles.TestGoalsAndFiscalCyclesContract.test_configurable_fiscal_cycle_quarters_and_multi_year_coexistence",
+        "tests/sdet-contract/test_02_goals_and_fiscal_cycles.TestGoalsAndFiscalCyclesContract.test_goal_lifecycle_milestones_and_immutable_revision_snapshots",
+        "tests/sdet-contract/test_02_goals_and_fiscal_cycles.TestGoalsAndFiscalCyclesContract.test_unplanned_work_classification_and_conflict_validation"
+      ],
+      "stack_test_files": [
+        "apps/macos-swiftui/Tests/PTTCoreTests/ChallengeAndFeedbackTests.swift",
+        "apps/macos-swiftui/Tests/PTTCoreTests/GoalServiceTests.swift",
+        "apps/macos-swiftui/Tests/PTTCoreTests/ReportAndCLITests.swift",
+        "apps/macos-swiftui/Tests/PTTCoreTests/WorkAndTimerTests.swift"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Sources/PTTCore/PTTContainer.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/ChallengeService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/FeedbackService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/FiscalCalendar.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/GoalService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/LiveTimerService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/LocalCoachingService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/ReportAndExportService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/WorkLedgerService.swift",
+        "apps/macos-swiftui/Sources/ptt-cli/main.swift"
+      ]
+    },
+    {
+      "brq_id": "BRQ-PTT-REPORT-BUS-001",
+      "title": "Periodic Time-Allocation & Evidence Summaries (Weekly, Monthly, Quarterly)",
+      "srqs": [
+        "SRQ-PTT-CORE-DATA-001",
+        "SRQ-PTT-REPORT-USER-001"
+      ],
+      "caps": [
+        "CAP-PTT-CORE-DATA-001",
+        "CAP-PTT-CORE-INT-001",
+        "CAP-PTT-REPORT-DATA-001"
+      ],
+      "syrs": [
+        "SYR-PTT-CORE-DATA-001",
+        "SYR-PTT-CORE-INT-001",
+        "SYR-PTT-CORE-INT-002",
+        "SYR-PTT-REPORT-FUNC-001",
+        "SYR-PTT-REPORT-UIUX-001"
+      ],
+      "constraining_nfrs": [
+        "NFR-PTT-CORE-ACC-001",
+        "NFR-PTT-CORE-PERF-001",
+        "NFR-PTT-CORE-PRIV-001",
+        "NFR-PTT-CORE-REL-001",
+        "NFR-PTT-CORE-TEST-001",
+        "NFR-PTT-CORE-USE-001"
+      ],
+      "tasks": [
+        "TASK-0001",
+        "TASK-0002",
+        "TASK-0003",
+        "TASK-0004",
+        "TASK-0005",
+        "TASK-0006"
+      ],
+      "automated_tests": [
+        "apps/macos-swiftui/Tests/PTTMacAppTests/PTTMacAppStateContractTests.swift::sideBySideRedactionPreviewReflectionsAndAIDraftBadges",
+        "tests/sdet-contract/test_01_vault_and_interchange.TestVaultAndInterchangeContract.test_managed_attachment_sha256_copy_and_atomic_rollback_on_failure",
+        "tests/sdet-contract/test_01_vault_and_interchange.TestVaultAndInterchangeContract.test_portable_json_backup_restore_and_csv_export_roundtrip",
+        "tests/sdet-contract/test_01_vault_and_interchange.TestVaultAndInterchangeContract.test_vault_init_creates_wal_schema_and_seeds_defaults",
+        "tests/sdet-contract/test_05_reports_redaction_and_coaching.TestReportingRedactionCoachingAndPerfContract.test_local_coaching_loopback_enforcement_prompt_redaction_and_non_destructive_drafts",
+        "tests/sdet-contract/test_05_reports_redaction_and_coaching.TestReportingRedactionCoachingAndPerfContract.test_multi_horizon_rollups_deltas_redaction_reconciliation_and_zero_leak_exports"
+      ],
+      "stack_test_files": [
+        "apps/macos-swiftui/Tests/PTTCoreTests/ChallengeAndFeedbackTests.swift",
+        "apps/macos-swiftui/Tests/PTTCoreTests/GoalServiceTests.swift",
+        "apps/macos-swiftui/Tests/PTTCoreTests/ReportAndCLITests.swift",
+        "apps/macos-swiftui/Tests/PTTCoreTests/StorageTests.swift",
+        "apps/macos-swiftui/Tests/PTTCoreTests/WorkAndTimerTests.swift",
+        "apps/macos-swiftui/Tests/PTTMacAppTests/PTTMacAppStateContractTests.swift"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Package.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/ClockProvider.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/DomainModels.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/PTTError.swift",
+        "apps/macos-swiftui/Sources/PTTCore/PTTContainer.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/ChallengeService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/FeedbackService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/FiscalCalendar.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/GoalService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/LiveTimerService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/LocalCoachingService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/ReportAndExportService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/WorkLedgerService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Storage/SQLiteDatabase.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Storage/VaultStorage.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/AppViewModel.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/DesktopWorkspaceView.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/ExportRedactionPreviewSheet.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/MenuBarQuickCaptureView.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/NotificationScheduler.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/PTTMacApp.swift",
+        "apps/macos-swiftui/Sources/ptt-cli/main.swift"
+      ]
+    },
+    {
+      "brq_id": "BRQ-PTT-REPORT-BUS-002",
+      "title": "Year-End Goal Alignment & Holistic Performance Evidence Synthesis",
+      "srqs": [
+        "SRQ-PTT-CORE-DATA-001",
+        "SRQ-PTT-REPORT-USER-001"
+      ],
+      "caps": [
+        "CAP-PTT-CORE-DATA-001",
+        "CAP-PTT-CORE-INT-001",
+        "CAP-PTT-REPORT-DATA-001"
+      ],
+      "syrs": [
+        "SYR-PTT-CORE-DATA-001",
+        "SYR-PTT-CORE-INT-001",
+        "SYR-PTT-CORE-INT-002",
+        "SYR-PTT-REPORT-FUNC-001",
+        "SYR-PTT-REPORT-UIUX-001"
+      ],
+      "constraining_nfrs": [
+        "NFR-PTT-CORE-ACC-001",
+        "NFR-PTT-CORE-PERF-001",
+        "NFR-PTT-CORE-PRIV-001",
+        "NFR-PTT-CORE-REL-001",
+        "NFR-PTT-CORE-TEST-001",
+        "NFR-PTT-CORE-USE-001"
+      ],
+      "tasks": [
+        "TASK-0001",
+        "TASK-0002",
+        "TASK-0003",
+        "TASK-0004",
+        "TASK-0005",
+        "TASK-0006"
+      ],
+      "automated_tests": [
+        "apps/macos-swiftui/Tests/PTTMacAppTests/PTTMacAppStateContractTests.swift::sideBySideRedactionPreviewReflectionsAndAIDraftBadges",
+        "tests/sdet-contract/test_01_vault_and_interchange.TestVaultAndInterchangeContract.test_managed_attachment_sha256_copy_and_atomic_rollback_on_failure",
+        "tests/sdet-contract/test_01_vault_and_interchange.TestVaultAndInterchangeContract.test_portable_json_backup_restore_and_csv_export_roundtrip",
+        "tests/sdet-contract/test_01_vault_and_interchange.TestVaultAndInterchangeContract.test_vault_init_creates_wal_schema_and_seeds_defaults",
+        "tests/sdet-contract/test_05_reports_redaction_and_coaching.TestReportingRedactionCoachingAndPerfContract.test_local_coaching_loopback_enforcement_prompt_redaction_and_non_destructive_drafts",
+        "tests/sdet-contract/test_05_reports_redaction_and_coaching.TestReportingRedactionCoachingAndPerfContract.test_multi_horizon_rollups_deltas_redaction_reconciliation_and_zero_leak_exports"
+      ],
+      "stack_test_files": [
+        "apps/macos-swiftui/Tests/PTTCoreTests/ChallengeAndFeedbackTests.swift",
+        "apps/macos-swiftui/Tests/PTTCoreTests/GoalServiceTests.swift",
+        "apps/macos-swiftui/Tests/PTTCoreTests/ReportAndCLITests.swift",
+        "apps/macos-swiftui/Tests/PTTCoreTests/StorageTests.swift",
+        "apps/macos-swiftui/Tests/PTTCoreTests/WorkAndTimerTests.swift",
+        "apps/macos-swiftui/Tests/PTTMacAppTests/PTTMacAppStateContractTests.swift"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Package.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/ClockProvider.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/DomainModels.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/PTTError.swift",
+        "apps/macos-swiftui/Sources/PTTCore/PTTContainer.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/ChallengeService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/FeedbackService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/FiscalCalendar.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/GoalService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/LiveTimerService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/LocalCoachingService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/ReportAndExportService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/WorkLedgerService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Storage/SQLiteDatabase.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Storage/VaultStorage.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/AppViewModel.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/DesktopWorkspaceView.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/ExportRedactionPreviewSheet.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/MenuBarQuickCaptureView.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/NotificationScheduler.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/PTTMacApp.swift",
+        "apps/macos-swiftui/Sources/ptt-cli/main.swift"
+      ]
+    },
+    {
+      "brq_id": "BRQ-PTT-TIMELOG-BUS-001",
+      "title": "Categorized Time Allocation & Role-Adaptable Capture Granularity",
+      "srqs": [
+        "SRQ-PTT-TIMELOG-USER-001"
+      ],
+      "caps": [
+        "CAP-PTT-TIMELOG-SVC-001"
+      ],
+      "syrs": [
+        "SYR-PTT-CORE-INT-001",
+        "SYR-PTT-TIMELOG-FUNC-001",
+        "SYR-PTT-TIMELOG-STATE-001"
+      ],
+      "constraining_nfrs": [
+        "NFR-PTT-CORE-PERF-001",
+        "NFR-PTT-CORE-REL-001",
+        "NFR-PTT-CORE-TEST-001",
+        "NFR-PTT-CORE-USE-001"
+      ],
+      "tasks": [
+        "TASK-0001",
+        "TASK-0002",
+        "TASK-0003",
+        "TASK-0004",
+        "TASK-0005",
+        "TASK-0006"
+      ],
+      "automated_tests": [
+        "tests/sdet-contract/test_01_vault_and_interchange.TestVaultAndInterchangeContract.test_managed_attachment_sha256_copy_and_atomic_rollback_on_failure",
+        "tests/sdet-contract/test_01_vault_and_interchange.TestVaultAndInterchangeContract.test_vault_init_creates_wal_schema_and_seeds_defaults",
+        "tests/sdet-contract/test_03_work_ledger_and_timer.TestWorkLedgerAndLiveTimerContract.test_live_timer_singleton_auto_handoff_crash_persistence_and_idle_recovery",
+        "tests/sdet-contract/test_03_work_ledger_and_timer.TestWorkLedgerAndLiveTimerContract.test_single_primary_category_multi_goal_no_double_counting_and_custom_categories"
+      ],
+      "stack_test_files": [
+        "apps/macos-swiftui/Tests/PTTCoreTests/ChallengeAndFeedbackTests.swift",
+        "apps/macos-swiftui/Tests/PTTCoreTests/GoalServiceTests.swift",
+        "apps/macos-swiftui/Tests/PTTCoreTests/ReportAndCLITests.swift",
+        "apps/macos-swiftui/Tests/PTTCoreTests/StorageTests.swift",
+        "apps/macos-swiftui/Tests/PTTCoreTests/WorkAndTimerTests.swift",
+        "apps/macos-swiftui/Tests/PTTMacAppTests/PTTMacAppStateContractTests.swift"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Package.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/ClockProvider.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/DomainModels.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/PTTError.swift",
+        "apps/macos-swiftui/Sources/PTTCore/PTTContainer.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/ChallengeService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/FeedbackService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/FiscalCalendar.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/GoalService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/LiveTimerService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/LocalCoachingService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/ReportAndExportService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/WorkLedgerService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Storage/SQLiteDatabase.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Storage/VaultStorage.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/AppViewModel.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/DesktopWorkspaceView.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/ExportRedactionPreviewSheet.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/MenuBarQuickCaptureView.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/NotificationScheduler.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/PTTMacApp.swift",
+        "apps/macos-swiftui/Sources/ptt-cli/main.swift"
+      ]
+    }
+  ],
+  "task_to_code_inventory": {
+    "TASK-0001": {
+      "title": "Bootstrap Swift Package & Implement SQLite WAL Vault, Seed Taxonomy, Managed Attachments & JSON/CSV Interchange",
+      "status": "completed",
+      "linked_requirements": [
+        "SYR-PTT-CORE-DATA-001",
+        "NFR-PTT-CORE-REL-001",
+        "NFR-PTT-CORE-PERF-001",
+        "NFR-PTT-CORE-PRIV-001"
+      ],
+      "linked_adrs": [
+        "ADR-002",
+        "ADR-003",
+        "ADR-005"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Package.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/ClockProvider.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/DomainModels.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/PTTError.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Storage/SQLiteDatabase.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Storage/VaultStorage.swift"
+      ],
+      "test_files": [
+        "apps/macos-swiftui/Tests/PTTCoreTests/StorageTests.swift"
+      ]
+    },
+    "TASK-0002": {
+      "title": "Implement Fiscal Cycle Date Math, Goal Lifecycle, Immutable Revisions & Unplanned Sub-Types",
+      "status": "completed",
+      "linked_requirements": [
+        "SYR-PTT-GOALS-FUNC-001",
+        "NFR-PTT-CORE-TEST-001"
+      ],
+      "linked_adrs": [
+        "ADR-002",
+        "ADR-003",
+        "ADR-005"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Sources/PTTCore/Services/FiscalCalendar.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/GoalService.swift"
+      ],
+      "test_files": [
+        "apps/macos-swiftui/Tests/PTTCoreTests/GoalServiceTests.swift"
+      ]
+    },
+    "TASK-0003": {
+      "title": "Implement Single-Primary-Category Work Ledger, Custom Categories & Idle-Safe Live Focus Timer",
+      "status": "completed",
+      "linked_requirements": [
+        "SYR-PTT-TIMELOG-FUNC-001",
+        "SYR-PTT-TIMELOG-STATE-001",
+        "NFR-PTT-CORE-REL-001",
+        "NFR-PTT-CORE-PERF-001",
+        "NFR-PTT-CORE-TEST-001"
+      ],
+      "linked_adrs": [
+        "ADR-002",
+        "ADR-003",
+        "ADR-005"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Sources/PTTCore/Services/WorkLedgerService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/LiveTimerService.swift"
+      ],
+      "test_files": [
+        "apps/macos-swiftui/Tests/PTTCoreTests/WorkAndTimerTests.swift"
+      ]
+    },
+    "TASK-0004": {
+      "title": "Implement Multi-Dimensional Challenge Tracker, Growth-Goal Promotion & Manual Feedback Repository",
+      "status": "completed",
+      "linked_requirements": [
+        "SYR-PTT-CHAL-FUNC-001",
+        "SYR-PTT-FDBK-FUNC-001",
+        "NFR-PTT-CORE-TEST-001"
+      ],
+      "linked_adrs": [
+        "ADR-002",
+        "ADR-003",
+        "ADR-005"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Sources/PTTCore/Services/ChallengeService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/FeedbackService.swift"
+      ],
+      "test_files": [
+        "apps/macos-swiftui/Tests/PTTCoreTests/ChallengeAndFeedbackTests.swift"
+      ]
+    },
+    "TASK-0005": {
+      "title": "Implement Multi-Horizon Aggregation, Redaction Export Engine, LocalCoachingProvider & Headless ptt-cli",
+      "status": "completed",
+      "linked_requirements": [
+        "SYR-PTT-REPORT-FUNC-001",
+        "SYR-PTT-CORE-INT-001",
+        "SYR-PTT-CORE-INT-002",
+        "NFR-PTT-CORE-PRIV-001",
+        "NFR-PTT-CORE-PERF-001",
+        "NFR-PTT-CORE-TEST-001"
+      ],
+      "linked_adrs": [
+        "ADR-002",
+        "ADR-003",
+        "ADR-004",
+        "ADR-005"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Sources/PTTCore/Services/ReportAndExportService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/LocalCoachingService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/PTTContainer.swift",
+        "apps/macos-swiftui/Sources/ptt-cli/main.swift"
+      ],
+      "test_files": [
+        "apps/macos-swiftui/Tests/PTTCoreTests/ReportAndCLITests.swift"
+      ]
+    },
+    "TASK-0006": {
+      "title": "Implement Native macOS SwiftUI Dual-Surface Desktop Workspace & Menu-Bar Quick Capture App",
+      "status": "completed",
+      "linked_requirements": [
+        "SYR-PTT-CORE-UIUX-001",
+        "SYR-PTT-REPORT-UIUX-001",
+        "NFR-PTT-CORE-USE-001",
+        "NFR-PTT-CORE-ACC-001",
+        "NFR-PTT-CORE-PERF-001"
+      ],
+      "linked_adrs": [
+        "ADR-002",
+        "ADR-004"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Sources/PTTMacApp/AppViewModel.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/DesktopWorkspaceView.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/ExportRedactionPreviewSheet.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/MenuBarQuickCaptureView.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/NotificationScheduler.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/PTTMacApp.swift"
+      ],
+      "test_files": [
+        "apps/macos-swiftui/Tests/PTTMacAppTests/PTTMacAppStateContractTests.swift"
+      ]
+    }
+  },
+  "verifiable_ac_matrix": [
+    {
+      "ac_id": "NFR-PTT-CORE-ACC-001-AC01",
+      "requirement_id": "NFR-PTT-CORE-ACC-001",
+      "layer": "NFR",
+      "type": "ACC",
+      "statement": "Zero primary actions across quick capture, goal management, challenge/feedback logging, reflection prompts, and export preview require mouse/trackpad pointer interaction (0 pointer-only primary actions).",
+      "tasks": [
+        "TASK-0006"
+      ],
+      "automated_tests": [
+        "apps/macos-swiftui/Tests/PTTMacAppTests/PTTMacAppStateContractTests.swift::quickCaptureOpenLatencyBudgetKeyboardUsabilityAndAccessibilityBadges"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Sources/PTTMacApp/AppViewModel.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/DesktopWorkspaceView.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/ExportRedactionPreviewSheet.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/MenuBarQuickCaptureView.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/NotificationScheduler.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/PTTMacApp.swift"
+      ]
+    },
+    {
+      "ac_id": "NFR-PTT-CORE-ACC-001-AC02",
+      "requirement_id": "NFR-PTT-CORE-ACC-001",
+      "layer": "NFR",
+      "type": "ACC",
+      "statement": "All interactive controls expose non-empty accessibility labels/roles to macOS VoiceOver, goal health and AI draft badges pair color with explicit text/icon tokens, and text elements maintain >= 4.5:1 contrast across Light, Dark, and Increased-Contrast system appearances.",
+      "tasks": [
+        "TASK-0006"
+      ],
+      "automated_tests": [
+        "apps/macos-swiftui/Tests/PTTMacAppTests/PTTMacAppStateContractTests.swift::quickCaptureOpenLatencyBudgetKeyboardUsabilityAndAccessibilityBadges"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Sources/PTTMacApp/AppViewModel.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/DesktopWorkspaceView.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/ExportRedactionPreviewSheet.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/MenuBarQuickCaptureView.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/NotificationScheduler.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/PTTMacApp.swift"
+      ]
+    },
+    {
+      "ac_id": "NFR-PTT-CORE-PERF-001-AC01",
+      "requirement_id": "NFR-PTT-CORE-PERF-001",
+      "layer": "NFR",
+      "type": "PERF",
+      "statement": "Invoking the menu-bar / global-hotkey quick-capture surface renders an interactive focused input field within 150ms (p95) on Apple Silicon macOS.",
+      "tasks": [
+        "TASK-0001",
+        "TASK-0003",
+        "TASK-0005",
+        "TASK-0006"
+      ],
+      "automated_tests": [
+        "apps/macos-swiftui/Tests/PTTMacAppTests/PTTMacAppStateContractTests.swift::quickCaptureOpenLatencyBudgetKeyboardUsabilityAndAccessibilityBadges"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Package.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/ClockProvider.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/DomainModels.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/PTTError.swift",
+        "apps/macos-swiftui/Sources/PTTCore/PTTContainer.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/LiveTimerService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/LocalCoachingService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/ReportAndExportService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/WorkLedgerService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Storage/SQLiteDatabase.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Storage/VaultStorage.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/AppViewModel.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/DesktopWorkspaceView.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/ExportRedactionPreviewSheet.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/MenuBarQuickCaptureView.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/NotificationScheduler.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/PTTMacApp.swift",
+        "apps/macos-swiftui/Sources/ptt-cli/main.swift"
+      ]
+    },
+    {
+      "ac_id": "NFR-PTT-CORE-PERF-001-AC02",
+      "requirement_id": "NFR-PTT-CORE-PERF-001",
+      "layer": "NFR",
+      "type": "PERF",
+      "statement": "Committing a single work entry (excluding multi-megabyte external file copies) completes within 50ms (p95).",
+      "tasks": [
+        "TASK-0001",
+        "TASK-0003",
+        "TASK-0005",
+        "TASK-0006"
+      ],
+      "automated_tests": [
+        "tests/sdet-contract/test_05_reports_redaction_and_coaching.TestReportingRedactionCoachingAndPerfContract.test_single_entry_write_and_5_year_25k_entry_year_end_rollup_latency_budget"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Package.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/ClockProvider.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/DomainModels.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/PTTError.swift",
+        "apps/macos-swiftui/Sources/PTTCore/PTTContainer.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/LiveTimerService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/LocalCoachingService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/ReportAndExportService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/WorkLedgerService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Storage/SQLiteDatabase.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Storage/VaultStorage.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/AppViewModel.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/DesktopWorkspaceView.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/ExportRedactionPreviewSheet.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/MenuBarQuickCaptureView.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/NotificationScheduler.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/PTTMacApp.swift",
+        "apps/macos-swiftui/Sources/ptt-cli/main.swift"
+      ]
+    },
+    {
+      "ac_id": "NFR-PTT-CORE-PERF-001-AC03",
+      "requirement_id": "NFR-PTT-CORE-PERF-001",
+      "layer": "NFR",
+      "type": "PERF",
+      "statement": "Generating a full fiscal year-end alignment summary (including category totals, multi-goal rollups, unplanned breakdown, challenges, feedback, and historical cycle deltas) against a 5-year / 25,000-entry benchmark vault completes within 500ms (p95) excluding optional LLM inference.",
+      "tasks": [
+        "TASK-0001",
+        "TASK-0003",
+        "TASK-0005",
+        "TASK-0006"
+      ],
+      "automated_tests": [
+        "tests/sdet-contract/test_05_reports_redaction_and_coaching.TestReportingRedactionCoachingAndPerfContract.test_single_entry_write_and_5_year_25k_entry_year_end_rollup_latency_budget"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Package.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/ClockProvider.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/DomainModels.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/PTTError.swift",
+        "apps/macos-swiftui/Sources/PTTCore/PTTContainer.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/LiveTimerService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/LocalCoachingService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/ReportAndExportService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/WorkLedgerService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Storage/SQLiteDatabase.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Storage/VaultStorage.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/AppViewModel.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/DesktopWorkspaceView.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/ExportRedactionPreviewSheet.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/MenuBarQuickCaptureView.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/NotificationScheduler.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/PTTMacApp.swift",
+        "apps/macos-swiftui/Sources/ptt-cli/main.swift"
+      ]
+    },
+    {
+      "ac_id": "NFR-PTT-CORE-PRIV-001-AC01",
+      "requirement_id": "NFR-PTT-CORE-PRIV-001",
+      "layer": "NFR",
+      "type": "PRIV",
+      "statement": "Under normal operation, backup/restore, and periodic summary generation, the application initiates 0 outbound non-loopback network connections (0 analytics, telemetry, crash-reporting, or cloud-sync endpoints).",
+      "tasks": [
+        "TASK-0001",
+        "TASK-0005"
+      ],
+      "automated_tests": [
+        "tests/sdet-contract/test_05_reports_redaction_and_coaching.TestReportingRedactionCoachingAndPerfContract.test_multi_horizon_rollups_deltas_redaction_reconciliation_and_zero_leak_exports"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Package.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/ClockProvider.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/DomainModels.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/PTTError.swift",
+        "apps/macos-swiftui/Sources/PTTCore/PTTContainer.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/LocalCoachingService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/ReportAndExportService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Storage/SQLiteDatabase.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Storage/VaultStorage.swift",
+        "apps/macos-swiftui/Sources/ptt-cli/main.swift"
+      ]
+    },
+    {
+      "ac_id": "NFR-PTT-CORE-PRIV-001-AC02",
+      "requirement_id": "NFR-PTT-CORE-PRIV-001",
+      "layer": "NFR",
+      "type": "PRIV",
+      "statement": "When optional local HTTP LLM coaching is enabled, outbound sockets are restricted strictly to 127.0.0.0/8 or ::1/128; any configured external IP or non-loopback DNS hostname is rejected prior to connection establishment.",
+      "tasks": [
+        "TASK-0001",
+        "TASK-0005"
+      ],
+      "automated_tests": [
+        "tests/sdet-contract/test_05_reports_redaction_and_coaching.TestReportingRedactionCoachingAndPerfContract.test_local_coaching_loopback_enforcement_prompt_redaction_and_non_destructive_drafts"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Package.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/ClockProvider.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/DomainModels.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/PTTError.swift",
+        "apps/macos-swiftui/Sources/PTTCore/PTTContainer.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/LocalCoachingService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/ReportAndExportService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Storage/SQLiteDatabase.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Storage/VaultStorage.swift",
+        "apps/macos-swiftui/Sources/ptt-cli/main.swift"
+      ]
+    },
+    {
+      "ac_id": "NFR-PTT-CORE-PRIV-001-AC03",
+      "requirement_id": "NFR-PTT-CORE-PRIV-001",
+      "layer": "NFR",
+      "type": "PRIV",
+      "statement": "Exported Markdown, HTML, PDF, and redacted JSON outputs contain 0 occurrences of title, notes_md, external_urls, source_name, or attachment filenames belonging to records marked exclude_from_export=1.",
+      "tasks": [
+        "TASK-0001",
+        "TASK-0005"
+      ],
+      "automated_tests": [
+        "tests/sdet-contract/test_05_reports_redaction_and_coaching.TestReportingRedactionCoachingAndPerfContract.test_multi_horizon_rollups_deltas_redaction_reconciliation_and_zero_leak_exports"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Package.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/ClockProvider.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/DomainModels.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/PTTError.swift",
+        "apps/macos-swiftui/Sources/PTTCore/PTTContainer.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/LocalCoachingService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/ReportAndExportService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Storage/SQLiteDatabase.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Storage/VaultStorage.swift",
+        "apps/macos-swiftui/Sources/ptt-cli/main.swift"
+      ]
+    },
+    {
+      "ac_id": "NFR-PTT-CORE-REL-001-AC01",
+      "requirement_id": "NFR-PTT-CORE-REL-001",
+      "layer": "NFR",
+      "type": "REL",
+      "statement": "All database connections enforce PRAGMA journal_mode=WAL, PRAGMA synchronous>=NORMAL, PRAGMA busy_timeout>=5000, and PRAGMA foreign_keys=ON so concurrent menu-bar and desktop-window accesses never corrupt ptt-vault.sqlite.",
+      "tasks": [
+        "TASK-0001",
+        "TASK-0003"
+      ],
+      "automated_tests": [
+        "tests/sdet-contract/test_01_vault_and_interchange.TestVaultAndInterchangeContract.test_vault_init_creates_wal_schema_and_seeds_defaults"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Package.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/ClockProvider.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/DomainModels.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/PTTError.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/LiveTimerService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/WorkLedgerService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Storage/SQLiteDatabase.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Storage/VaultStorage.swift"
+      ]
+    },
+    {
+      "ac_id": "NFR-PTT-CORE-REL-001-AC02",
+      "requirement_id": "NFR-PTT-CORE-REL-001",
+      "layer": "NFR",
+      "type": "REL",
+      "statement": "If attachment file copying or database validation fails mid-operation, the transaction rolls back cleanly leaving 0 partial database rows and cleaning up any uncommitted staged attachment copy.",
+      "tasks": [
+        "TASK-0001",
+        "TASK-0003"
+      ],
+      "automated_tests": [
+        "tests/sdet-contract/test_01_vault_and_interchange.TestVaultAndInterchangeContract.test_managed_attachment_sha256_copy_and_atomic_rollback_on_failure"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Package.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/ClockProvider.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/DomainModels.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/PTTError.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/LiveTimerService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/WorkLedgerService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Storage/SQLiteDatabase.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Storage/VaultStorage.swift"
+      ]
+    },
+    {
+      "ac_id": "NFR-PTT-CORE-REL-001-AC03",
+      "requirement_id": "NFR-PTT-CORE-REL-001",
+      "layer": "NFR",
+      "type": "REL",
+      "statement": "Terminating and relaunching the application process while a Live Focus Timer is in RUNNING or SLEEP_IDLE_RECOVERY_PENDING state restores the exact persisted timer start timestamp and metadata with 0 lost sessions.",
+      "tasks": [
+        "TASK-0001",
+        "TASK-0003"
+      ],
+      "automated_tests": [
+        "tests/sdet-contract/test_03_work_ledger_and_timer.TestWorkLedgerAndLiveTimerContract.test_live_timer_singleton_auto_handoff_crash_persistence_and_idle_recovery"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Package.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/ClockProvider.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/DomainModels.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/PTTError.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/LiveTimerService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/WorkLedgerService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Storage/SQLiteDatabase.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Storage/VaultStorage.swift"
+      ]
+    },
+    {
+      "ac_id": "NFR-PTT-CORE-TEST-001-AC01",
+      "requirement_id": "NFR-PTT-CORE-TEST-001",
+      "layer": "NFR",
+      "type": "TEST",
+      "statement": "100% of domain/data/interface SYR acceptance criteria in sdet-requirements-manifest.json map to automated black-box test assertions in tests/sdet-contract/ executable against any stack's ptt-cli binary via --ptt-cli-bin <path>.",
+      "tasks": [
+        "TASK-0002",
+        "TASK-0003",
+        "TASK-0004",
+        "TASK-0005"
+      ],
+      "automated_tests": [
+        "tests/sdet-contract/test_05_reports_redaction_and_coaching.TestReportingRedactionCoachingAndPerfContract.test_single_entry_write_and_5_year_25k_entry_year_end_rollup_latency_budget"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Sources/PTTCore/PTTContainer.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/ChallengeService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/FeedbackService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/FiscalCalendar.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/GoalService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/LiveTimerService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/LocalCoachingService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/ReportAndExportService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/WorkLedgerService.swift",
+        "apps/macos-swiftui/Sources/ptt-cli/main.swift"
+      ]
+    },
+    {
+      "ac_id": "NFR-PTT-CORE-TEST-001-AC02",
+      "requirement_id": "NFR-PTT-CORE-TEST-001",
+      "layer": "NFR",
+      "type": "TEST",
+      "statement": "ptt-cli supports deterministic timestamp/clock injection (via explicit payload timestamps or --now <ISO-8601-UTC>) so timer state transitions, sleep/idle recovery, and multi-year fiscal rollups execute reproducibly in sub-second automated test runs with zero wall-clock sleeps.",
+      "tasks": [
+        "TASK-0002",
+        "TASK-0003",
+        "TASK-0004",
+        "TASK-0005"
+      ],
+      "automated_tests": [
+        "tests/sdet-contract/test_03_work_ledger_and_timer.TestWorkLedgerAndLiveTimerContract.test_live_timer_singleton_auto_handoff_crash_persistence_and_idle_recovery"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Sources/PTTCore/PTTContainer.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/ChallengeService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/FeedbackService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/FiscalCalendar.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/GoalService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/LiveTimerService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/LocalCoachingService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/ReportAndExportService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/WorkLedgerService.swift",
+        "apps/macos-swiftui/Sources/ptt-cli/main.swift"
+      ]
+    },
+    {
+      "ac_id": "NFR-PTT-CORE-USE-001-AC01",
+      "requirement_id": "NFR-PTT-CORE-USE-001",
+      "layer": "NFR",
+      "type": "USE",
+      "statement": "Submitting a default Quick Log requires at most 3 user inputs (title/summary, primary category\u2014pre-populated with smart last-used default\u2014and effort duration preset/minutes) and at most 4 keyboard tab stops from open to submit.",
+      "tasks": [
+        "TASK-0006"
+      ],
+      "automated_tests": [
+        "apps/macos-swiftui/Tests/PTTMacAppTests/PTTMacAppStateContractTests.swift::quickCaptureOpenLatencyBudgetKeyboardUsabilityAndAccessibilityBadges"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Sources/PTTMacApp/AppViewModel.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/DesktopWorkspaceView.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/ExportRedactionPreviewSheet.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/MenuBarQuickCaptureView.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/NotificationScheduler.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/PTTMacApp.swift"
+      ]
+    },
+    {
+      "ac_id": "NFR-PTT-CORE-USE-001-AC02",
+      "requirement_id": "NFR-PTT-CORE-USE-001",
+      "layer": "NFR",
+      "type": "USE",
+      "statement": "Every export confirmation view displays explicit counts of included vs. redacted items and reconciled total hours prior to writing to clipboard or disk.",
+      "tasks": [
+        "TASK-0006"
+      ],
+      "automated_tests": [
+        "apps/macos-swiftui/Tests/PTTMacAppTests/PTTMacAppStateContractTests.swift::quickCaptureOpenLatencyBudgetKeyboardUsabilityAndAccessibilityBadges"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Sources/PTTMacApp/AppViewModel.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/DesktopWorkspaceView.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/ExportRedactionPreviewSheet.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/MenuBarQuickCaptureView.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/NotificationScheduler.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/PTTMacApp.swift"
+      ]
+    },
+    {
+      "ac_id": "SYR-PTT-CHAL-FUNC-001-AC01",
+      "requirement_id": "SYR-PTT-CHAL-FUNC-001",
+      "layer": "SYR",
+      "type": "FUNC",
+      "statement": "Logging a challenge requires only title, dimension ('technical' | 'educational' | 'communication' | 'custom'), and occurred_date; qualitative notes_md, blocked_minutes (>= 0), severity, recurrence_key, work_entry_id, linked goal_ids, attachments, and exclude_from_export (default 0) are optional.",
+      "tasks": [
+        "TASK-0004"
+      ],
+      "automated_tests": [
+        "tests/sdet-contract/test_04_challenges_and_feedback.TestChallengesAndFeedbackContract.test_challenge_dimensions_recurrence_rollups_and_promote_to_goal"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Sources/PTTCore/Services/ChallengeService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/FeedbackService.swift"
+      ]
+    },
+    {
+      "ac_id": "SYR-PTT-CHAL-FUNC-001-AC02",
+      "requirement_id": "SYR-PTT-CHAL-FUNC-001",
+      "layer": "SYR",
+      "type": "FUNC",
+      "statement": "Challenges sharing a non-null recurrence_key are grouped in periodic queries to report occurrence count and cumulative blocked_minutes across the queried date window.",
+      "tasks": [
+        "TASK-0004"
+      ],
+      "automated_tests": [
+        "tests/sdet-contract/test_04_challenges_and_feedback.TestChallengesAndFeedbackContract.test_challenge_dimensions_recurrence_rollups_and_promote_to_goal"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Sources/PTTCore/Services/ChallengeService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/FeedbackService.swift"
+      ]
+    },
+    {
+      "ac_id": "SYR-PTT-CHAL-FUNC-001-AC03",
+      "requirement_id": "SYR-PTT-CHAL-FUNC-001",
+      "layer": "SYR",
+      "type": "FUNC",
+      "statement": "Invoking challenge.promote-to-goal on a challenge atomically creates either a new personal_growth goal (with origin_challenge_id set to the challenge ID) or a new goal_milestone on a specified existing goal, and links the challenge in challenge_links.",
+      "tasks": [
+        "TASK-0004"
+      ],
+      "automated_tests": [
+        "tests/sdet-contract/test_04_challenges_and_feedback.TestChallengesAndFeedbackContract.test_challenge_dimensions_recurrence_rollups_and_promote_to_goal"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Sources/PTTCore/Services/ChallengeService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/FeedbackService.swift"
+      ]
+    },
+    {
+      "ac_id": "SYR-PTT-CORE-DATA-001-AC01",
+      "requirement_id": "SYR-PTT-CORE-DATA-001",
+      "layer": "SYR",
+      "type": "DATA",
+      "statement": "Initializing a vault directory creates ptt-vault.sqlite with PRAGMA journal_mode=WAL and PRAGMA foreign_keys=ON, creates the attachments/ subdirectory, records migration version in schema_migrations, and seeds the 4 default primary categories and 4 default unplanned-work sub-types.",
+      "tasks": [
+        "TASK-0001"
+      ],
+      "automated_tests": [
+        "tests/sdet-contract/test_01_vault_and_interchange.TestVaultAndInterchangeContract.test_vault_init_creates_wal_schema_and_seeds_defaults"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Package.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/ClockProvider.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/DomainModels.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/PTTError.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Storage/SQLiteDatabase.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Storage/VaultStorage.swift"
+      ]
+    },
+    {
+      "ac_id": "SYR-PTT-CORE-DATA-001-AC02",
+      "requirement_id": "SYR-PTT-CORE-DATA-001",
+      "layer": "SYR",
+      "type": "DATA",
+      "statement": "The relational schema persists performance_cycles, goals, goal_revisions, goal_milestones, categories, unplanned_subtypes, work_entries, goal_evidence_links, active_timer_state, challenges, challenge_links, feedback_entries, feedback_links, attachments, reflection_checkins, and ai_draft_suggestions with strict foreign-key constraints.",
+      "tasks": [
+        "TASK-0001"
+      ],
+      "automated_tests": [
+        "tests/sdet-contract/test_01_vault_and_interchange.TestVaultAndInterchangeContract.test_vault_init_creates_wal_schema_and_seeds_defaults"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Package.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/ClockProvider.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/DomainModels.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/PTTError.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Storage/SQLiteDatabase.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Storage/VaultStorage.swift"
+      ]
+    },
+    {
+      "ac_id": "SYR-PTT-CORE-DATA-001-AC03",
+      "requirement_id": "SYR-PTT-CORE-DATA-001",
+      "layer": "SYR",
+      "type": "DATA",
+      "statement": "Ingesting a local file or screenshot attachment copies the binary into <vault>/attachments/<sha256_prefix16>-<sanitized_filename>, records byte size, MIME type, SHA-256 digest, and relative path in attachments, and verifies digest integrity on backup restore.",
+      "tasks": [
+        "TASK-0001"
+      ],
+      "automated_tests": [
+        "tests/sdet-contract/test_01_vault_and_interchange.TestVaultAndInterchangeContract.test_managed_attachment_sha256_copy_and_atomic_rollback_on_failure"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Package.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/ClockProvider.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/DomainModels.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/PTTError.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Storage/SQLiteDatabase.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Storage/VaultStorage.swift"
+      ]
+    },
+    {
+      "ac_id": "SYR-PTT-CORE-DATA-001-AC04",
+      "requirement_id": "SYR-PTT-CORE-DATA-001",
+      "layer": "SYR",
+      "type": "DATA",
+      "statement": "Exporting and restoring a full vault via ptt-vault-backup-v1.json (+ attachments/) round-trips 100% of canonical entities, IDs, timestamps (ISO-8601 UTC), and referential links across machines and across alternative stack implementations; tabular CSV export emits UTF-8 RFC-4180 files for work_entries, goals, challenges, and feedback_entries.",
+      "tasks": [
+        "TASK-0001"
+      ],
+      "automated_tests": [
+        "tests/sdet-contract/test_01_vault_and_interchange.TestVaultAndInterchangeContract.test_portable_json_backup_restore_and_csv_export_roundtrip"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Package.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/ClockProvider.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/DomainModels.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Models/PTTError.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Storage/SQLiteDatabase.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Storage/VaultStorage.swift"
+      ]
+    },
+    {
+      "ac_id": "SYR-PTT-CORE-INT-001-AC01",
+      "requirement_id": "SYR-PTT-CORE-INT-001",
+      "layer": "SYR",
+      "type": "INT",
+      "statement": "Every application stack implementation exposes a headless executable named ptt-cli accepting --vault <vault_dir> and JSON request payloads (via --json <payload> or stdin) and writing a single UTF-8 JSON response envelope to stdout.",
+      "tasks": [
+        "TASK-0005"
+      ],
+      "automated_tests": [
+        "tests/sdet-contract/test_01_vault_and_interchange.TestVaultAndInterchangeContract.test_vault_init_creates_wal_schema_and_seeds_defaults"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Sources/PTTCore/PTTContainer.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/LocalCoachingService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/ReportAndExportService.swift",
+        "apps/macos-swiftui/Sources/ptt-cli/main.swift"
+      ]
+    },
+    {
+      "ac_id": "SYR-PTT-CORE-INT-001-AC02",
+      "requirement_id": "SYR-PTT-CORE-INT-001",
+      "layer": "SYR",
+      "type": "INT",
+      "statement": "ptt-cli implements deterministic subcommands covering vault init/backup/restore/csv-export, cycle configure/list, category create/update/archive/list, goal create/revise/milestone/list, work log/update/list, timer start/status/wake/stop, challenge log/promote-to-goal/list, feedback log/list, reflection save/get, coach configure/draft, and report generate/export.",
+      "tasks": [
+        "TASK-0005"
+      ],
+      "automated_tests": [
+        "tests/sdet-contract/test_01_vault_and_interchange.TestVaultAndInterchangeContract.test_vault_init_creates_wal_schema_and_seeds_defaults"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Sources/PTTCore/PTTContainer.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/LocalCoachingService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/ReportAndExportService.swift",
+        "apps/macos-swiftui/Sources/ptt-cli/main.swift"
+      ]
+    },
+    {
+      "ac_id": "SYR-PTT-CORE-INT-001-AC03",
+      "requirement_id": "SYR-PTT-CORE-INT-001",
+      "layer": "SYR",
+      "type": "INT",
+      "statement": "Successful commands exit with code 0 and {\"ok\": true, \"data\": ...}; invalid inputs or policy violations exit with non-zero status and {\"ok\": false, \"error\": {\"code\": \"PTT-ERR-*\", \"message\": \"...\"}} without partial database writes.",
+      "tasks": [
+        "TASK-0005"
+      ],
+      "automated_tests": [
+        "tests/sdet-contract/test_01_vault_and_interchange.TestVaultAndInterchangeContract.test_managed_attachment_sha256_copy_and_atomic_rollback_on_failure"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Sources/PTTCore/PTTContainer.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/LocalCoachingService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/ReportAndExportService.swift",
+        "apps/macos-swiftui/Sources/ptt-cli/main.swift"
+      ]
+    },
+    {
+      "ac_id": "SYR-PTT-CORE-INT-002-AC01",
+      "requirement_id": "SYR-PTT-CORE-INT-002",
+      "layer": "SYR",
+      "type": "INT",
+      "statement": "Coaching provider configuration defaults to mode='disabled'; all core logging, goal tracking, analytics, reflection prompts, and export workflows execute deterministically with zero LLM dependencies when disabled or when a local runtime is unreachable.",
+      "tasks": [
+        "TASK-0005"
+      ],
+      "automated_tests": [
+        "tests/sdet-contract/test_05_reports_redaction_and_coaching.TestReportingRedactionCoachingAndPerfContract.test_local_coaching_loopback_enforcement_prompt_redaction_and_non_destructive_drafts"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Sources/PTTCore/PTTContainer.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/LocalCoachingService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/ReportAndExportService.swift",
+        "apps/macos-swiftui/Sources/ptt-cli/main.swift"
+      ]
+    },
+    {
+      "ac_id": "SYR-PTT-CORE-INT-002-AC02",
+      "requirement_id": "SYR-PTT-CORE-INT-002",
+      "layer": "SYR",
+      "type": "INT",
+      "statement": "Configuring mode='ollama_loopback' validates the target URL and rejects any host other than 127.0.0.1, ::1, or localhost (resolved strictly to loopback) with error code PTT-ERR-PRIVACY-ENDPOINT before opening any network socket.",
+      "tasks": [
+        "TASK-0005"
+      ],
+      "automated_tests": [
+        "tests/sdet-contract/test_05_reports_redaction_and_coaching.TestReportingRedactionCoachingAndPerfContract.test_local_coaching_loopback_enforcement_prompt_redaction_and_non_destructive_drafts"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Sources/PTTCore/PTTContainer.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/LocalCoachingService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/ReportAndExportService.swift",
+        "apps/macos-swiftui/Sources/ptt-cli/main.swift"
+      ]
+    },
+    {
+      "ac_id": "SYR-PTT-CORE-INT-002-AC03",
+      "requirement_id": "SYR-PTT-CORE-INT-002",
+      "layer": "SYR",
+      "type": "INT",
+      "statement": "When assembling an LLM prompt for audience_scope='redacted_export', the prompt builder strips titles, notes, URLs, and narratives of all work_entries, challenges, and feedback_entries where exclude_from_export=1; items with exclude_from_export=1 are included in prompts only when the user explicitly requests audience_scope='personal_coaching'.",
+      "tasks": [
+        "TASK-0005"
+      ],
+      "automated_tests": [
+        "tests/sdet-contract/test_05_reports_redaction_and_coaching.TestReportingRedactionCoachingAndPerfContract.test_local_coaching_loopback_enforcement_prompt_redaction_and_non_destructive_drafts"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Sources/PTTCore/PTTContainer.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/LocalCoachingService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/ReportAndExportService.swift",
+        "apps/macos-swiftui/Sources/ptt-cli/main.swift"
+      ]
+    },
+    {
+      "ac_id": "SYR-PTT-CORE-INT-002-AC04",
+      "requirement_id": "SYR-PTT-CORE-INT-002",
+      "layer": "SYR",
+      "type": "INT",
+      "statement": "LLM responses are persisted exclusively in ai_draft_suggestions with provider_id, model_name, and audience_scope metadata, leaving work_entries, goals, challenges, and feedback_entries byte-for-byte unchanged.",
+      "tasks": [
+        "TASK-0005"
+      ],
+      "automated_tests": [
+        "tests/sdet-contract/test_05_reports_redaction_and_coaching.TestReportingRedactionCoachingAndPerfContract.test_local_coaching_loopback_enforcement_prompt_redaction_and_non_destructive_drafts"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Sources/PTTCore/PTTContainer.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/LocalCoachingService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/ReportAndExportService.swift",
+        "apps/macos-swiftui/Sources/ptt-cli/main.swift"
+      ]
+    },
+    {
+      "ac_id": "SYR-PTT-CORE-UIUX-001-AC01",
+      "requirement_id": "SYR-PTT-CORE-UIUX-001",
+      "layer": "SYR",
+      "type": "UIUX",
+      "statement": "Mutations committed in MENU_BAR_QUICK_CAPTURE (work log saved, live timer started/stopped, or fast challenge logged) immediately propagate to DESKTOP_WORKSPACE views backed by the same vault without requiring manual window refresh or application restart.",
+      "tasks": [
+        "TASK-0006"
+      ],
+      "automated_tests": [
+        "apps/macos-swiftui/Tests/PTTMacAppTests/PTTMacAppStateContractTests.swift::dualSurfaceSyncTimerBadgesAndSilentReminderSuppression"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Sources/PTTMacApp/AppViewModel.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/DesktopWorkspaceView.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/ExportRedactionPreviewSheet.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/MenuBarQuickCaptureView.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/NotificationScheduler.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/PTTMacApp.swift"
+      ]
+    },
+    {
+      "ac_id": "SYR-PTT-CORE-UIUX-001-AC02",
+      "requirement_id": "SYR-PTT-CORE-UIUX-001",
+      "layer": "SYR",
+      "type": "UIUX",
+      "statement": "MENU_BAR_QUICK_CAPTURE opens with keyboard focus placed in the summary input field and allows tabbing sequentially through primary category, duration/timer toggle, optional goal tags, and keyboard submit (Command+Return or Return) plus Escape dismissal.",
+      "tasks": [
+        "TASK-0006"
+      ],
+      "automated_tests": [
+        "apps/macos-swiftui/Tests/PTTMacAppTests/PTTMacAppStateContractTests.swift::dualSurfaceSyncTimerBadgesAndSilentReminderSuppression"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Sources/PTTMacApp/AppViewModel.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/DesktopWorkspaceView.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/ExportRedactionPreviewSheet.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/MenuBarQuickCaptureView.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/NotificationScheduler.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/PTTMacApp.swift"
+      ]
+    },
+    {
+      "ac_id": "SYR-PTT-CORE-UIUX-001-AC03",
+      "requirement_id": "SYR-PTT-CORE-UIUX-001",
+      "layer": "SYR",
+      "type": "UIUX",
+      "statement": "When a Live Focus Timer is in RUNNING or SLEEP_IDLE_RECOVERY_PENDING state, the menu-bar indicator displays an explicit active or attention-needed badge so forgotten timers are immediately visible across macOS spaces.",
+      "tasks": [
+        "TASK-0006"
+      ],
+      "automated_tests": [
+        "apps/macos-swiftui/Tests/PTTMacAppTests/PTTMacAppStateContractTests.swift::dualSurfaceSyncTimerBadgesAndSilentReminderSuppression"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Sources/PTTMacApp/AppViewModel.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/DesktopWorkspaceView.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/ExportRedactionPreviewSheet.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/MenuBarQuickCaptureView.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/NotificationScheduler.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/PTTMacApp.swift"
+      ]
+    },
+    {
+      "ac_id": "SYR-PTT-CORE-UIUX-001-AC04",
+      "requirement_id": "SYR-PTT-CORE-UIUX-001",
+      "layer": "SYR",
+      "type": "UIUX",
+      "statement": "Notification scheduling defaults to DISABLED_SILENT; enabling SCHEDULED_DAILY_LOG or SCHEDULED_WEEKLY_REFLECTION fires local macOS notifications strictly at user-chosen days/times and suppresses duplicate alerts if the user has already logged an entry or completed the weekly reflection for that window.",
+      "tasks": [
+        "TASK-0006"
+      ],
+      "automated_tests": [
+        "apps/macos-swiftui/Tests/PTTMacAppTests/PTTMacAppStateContractTests.swift::dualSurfaceSyncTimerBadgesAndSilentReminderSuppression"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Sources/PTTMacApp/AppViewModel.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/DesktopWorkspaceView.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/ExportRedactionPreviewSheet.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/MenuBarQuickCaptureView.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/NotificationScheduler.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/PTTMacApp.swift"
+      ]
+    },
+    {
+      "ac_id": "SYR-PTT-FDBK-FUNC-001-AC01",
+      "requirement_id": "SYR-PTT-FDBK-FUNC-001",
+      "layer": "SYR",
+      "type": "FUNC",
+      "statement": "Logging a feedback entry requires source_name, source_role ('peer' | 'manager' | 'stakeholder' | 'self_other'), received_date, and non-empty notes_md, while optionally accepting external_urls, managed file/screenshot attachments, and exclude_from_export (default 0).",
+      "tasks": [
+        "TASK-0004"
+      ],
+      "automated_tests": [
+        "tests/sdet-contract/test_04_challenges_and_feedback.TestChallengesAndFeedbackContract.test_manual_feedback_links_missing_target_error_and_redaction_filtering"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Sources/PTTCore/Services/ChallengeService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/FeedbackService.swift"
+      ]
+    },
+    {
+      "ac_id": "SYR-PTT-FDBK-FUNC-001-AC02",
+      "requirement_id": "SYR-PTT-FDBK-FUNC-001",
+      "layer": "SYR",
+      "type": "FUNC",
+      "statement": "Feedback entries link via feedback_links to 0..N verified goal, work_entry, or challenge IDs; referencing a non-existent target ID fails atomically with PTT-ERR-NOT-FOUND.",
+      "tasks": [
+        "TASK-0004"
+      ],
+      "automated_tests": [
+        "tests/sdet-contract/test_04_challenges_and_feedback.TestChallengesAndFeedbackContract.test_manual_feedback_links_missing_target_error_and_redaction_filtering"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Sources/PTTCore/Services/ChallengeService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/FeedbackService.swift"
+      ]
+    },
+    {
+      "ac_id": "SYR-PTT-FDBK-FUNC-001-AC03",
+      "requirement_id": "SYR-PTT-FDBK-FUNC-001",
+      "layer": "SYR",
+      "type": "FUNC",
+      "statement": "Feedback entries with exclude_from_export=0 appear under linked goals and period summaries in both Full Vault and Redacted Export modes; entries with exclude_from_export=1 appear in Full Vault personal coaching views and are omitted completely from Redacted Export outputs.",
+      "tasks": [
+        "TASK-0004"
+      ],
+      "automated_tests": [
+        "tests/sdet-contract/test_04_challenges_and_feedback.TestChallengesAndFeedbackContract.test_manual_feedback_links_missing_target_error_and_redaction_filtering"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Sources/PTTCore/Services/ChallengeService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/FeedbackService.swift"
+      ]
+    },
+    {
+      "ac_id": "SYR-PTT-GOALS-FUNC-001-AC01",
+      "requirement_id": "SYR-PTT-GOALS-FUNC-001",
+      "layer": "SYR",
+      "type": "FUNC",
+      "statement": "Configuring a performance cycle with start_month M (1..12, default 1) deterministically computes the 12-month cycle window [YYYY-MM-01 .. end_of_month+11] and partitions it into 4 sequential 3-month fiscal quarters (Q1..Q4); multiple historical and active cycles coexist in performance_cycles.",
+      "tasks": [
+        "TASK-0002"
+      ],
+      "automated_tests": [
+        "tests/sdet-contract/test_02_goals_and_fiscal_cycles.TestGoalsAndFiscalCyclesContract.test_configurable_fiscal_cycle_quarters_and_multi_year_coexistence"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Sources/PTTCore/Services/FiscalCalendar.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/GoalService.swift"
+      ]
+    },
+    {
+      "ac_id": "SYR-PTT-GOALS-FUNC-001-AC02",
+      "requirement_id": "SYR-PTT-GOALS-FUNC-001",
+      "layer": "SYR",
+      "type": "FUNC",
+      "statement": "Creating a goal requires cycle_id, non-empty title, goal_kind ('assigned' | 'personal_growth'), and initial health_status (default 'on_track'); optional milestones can be added and toggled between incomplete and completed.",
+      "tasks": [
+        "TASK-0002"
+      ],
+      "automated_tests": [
+        "tests/sdet-contract/test_02_goals_and_fiscal_cycles.TestGoalsAndFiscalCyclesContract.test_goal_lifecycle_milestones_and_immutable_revision_snapshots"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Sources/PTTCore/Services/FiscalCalendar.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/GoalService.swift"
+      ]
+    },
+    {
+      "ac_id": "SYR-PTT-GOALS-FUNC-001-AC03",
+      "requirement_id": "SYR-PTT-GOALS-FUNC-001",
+      "layer": "SYR",
+      "type": "FUNC",
+      "statement": "Revising any goal attribute (title, description, priority, or health_status including 'retired') appends an immutable row in goal_revisions with incremented revision_number, full previous_snapshot_json, change_summary, and UTC timestamp while preserving all existing goal_evidence_links.",
+      "tasks": [
+        "TASK-0002"
+      ],
+      "automated_tests": [
+        "tests/sdet-contract/test_02_goals_and_fiscal_cycles.TestGoalsAndFiscalCyclesContract.test_goal_lifecycle_milestones_and_immutable_revision_snapshots"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Sources/PTTCore/Services/FiscalCalendar.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/GoalService.swift"
+      ]
+    },
+    {
+      "ac_id": "SYR-PTT-GOALS-FUNC-001-AC04",
+      "requirement_id": "SYR-PTT-GOALS-FUNC-001",
+      "layer": "SYR",
+      "type": "FUNC",
+      "statement": "Any work entry with zero rows in goal_evidence_links is classified in alignment calculations as Unplanned / Non-Goal work, optionally tagged with a default or user-created unplanned_subtype_id; linking one or more goal_ids clears unplanned_subtype_id or rejects conflicting goal+unplanned payloads with PTT-ERR-VALIDATION.",
+      "tasks": [
+        "TASK-0002"
+      ],
+      "automated_tests": [
+        "tests/sdet-contract/test_02_goals_and_fiscal_cycles.TestGoalsAndFiscalCyclesContract.test_unplanned_work_classification_and_conflict_validation"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Sources/PTTCore/Services/FiscalCalendar.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/GoalService.swift"
+      ]
+    },
+    {
+      "ac_id": "SYR-PTT-REPORT-FUNC-001-AC01",
+      "requirement_id": "SYR-PTT-REPORT-FUNC-001",
+      "layer": "SYR",
+      "type": "FUNC",
+      "statement": "For any weekly, monthly, fiscal-quarterly, or fiscal-year-end window, sum(category_minutes) across primary categories equals total_logged_minutes (100% invariant), and goal_aligned_minutes + unplanned_minutes equals total_logged_minutes without double-counting multi-goal work entries.",
+      "tasks": [
+        "TASK-0005"
+      ],
+      "automated_tests": [
+        "tests/sdet-contract/test_05_reports_redaction_and_coaching.TestReportingRedactionCoachingAndPerfContract.test_multi_horizon_rollups_deltas_redaction_reconciliation_and_zero_leak_exports"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Sources/PTTCore/PTTContainer.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/LocalCoachingService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/ReportAndExportService.swift",
+        "apps/macos-swiftui/Sources/ptt-cli/main.swift"
+      ]
+    },
+    {
+      "ac_id": "SYR-PTT-REPORT-FUNC-001-AC02",
+      "requirement_id": "SYR-PTT-REPORT-FUNC-001",
+      "layer": "SYR",
+      "type": "FUNC",
+      "statement": "Per-goal alignment rollups report linked_entry_count, supporting_evidence_minutes (attributing each linked entry's duration to that goal's individual evidence view while marking shared multi-goal entries clearly so cross-goal sums are never mistaken for additive total hours), goal health status, milestone completion ratio, revision history, linked feedback, and linked challenges.",
+      "tasks": [
+        "TASK-0005"
+      ],
+      "automated_tests": [
+        "tests/sdet-contract/test_05_reports_redaction_and_coaching.TestReportingRedactionCoachingAndPerfContract.test_multi_horizon_rollups_deltas_redaction_reconciliation_and_zero_leak_exports"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Sources/PTTCore/PTTContainer.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/LocalCoachingService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/ReportAndExportService.swift",
+        "apps/macos-swiftui/Sources/ptt-cli/main.swift"
+      ]
+    },
+    {
+      "ac_id": "SYR-PTT-REPORT-FUNC-001-AC03",
+      "requirement_id": "SYR-PTT-REPORT-FUNC-001",
+      "layer": "SYR",
+      "type": "FUNC",
+      "statement": "Generating a report in view_mode='redacted_export' omits titles, notes, URLs, and attachments of all work_entries, challenges, and feedback_entries with exclude_from_export=1, preserves exact total_logged_minutes and per-primary-category minute totals, and\u2014when include_unlisted_reconciliation_line=true (default true)\u2014emits an anonymized reconciliation line 'Private / Unlisted Work ({hours}h)' equal to sum(duration_minutes where exclude_from_export=1).",
+      "tasks": [
+        "TASK-0005"
+      ],
+      "automated_tests": [
+        "tests/sdet-contract/test_05_reports_redaction_and_coaching.TestReportingRedactionCoachingAndPerfContract.test_multi_horizon_rollups_deltas_redaction_reconciliation_and_zero_leak_exports"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Sources/PTTCore/PTTContainer.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/LocalCoachingService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/ReportAndExportService.swift",
+        "apps/macos-swiftui/Sources/ptt-cli/main.swift"
+      ]
+    },
+    {
+      "ac_id": "SYR-PTT-REPORT-FUNC-001-AC04",
+      "requirement_id": "SYR-PTT-REPORT-FUNC-001",
+      "layer": "SYR",
+      "type": "FUNC",
+      "statement": "Historical cycle comparison computes percentage-point and minute deltas for primary categories, unplanned work share, and total blocked_minutes against a selected prior period or prior performance cycle; curated exports render deterministically to Markdown, standalone HTML, and PDF.",
+      "tasks": [
+        "TASK-0005"
+      ],
+      "automated_tests": [
+        "tests/sdet-contract/test_05_reports_redaction_and_coaching.TestReportingRedactionCoachingAndPerfContract.test_multi_horizon_rollups_deltas_redaction_reconciliation_and_zero_leak_exports"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Sources/PTTCore/PTTContainer.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/LocalCoachingService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/ReportAndExportService.swift",
+        "apps/macos-swiftui/Sources/ptt-cli/main.swift"
+      ]
+    },
+    {
+      "ac_id": "SYR-PTT-REPORT-UIUX-001-AC01",
+      "requirement_id": "SYR-PTT-REPORT-UIUX-001",
+      "layer": "SYR",
+      "type": "UIUX",
+      "statement": "Triggering Copy to Clipboard or File Export from any periodic or year-end summary opens a two-pane preview displaying FULL_VAULT_SOURCE (highlighting excluded private items with redaction badges) alongside REDACTED_EXPORT_OUTPUT (exact output to be copied/saved), plus a toggle for the anonymized 'Private / Unlisted Work (Xh)' reconciliation row.",
+      "tasks": [
+        "TASK-0006"
+      ],
+      "automated_tests": [
+        "apps/macos-swiftui/Tests/PTTMacAppTests/PTTMacAppStateContractTests.swift::sideBySideRedactionPreviewReflectionsAndAIDraftBadges"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Sources/PTTMacApp/AppViewModel.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/DesktopWorkspaceView.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/ExportRedactionPreviewSheet.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/MenuBarQuickCaptureView.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/NotificationScheduler.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/PTTMacApp.swift"
+      ]
+    },
+    {
+      "ac_id": "SYR-PTT-REPORT-UIUX-001-AC02",
+      "requirement_id": "SYR-PTT-REPORT-UIUX-001",
+      "layer": "SYR",
+      "type": "UIUX",
+      "statement": "Each weekly, monthly, quarterly, and year-end summary view presents editable structured self-reflection prompts (seeded with default_reflection_prompts) that save directly to reflection_checkins whether local AI coaching is enabled or COACHING_DISABLED.",
+      "tasks": [
+        "TASK-0006"
+      ],
+      "automated_tests": [
+        "apps/macos-swiftui/Tests/PTTMacAppTests/PTTMacAppStateContractTests.swift::sideBySideRedactionPreviewReflectionsAndAIDraftBadges"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Sources/PTTMacApp/AppViewModel.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/DesktopWorkspaceView.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/ExportRedactionPreviewSheet.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/MenuBarQuickCaptureView.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/NotificationScheduler.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/PTTMacApp.swift"
+      ]
+    },
+    {
+      "ac_id": "SYR-PTT-REPORT-UIUX-001-AC03",
+      "requirement_id": "SYR-PTT-REPORT-UIUX-001",
+      "layer": "SYR",
+      "type": "UIUX",
+      "statement": "Any text generated by LocalCoachingProvider displays an explicit LOCAL_AI_DRAFT_UNREVIEWED badge (including provider/model label) until edited and accepted by the user (USER_EDITED_DRAFT), and includes a one-click Discard Draft control.",
+      "tasks": [
+        "TASK-0006"
+      ],
+      "automated_tests": [
+        "apps/macos-swiftui/Tests/PTTMacAppTests/PTTMacAppStateContractTests.swift::sideBySideRedactionPreviewReflectionsAndAIDraftBadges"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Sources/PTTMacApp/AppViewModel.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/DesktopWorkspaceView.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/ExportRedactionPreviewSheet.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/MenuBarQuickCaptureView.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/NotificationScheduler.swift",
+        "apps/macos-swiftui/Sources/PTTMacApp/PTTMacApp.swift"
+      ]
+    },
+    {
+      "ac_id": "SYR-PTT-TIMELOG-FUNC-001-AC01",
+      "requirement_id": "SYR-PTT-TIMELOG-FUNC-001",
+      "layer": "SYR",
+      "type": "FUNC",
+      "statement": "Creating or updating a work entry requires a non-empty title, a valid non-archived primary_category_id (or preserves an archived category on historical edits), an occurred_date, and duration_minutes between 1 and 1440; missing or out-of-range fields fail with PTT-ERR-VALIDATION.",
+      "tasks": [
+        "TASK-0003"
+      ],
+      "automated_tests": [
+        "tests/sdet-contract/test_03_work_ledger_and_timer.TestWorkLedgerAndLiveTimerContract.test_single_primary_category_multi_goal_no_double_counting_and_custom_categories"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Sources/PTTCore/Services/LiveTimerService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/WorkLedgerService.swift"
+      ]
+    },
+    {
+      "ac_id": "SYR-PTT-TIMELOG-FUNC-001-AC02",
+      "requirement_id": "SYR-PTT-TIMELOG-FUNC-001",
+      "layer": "SYR",
+      "type": "FUNC",
+      "statement": "Linking a work entry to zero, one, or multiple goal_ids inserts deduplicated rows in goal_evidence_links while storing duration_minutes once on work_entries so sum(duration_minutes) grouped by primary_category_id always equals 100% of total logged minutes for any date window.",
+      "tasks": [
+        "TASK-0003"
+      ],
+      "automated_tests": [
+        "tests/sdet-contract/test_03_work_ledger_and_timer.TestWorkLedgerAndLiveTimerContract.test_single_primary_category_multi_goal_no_double_counting_and_custom_categories"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Sources/PTTCore/Services/LiveTimerService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/WorkLedgerService.swift"
+      ]
+    },
+    {
+      "ac_id": "SYR-PTT-TIMELOG-FUNC-001-AC03",
+      "requirement_id": "SYR-PTT-TIMELOG-FUNC-001",
+      "layer": "SYR",
+      "type": "FUNC",
+      "statement": "Users can create custom primary categories, rename categories, change sort_order, and archive categories; archiving a category hides it from new-entry pickers while preserving full historical attribution and category totals on prior work entries, and duplicate active category names fail with PTT-ERR-CONFLICT.",
+      "tasks": [
+        "TASK-0003"
+      ],
+      "automated_tests": [
+        "tests/sdet-contract/test_03_work_ledger_and_timer.TestWorkLedgerAndLiveTimerContract.test_single_primary_category_multi_goal_no_double_counting_and_custom_categories"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Sources/PTTCore/Services/LiveTimerService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/WorkLedgerService.swift"
+      ]
+    },
+    {
+      "ac_id": "SYR-PTT-TIMELOG-FUNC-001-AC04",
+      "requirement_id": "SYR-PTT-TIMELOG-FUNC-001",
+      "layer": "SYR",
+      "type": "FUNC",
+      "statement": "Work entries accept Markdown notes, validated http/https/local-scheme external URLs, and 0..N file/screenshot paths that are atomically copied into <vault>/attachments/ before the transaction commits.",
+      "tasks": [
+        "TASK-0003"
+      ],
+      "automated_tests": [
+        "tests/sdet-contract/test_03_work_ledger_and_timer.TestWorkLedgerAndLiveTimerContract.test_single_primary_category_multi_goal_no_double_counting_and_custom_categories"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Sources/PTTCore/Services/LiveTimerService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/WorkLedgerService.swift"
+      ]
+    },
+    {
+      "ac_id": "SYR-PTT-TIMELOG-STATE-001-AC01",
+      "requirement_id": "SYR-PTT-TIMELOG-STATE-001",
+      "layer": "SYR",
+      "type": "STATE",
+      "statement": "Starting a Live Focus Timer transitions active_timer_state from IDLE to RUNNING with title, primary_category_id, optional goal_ids, and UTC started_at persisted in SQLite so process restarts preserve the running session.",
+      "tasks": [
+        "TASK-0003"
+      ],
+      "automated_tests": [
+        "tests/sdet-contract/test_03_work_ledger_and_timer.TestWorkLedgerAndLiveTimerContract.test_live_timer_singleton_auto_handoff_crash_persistence_and_idle_recovery"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Sources/PTTCore/Services/LiveTimerService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/WorkLedgerService.swift"
+      ]
+    },
+    {
+      "ac_id": "SYR-PTT-TIMELOG-STATE-001-AC02",
+      "requirement_id": "SYR-PTT-TIMELOG-STATE-001",
+      "layer": "SYR",
+      "type": "STATE",
+      "statement": "Starting a new timer while active_timer_state is RUNNING atomically stops and commits the prior running session as a saved live_timer work entry (rounded up to a minimum of 1 minute) before transitioning the new timer into RUNNING.",
+      "tasks": [
+        "TASK-0003"
+      ],
+      "automated_tests": [
+        "tests/sdet-contract/test_03_work_ledger_and_timer.TestWorkLedgerAndLiveTimerContract.test_live_timer_singleton_auto_handoff_crash_persistence_and_idle_recovery"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Sources/PTTCore/Services/LiveTimerService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/WorkLedgerService.swift"
+      ]
+    },
+    {
+      "ac_id": "SYR-PTT-TIMELOG-STATE-001-AC03",
+      "requirement_id": "SYR-PTT-TIMELOG-STATE-001",
+      "layer": "SYR",
+      "type": "STATE",
+      "statement": "When macOS wakes from system sleep or user inactivity exceeds default_idle_threshold_seconds (900s, user-configurable) during a RUNNING session, active_timer_state transitions to SLEEP_IDLE_RECOVERY_PENDING recording detected_idle_seconds.",
+      "tasks": [
+        "TASK-0003"
+      ],
+      "automated_tests": [
+        "tests/sdet-contract/test_03_work_ledger_and_timer.TestWorkLedgerAndLiveTimerContract.test_live_timer_singleton_auto_handoff_crash_persistence_and_idle_recovery"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Sources/PTTCore/Services/LiveTimerService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/WorkLedgerService.swift"
+      ]
+    },
+    {
+      "ac_id": "SYR-PTT-TIMELOG-STATE-001-AC04",
+      "requirement_id": "SYR-PTT-TIMELOG-STATE-001",
+      "layer": "SYR",
+      "type": "STATE",
+      "statement": "Resolving SLEEP_IDLE_RECOVERY_PENDING applies deterministic duration math: KEEP_ALL commits full elapsed time, TRIM_IDLE subtracts detected_idle_seconds from elapsed time (clamped to >= 1 minute if active time > 0, otherwise discarded), and DISCARD clears active_timer_state to IDLE without creating a work entry.",
+      "tasks": [
+        "TASK-0003"
+      ],
+      "automated_tests": [
+        "tests/sdet-contract/test_03_work_ledger_and_timer.TestWorkLedgerAndLiveTimerContract.test_live_timer_singleton_auto_handoff_crash_persistence_and_idle_recovery"
+      ],
+      "code_files": [
+        "apps/macos-swiftui/Sources/PTTCore/Services/LiveTimerService.swift",
+        "apps/macos-swiftui/Sources/PTTCore/Services/WorkLedgerService.swift"
+      ]
+    }
+  ]
+}

@@ -610,22 +610,13 @@ private struct GoalHealthBadge: View {
     let status: String
 
     var body: some View {
-        let (icon, label): (String, String) = {
-            switch status {
-            case "on_track": return ("checkmark.seal.fill", "ON TRACK")
-            case "at_risk": return ("exclamationmark.triangle.fill", "AT RISK")
-            case "blocked": return ("octagon.fill", "BLOCKED")
-            case "completed": return ("star.circle.fill", "COMPLETED")
-            case "retired": return ("archivebox.fill", "RETIRED")
-            default: return ("circle", status.uppercased())
-            }
-        }()
-        Label(label, systemImage: icon)
+        let tokens = AppViewModel.goalHealthBadgeTokens(for: status)
+        Label(tokens.label, systemImage: tokens.icon)
             .font(.caption2.weight(.bold))
             .padding(.horizontal, 7)
             .padding(.vertical, 3)
             .background(.quaternary, in: Capsule())
-            .accessibilityLabel("Goal health status \(label)")
+            .accessibilityLabel(tokens.accessibilityLabel)
     }
 }
 

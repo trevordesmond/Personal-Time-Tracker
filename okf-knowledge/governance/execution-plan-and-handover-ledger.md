@@ -2,9 +2,10 @@
 document_type: execution_plan_and_handover_ledger
 id: GOV-PTT-PLAN-001
 status: active
-current_phase: "Phase 8 (Optional Multi-Stack Demo Track) / Phase 9 (Reconciliation Audit & v0.1.0 Release Sign-Off)"
-last_updated: "2026-11-27"
-latest_demo_tag: "demo/stage-08-macos-app-v0.1"
+current_phase: "v0.1.0 Released & Signed Off (Phase 9 Complete; Optional Phase 8 Deferred)"
+last_updated: "2026-11-30"
+latest_demo_tag: "demo/stage-09-release-v0.1.0"
+latest_release_tag: "v0.1.0"
 owner: "Product Owner & Agent Supervisor"
 ---
 
@@ -33,14 +34,14 @@ Every new session **must** execute these four steps before authoring specificati
 
 | Dimension | Current Value |
 |---|---|
-| **Active Phase** | **Phase 8 *(Optional Multi-Stack Parity Demo)* / Phase 9 *(Reconciliation Audit & `v0.1.0` Release Sign-Off)*** |
-| **Completed Phases** | Phase 1 (`BRQ`), Phase 2 (`SRQ`), Phase 3 (`ADR-002..005`, `ARC`, `CAP`), Phase 4 (`11 SYR` + `6 NFR`), Phase 5 (`CHG-2026-001`, `TASK-0001..0006`, `RED` SDET Suite), Phase 6 (`PTTCore` + `ptt-cli` `GREEN`), Phase 7 (`PTTMacApp` Native macOS SwiftUI Menu-Bar + Desktop App & UI State Contract Tests) |
-| **Latest Demo Checkpoint Tag** | `demo/stage-08-macos-app-v0.1` |
-| **Prior Demo Checkpoint Tags** | `demo/stage-01-brq-baseline` (`c2e9858`), `demo/stage-02-brq-approved` (`c636fd6`), `demo/stage-03-srq-baseline` (`e17d500`), `demo/stage-04-architecture-approved` (`84c936d`), `demo/stage-05-syr-nfr-contract-ready` (`ae5c0d5`), `demo/stage-06-sdet-red-and-task-packets` (`a0bc8be`), `demo/stage-07-domain-and-cli-green` (`388b6a2`) |
-| **Requirements Inventory** | **44 Approved Total:** `10 BRQ`, `9 SRQ`, `8 CAP`, `11 SYR`, `6 NFR` |
-| **Architecture, Tasks & SDET** | `5 ADRs`, `1 ARC`, `1 Change Proposal` (`CHG-2026-001`), **`6/6 Tasks Completed` (`TASK-0001..0006`)**, **Black-Box SDET Suite: `GREEN` (`13/13` tests passing)** + **Swift Core & UI Contract Suites: `6/6` suites (`7/7` tests) passing** |
-| **Deterministic Gate Status** | **Gate 1 `PASS`, Gate 2 `PASS`, Swift Build `0` Warnings, Swift Tests `7/7 PASS`, Black-Box SDET `13/13 GREEN`** |
-| **Primary Target Implementation** | `apps/macos-swiftui/` (`PTTCore`, `ptt-cli`, and `PTTMacApp` all complete and verified) |
+| **Active Phase** | **`v0.1.0` Released & Signed Off (`REL-PTT-v0.1.0` — Phase 9 Complete; Optional Phase 8 Deferred)** |
+| **Completed Phases** | Phase 1 (`BRQ`), Phase 2 (`SRQ`), Phase 3 (`ADR-002..005`, `ARC`, `CAP`), Phase 4 (`11 SYR` + `6 NFR`), Phase 5 (`CHG-2026-001`, `TASK-0001..0006`, `RED` SDET Suite), Phase 6 (`PTTCore` + `ptt-cli` `GREEN`), Phase 7 (`PTTMacApp` Native macOS SwiftUI Menu-Bar + Desktop App), **Phase 9 (`DRIFT-2026-001`, Gate 3 `55/55` AC Matrix, `.app`/`.zip`/`.dmg` Packager & `REL-PTT-v0.1.0` Sign-Off)** |
+| **Latest Release & Demo Tags** | **`v0.1.0`** & **`demo/stage-09-release-v0.1.0`** |
+| **Prior Demo Checkpoint Tags** | `demo/stage-01-brq-baseline` (`c2e9858`), `demo/stage-02-brq-approved` (`c636fd6`), `demo/stage-03-srq-baseline` (`e17d500`), `demo/stage-04-architecture-approved` (`84c936d`), `demo/stage-05-syr-nfr-contract-ready` (`ae5c0d5`), `demo/stage-06-sdet-red-and-task-packets` (`a0bc8be`), `demo/stage-07-domain-and-cli-green` (`388b6a2`), `demo/stage-08-macos-app-v0.1` (`2ff5122`) |
+| **Requirements Inventory** | **44 Approved Total:** `10 BRQ`, `9 SRQ`, `8 CAP`, `11 SYR` (`40` ACs), `6 NFR` (`15` ACs) — **`55/55` (`100.0%`) Verifiable ACs Covered** |
+| **Architecture, Tasks & SDET** | `5 ADRs`, `1 ARC`, `1 Change Proposal` (`CHG-2026-001` — `Released_v0.1.0`), **`6/6 Tasks Completed` (`TASK-0001..0006` -> `28/28` Governed Files)**, **Black-Box SDET Suite: `GREEN` (`13/13` tests)** + **Swift Core & UI Contract Suites: `6/6` suites (`8/8` tests) passing** |
+| **Deterministic Gate Status** | **Gate 1 `PASS`, Gate 1b `PASS`, Gate 2 `PASS`, Gate 3 `PASS` (`0` Drift Violations), Swift Build `0` Warnings, Signed `.app`/`.zip`/`.dmg` Verified** |
+| **Primary Target Implementation** | `apps/macos-swiftui/` (`PTTCore`, `ptt-cli`, and `PTTMacApp` packaged via `tools/package_macos_release.sh`) |
 
 ---
 
@@ -87,8 +88,8 @@ Future sessions and coding agents **must never** violate these approved invarian
 | **Phase 5** | **Change Control, Task Decomposition & Test-First (`RED`) SDET Suite:** Author `CHG-2026-001`, bounded `TASK-0001..N` packets (explicit read/write paths & stop conditions), and build the black-box `tests/sdet-contract/` Python `unittest` harness failing `RED` until an app binary exists. | Agent Supervisor, SDET Lead | `demo/stage-06-sdet-red-and-task-packets` | **DONE** |
 | **Phase 6** | **Core Domain Engine & Headless CLI (`GREEN` on `apps/macos-swiftui/`):** Implement Swift package `PTTCore` + `ptt-cli` (`TASK-0001`–`TASK-0005`: SQLite WAL migrations, attachment store, goals/revisions, work/timer engine, challenges/feedback, fiscal reports/redaction, local LLM adapters) and pass 100% of `tests/sdet-contract/`. | Agent Supervisor / Engineer, SDET Lead | `demo/stage-07-domain-and-cli-green` | **DONE** |
 | **Phase 7** | **Native macOS Desktop & Menu-Bar App (`apps/macos-swiftui/`):** Build SwiftUI `MenuBarExtra` + global hotkey popover, full Desktop Window workspace, Swift Charts analytics, reflection check-ins, side-by-side redaction preview, Markdown/HTML/PDF export, opt-in notifications, and UI/accessibility tests (`TASK-0006`). | Agent Supervisor / Engineer, UI/UX Lead | `demo/stage-08-macos-app-v0.1` | **DONE** |
-| **Phase 8** | *(Optional Demo Track)* **Multi-Stack Parity Proof (`apps/macos-electron/` or `apps/macos-tauri/`):** Implement a competing stack from the identical `CAP`/`SYR`/`NFR` control plane, pass the same `tests/sdet-contract/` suite, and demonstrate cross-stack vault portability. | Multi-Role Demo Teams | `demo/stage-09-multistack-parity` | **OPTIONAL / NEXT** |
-| **Phase 9** | **Reconciliation Audit, Packaging & Release Sign-Off (`REL-PTT-v0.1`):** Run full traceability & drift reconciliation across `BRQ -> SRQ -> CAP -> SYR/NFR -> TASK -> TEST -> CODE`, produce release evidence in `okf-knowledge/evidence/`, and sign off `v0.1.0`. | Release Authority | `v0.1.0` | **NEXT** |
+| **Phase 8** | *(Optional Demo Track)* **Multi-Stack Parity Proof (`apps/macos-electron/` or `apps/macos-tauri/`):** Implement a competing stack from the identical `CAP`/`SYR`/`NFR` control plane, pass the same `tests/sdet-contract/` suite, and demonstrate cross-stack vault portability. | Multi-Role Demo Teams | `demo/stage-09-multistack-parity` | **DEFERRED (OPTIONAL)** |
+| **Phase 9** | **Reconciliation Audit, Packaging & Release Sign-Off (`REL-PTT-v0.1.0`):** Run full traceability & drift reconciliation across `BRQ -> SRQ -> CAP -> SYR/NFR -> TASK -> TEST -> CODE`, package signed macOS `.app`/`.zip`/`.dmg`, produce release evidence in `okf-knowledge/evidence/`, and sign off `v0.1.0`. | Release Authority | `demo/stage-09-release-v0.1.0`<br>`v0.1.0` | **DONE** |
 
 ---
 
@@ -222,3 +223,20 @@ Before ending a session, tagging a milestone, or handing off due to context-wind
   - Committed and tagged Phase 7 baseline on `main` as `demo/stage-08-macos-app-v0.1` (`0` uncommitted files).
 - **Next Immediate Action (`Phase 8` or `Phase 9`):**
   1. Choose between **Phase 8 *(Optional Multi-Stack Parity Demo Track — e.g., `apps/macos-electron/` passing the identical `tests/sdet-contract/` suite)*** or proceeding directly to **Phase 9 *(Full End-to-End Traceability & Drift Reconciliation Report + `v0.1.0` Release Sign-Off)***.
+
+### Handover Entry `SH-006` — 2026-11-30 (Phase 9 Completed: End-to-End Reconciliation, macOS Packaging & `v0.1.0` Release Sign-Off)
+
+- **Active Roles Exercised:** Architect -> SDET / QA Lead -> Release Authority
+- **Scope Decision:** Optional Phase 8 (`Multi-Stack Parity Demo Track`) explicitly deferred per Product Owner instruction while preserving 100% stack-agnostic control-plane isolation (`ADR-002`, `ADR-005`).
+- **Phase 9 Artifacts & Release Engineering Completed:**
+  1. **100% Verifiable AC Test Coverage (`55 / 55` `SYR` + `NFR` ACs):** Expanded [PTTMacAppStateContractTests.swift](../../apps/macos-swiftui/Tests/PTTMacAppTests/PTTMacAppStateContractTests.swift) (`8 / 8` Swift tests across `6 / 6` suites) with machine-auditable `@Test` verification for `NFR-PTT-CORE-PERF-001-AC01` (`NSHostingView` Quick-Capture open/layout p95 `<150ms`), `NFR-PTT-CORE-USE-001-AC01..02`, and `NFR-PTT-CORE-ACC-001-AC01..02`, complementing the `43` `@verifies_ac` mappings in `tests/sdet-contract/`.
+  2. **Gate 3 End-to-End Reconciliation Engine ([pipeline_gate_runner.py](../../tools/pipeline_gate_runner.py)):** Added `evaluate_gate3_end_to_end_reconciliation` verifying vertical `BRQ -> SRQ -> CAP -> SYR/NFR` reachability (`0` orphans), `6/6` `TASK-####` completion, `28/28` stack source/test files governed by declared `writable_paths` (`0` unowned code drift), and `55/55` (`100.0%`) `SYR`+`NFR` AC automated test coverage, emitting [release-reconciliation-matrix.json](../evidence/release-reconciliation-matrix.json).
+  3. **Reproducible macOS Release Packager ([package_macos_release.sh](../../tools/package_macos_release.sh)):** Assembled and ad-hoc signed `Personal Time Tracker.app` (`com.ptt.macos.PersonalTimeTracker`, `NSAllowsArbitraryLoads=false`, bundled `PTTMacApp` + `ptt-cli`), `PersonalTimeTracker-v0.1.0-macos-arm64.zip` (`~1.19 MB`), `PersonalTimeTracker-v0.1.0-macos-arm64.dmg` (`~2.08 MB`), and `otool -L` dynamic library privacy audit (`0` non-Apple dynamic libraries) in [latest-package-report.json](../evidence/latest-package-report.json).
+  4. **Governance & Release Sign-Off Records:** Authored [DRIFT-2026-001](../drift-reports/DRIFT-2026-001-v0.1.0-reconciliation-audit.md) and [REL-PTT-v0.1.0](../evidence/REL-PTT-v0.1.0-signoff.md); promoted [CHG-2026-001](../changes/CHG-2026-001-ptt-v0.1-foundation/proposal.md) to `Released_v0.1.0`.
+- **Verification & Release Tags:**
+  - `python3 tools/pipeline_gate_runner.py`: **Check 1 `PASS`, Gate 1 `PASS`, Gate 2 `PASS`, Gate 3 `PASS` (`0` drift violations)**.
+  - `swift test --package-path apps/macos-swiftui`: **6 / 6 suites (`8 / 8` tests) `PASS`, `0` warnings**.
+  - `python3 tests/sdet-contract/run_sdet_contract.py`: **13 / 13 black-box tests `GREEN`** against both `.build/release/ptt-cli` and packaged `Personal Time Tracker.app/Contents/MacOS/ptt-cli`.
+  - Tagged and pushed **`v0.1.0`** and **`demo/stage-09-release-v0.1.0`** on `main`.
+- **Next Immediate Action (Future Sessions):**
+  - `v0.1.0` lifecycle is complete. Any future enhancement (`v0.2.0` Change Proposal `CHG-2026-002`) or optional Phase 8 multi-stack parity demonstration (`apps/macos-electron/` or `apps/macos-tauri/`) can branch cleanly from `v0.1.0` following the **Section 1 Bootstrap Protocol**.

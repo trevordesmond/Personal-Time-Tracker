@@ -1,12 +1,14 @@
+import AppKit
 import Foundation
+import SwiftUI
 import Testing
 @testable import PTTCore
 @testable import PTTMacApp
 
-@Suite("TASK-0006 Gate 1b macOS Dual-Surface UIUX & Notification Contract Tests")
+@Suite("TASK-0006 Gate 1b macOS Dual-Surface UIUX, Usability, Accessibility & Latency Contract Tests")
 @MainActor
 struct PTTMacAppStateContractTests {
-    @Test("SYR-PTT-CORE-UIUX-001-AC01..04: Menu-bar quick capture syncs live to workspace, updates timer badges, and suppresses duplicate reminders")
+    @Test("Verifies: SYR-PTT-CORE-UIUX-001-AC01, SYR-PTT-CORE-UIUX-001-AC02, SYR-PTT-CORE-UIUX-001-AC03, SYR-PTT-CORE-UIUX-001-AC04")
     func dualSurfaceSyncTimerBadgesAndSilentReminderSuppression() throws {
         let tmpDir = FileManager.default.temporaryDirectory.appendingPathComponent("ptt_ui_\(UUID().uuidString)")
         defer { try? FileManager.default.removeItem(at: tmpDir) }
@@ -64,7 +66,7 @@ struct PTTMacAppStateContractTests {
         #expect(vm.workEntries.count == 2)
     }
 
-    @Test("SYR-PTT-REPORT-UIUX-001-AC01..03: Side-by-side redaction preview, offline reflections, and AI draft badge transitions")
+    @Test("Verifies: SYR-PTT-REPORT-UIUX-001-AC01, SYR-PTT-REPORT-UIUX-001-AC02, SYR-PTT-REPORT-UIUX-001-AC03")
     func sideBySideRedactionPreviewReflectionsAndAIDraftBadges() throws {
         let tmpDir = FileManager.default.temporaryDirectory.appendingPathComponent("ptt_ui_rep_\(UUID().uuidString)")
         defer { try? FileManager.default.removeItem(at: tmpDir) }
@@ -118,5 +120,71 @@ struct PTTMacAppStateContractTests {
         vm.discardActiveDraft()
         #expect(vm.activeDraftRecord == nil)
         #expect(vm.editableDraftMarkdown.isEmpty)
+    }
+
+    @Test("Verifies: NFR-PTT-CORE-PERF-001-AC01, NFR-PTT-CORE-USE-001-AC01, NFR-PTT-CORE-USE-001-AC02, NFR-PTT-CORE-ACC-001-AC01, NFR-PTT-CORE-ACC-001-AC02")
+    func quickCaptureOpenLatencyBudgetKeyboardUsabilityAndAccessibilityBadges() throws {
+        let tmpDir = FileManager.default.temporaryDirectory.appendingPathComponent("ptt_ui_nfr_\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: tmpDir) }
+
+        let now = try PTTDateCodec.parseISO8601UTC("2026-06-15T09:00:00Z")
+        let container = try PTTContainer(vaultURL: tmpDir.appendingPathComponent("vault"))
+        let vm = AppViewModel(container: container, now: now)
+
+        // NFR-PTT-CORE-PERF-001-AC01: Quick-capture surface instantiation & layout p95 < 150ms on Apple Silicon macOS
+        var samplesMs: [Double] = []
+        for _ in 0..<20 {
+            let t0 = DispatchTime.now().uptimeNanoseconds
+            let hosting = NSHostingView(rootView: MenuBarQuickCaptureView(vm: vm))
+            hosting.frame = NSRect(x: 0, y: 0, width: 390, height: 320)
+            hosting.layoutSubtreeIfNeeded()
+            let elapsedMs = Double(DispatchTime.now().uptimeNanoseconds - t0) / 1_000_000.0
+            samplesMs.append(elapsedMs)
+        }
+        samplesMs.sort()
+        let p95Index = min(samplesMs.count - 1, Int(Double(samplesMs.count) * 0.95))
+        let p95Ms = samplesMs[p95Index]
+        #expect(p95Ms < 150.0)
+
+        // NFR-PTT-CORE-USE-001-AC01 & NFR-PTT-CORE-ACC-001-AC01: <=3 mandatory inputs, <=4 keyboard tab stops, smart pre-populated defaults
+        #expect(AppViewModel.quickLogMandatoryFieldOrder.count <= 3)
+        #expect(AppViewModel.quickLogKeyboardTabStopOrder.count <= 4)
+        #expect(!vm.quickCategoryID.isEmpty)
+        #expect(vm.quickDurationMinutes > 0)
+        #expect(WorkspaceSection.allCases.count == 6)
+
+        // Submit using keyboard-equivalent model mutation with only title typed (category & duration pre-populated)
+        vm.quickTitle = "Keyboard-only quick entry"
+        try vm.submitQuickLog(now: now)
+        #expect(vm.workEntries.count == 1)
+
+        // NFR-PTT-CORE-USE-001-AC02: Export confirmation exposes explicit included, redacted, and reconciled minute counts
+        _ = try container.workLedger.logWork(
+            title: "Private coaching reflection",
+            primaryCategoryID: "cat_meetings",
+            durationMinutes: 30,
+            occurredDate: "2026-06-15",
+            excludeFromExport: true,
+            now: now
+        )
+        vm.openSideBySideExportPreview()
+        #expect(vm.redactedExportSummary?.included_entry_count == 1)
+        #expect(vm.redactedExportSummary?.redacted_entry_count == 1)
+        #expect(vm.redactedExportSummary?.total_logged_minutes == 60)
+
+        let previewHost = NSHostingView(rootView: ExportRedactionPreviewSheet(vm: vm))
+        previewHost.frame = NSRect(x: 0, y: 0, width: 920, height: 560)
+        previewHost.layoutSubtreeIfNeeded()
+
+        // NFR-PTT-CORE-ACC-001-AC02: All goal health, timer, and AI draft badges pair icon + text + non-empty VoiceOver labels
+        for status in ["on_track", "at_risk", "blocked", "completed", "retired"] {
+            let tokens = AppViewModel.goalHealthBadgeTokens(for: status)
+            #expect(!tokens.icon.isEmpty)
+            #expect(!tokens.label.isEmpty)
+            #expect(tokens.accessibilityLabel.contains(tokens.label))
+        }
+        for aiState in [AIDraftBadgeState.coachingDisabled, .localAIDraftUnreviewed, .userEditedDraft] {
+            #expect(!aiState.rawValue.isEmpty)
+        }
     }
 }

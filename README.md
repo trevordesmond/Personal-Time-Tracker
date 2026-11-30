@@ -26,7 +26,10 @@ All product requirements, architecture decisions, nomenclature governance, and c
 - [Bounded Agent Task Packets (`TASK-0001`–`TASK-0006`)](okf-knowledge/tasks/)
 - [Stack-Agnostic SDET Manifest](okf-knowledge/sdet-contract/sdet-requirements-manifest.json)
 - [Black-Box Multi-Stack SDET Contract Suite (`tests/sdet-contract/`)](tests/sdet-contract/README.md)
-- [Deterministic Gate & Multi-Stack Isolation Runner](tools/pipeline_gate_runner.py)
+- [End-to-End Traceability & Drift Reconciliation Audit (`DRIFT-2026-001`)](okf-knowledge/drift-reports/DRIFT-2026-001-v0.1.0-reconciliation-audit.md)
+- [Release Sign-Off Record (`REL-PTT-v0.1.0`)](okf-knowledge/evidence/REL-PTT-v0.1.0-signoff.md)
+- [Deterministic Gate & Multi-Stack Isolation Runner (`Gate 1`, `Gate 2`, `Gate 3`)](tools/pipeline_gate_runner.py)
+- [Reproducible macOS Release Packager (`.app`, `.zip`, `.dmg`)](tools/package_macos_release.sh)
 
 ## Demo Lifecycle Checkpoints
 
@@ -42,6 +45,7 @@ Use annotated `demo/*` tags to launch a clean demo branch or Git worktree at a s
 | `demo/stage-06-sdet-red-and-task-packets` | `CHG-2026-001`, 6 Bounded `TASK-####` Packets (Parallelizable DAG), Gate 2 Verifier & Black-Box SDET Suite (`33/33` Domain `SYR` ACs, TDD `RED`) | Gate 1 & Gate 2 Passed — Pre-Code TDD `RED` Baseline (Ready for Phase 6 Implementation) |
 | `demo/stage-07-domain-and-cli-green` | Native Swift `PTTCore` + `ptt-cli` (`TASK-0001..0005` Completed) Passing `13/13` Black-Box SDET Contract Tests (`TDD GREEN`) | Domain & Headless Contract `100% GREEN` (Ready for Phase 7 macOS SwiftUI UI) |
 | `demo/stage-08-macos-app-v0.1` | Full Native SwiftUI macOS App `PTTMacApp` (`TASK-0006` Completed: `MenuBarExtra` + Desktop Workspace, `Swift Charts`, Side-by-Side Redaction Preview & Gate 1b UI Tests) | All `6/6` Tasks Completed & Verified (`7/7` Swift Tests + `13/13` Black-Box SDET `GREEN`) |
+| `demo/stage-09-release-v0.1.0` / `v0.1.0` | Phase 9 Release Reconciliation & Sign-Off (`REL-PTT-v0.1.0`, `DRIFT-2026-001`, Gate 3 `55/55` AC Matrix, Signed macOS `.app`/`.zip`/`.dmg` Packager) | Gate 1, Gate 1b, Gate 2 & Gate 3 `PASS` — Production `v0.1.0` Signed Off (`0` Drift Violations) |
 
 ```bash
 # Spin up an isolated branch from the Round 1 BRQ demo checkpoint:
@@ -63,4 +67,7 @@ python3 tests/sdet-contract/run_sdet_contract.py --ptt-cli-bin apps/macos-swiftu
 
 # 4. Launch the Native macOS Desktop Workspace + Menu Bar Application:
 swift run --package-path apps/macos-swiftui PTTMacApp
+
+# 5. Assemble ad-hoc signed macOS bundle ('Personal Time Tracker.app'), .zip, .dmg & SHA-256 evidence in dist/:
+./tools/package_macos_release.sh 0.1.0 1
 ```

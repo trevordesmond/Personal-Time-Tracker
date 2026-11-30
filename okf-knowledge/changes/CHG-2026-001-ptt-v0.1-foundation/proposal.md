@@ -2,8 +2,11 @@
 document_type: change_proposal
 change_id: CHG-2026-001
 title: "Personal Time Tracker v0.1 Foundation — Multi-Stack SDET Contract & Native Swift/SwiftUI Target #1"
-status: Approved_For_Implementation
+status: Released_v0.1.0
 baseline_tag: "demo/stage-05-syr-nfr-contract-ready"
+release_tag: "v0.1.0"
+release_id: "REL-PTT-v0.1.0"
+drift_report_id: "DRIFT-2026-001"
 owner: "Architect"
 target_stack_root: "apps/macos-swiftui"
 linked_requirements:

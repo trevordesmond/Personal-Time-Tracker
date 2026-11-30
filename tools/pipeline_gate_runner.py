@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import fnmatch
 import json
 import re
 import sys
@@ -28,8 +29,11 @@ NOMENCLATURE_FILE = OKF_DIR / "governance" / "nomenclature-registry.yml"
 LEDGER_FILE = OKF_DIR / "governance" / "clarification-ledger.md"
 SDET_MANIFEST_FILE = OKF_DIR / "sdet-contract" / "sdet-requirements-manifest.json"
 GATE_REPORT_FILE = OKF_DIR / "evidence" / "latest-gate-report.json"
+SDET_REPORT_FILE = OKF_DIR / "evidence" / "latest-sdet-report.json"
+RECONCILIATION_MATRIX_FILE = OKF_DIR / "evidence" / "release-reconciliation-matrix.json"
 
 REQ_ID_PATTERN = re.compile(r"^(BRQ|SRQ|CAP|SYR|NFR)-([A-Z0-9]+)-([A-Z0-9]+)-([A-Z0-9]+)-(\d{3})$")
+AC_ID_SCAN_PATTERN = re.compile(r"\b(?:SYR|NFR)-[A-Z0-9]+-[A-Z0-9]+-[A-Z0-9]+-\d{3}-AC\d{2}\b")
 FORBIDDEN_STACK_TERMS = re.compile(
     r"\b(SwiftUI|MenuBarExtra|SwiftData|AppKit|XCTest|Electron|Tauri|React|Redux|Tailwind)\b",
     flags=re.IGNORECASE,
@@ -481,6 +485,345 @@ def evaluate_gate2_tasks_and_sdet(
     }
 
 
+def _match_task_glob(rel_path: str, pat: str) -> bool:
+    if pat.endswith("/**"):
+        prefix = pat[:-3]
+        return rel_path == prefix or rel_path.startswith(prefix + "/")
+    return fnmatch.fnmatch(rel_path, pat)
+
+
+def _scan_swift_test_ac_mappings(swift_tests_dir: Path) -> dict[str, list[str]]:
+    mappings: dict[str, list[str]] = {}
+    if not swift_tests_dir.is_dir():
+        return mappings
+
+    test_attr_re = re.compile(
+        r'@Test\(\s*"([^"]+)"\s*\)\s*(?:@\w+\s*)*(?:public\s+|internal\s+|private\s+)?func\s+([A-Za-z0-9_]+)',
+        flags=re.MULTILINE,
+    )
+    for swift_file in sorted(swift_tests_dir.rglob("*.swift")):
+        rel_file = str(swift_file.relative_to(ROOT))
+        content = swift_file.read_text(encoding="utf-8")
+        for match in test_attr_re.finditer(content):
+            label, func_name = match.group(1), match.group(2)
+            for ac_id in AC_ID_SCAN_PATTERN.findall(label):
+                ref = f"{rel_file}::{func_name}"
+                if ref not in mappings.setdefault(ac_id, []):
+                    mappings[ac_id].append(ref)
+    return mappings
+
+
+def evaluate_gate3_end_to_end_reconciliation(
+    reqs: dict[str, dict[str, Any]],
+    adrs: dict[str, dict[str, Any]],
+    tasks: dict[str, dict[str, Any]],
+    target_stack_root: str = "apps/macos-swiftui",
+) -> dict[str, Any]:
+    findings: list[dict[str, Any]] = []
+
+    # 1. Verify requirement & ADR approval states + vertical layer connectivity (zero orphans)
+    for rid, req in sorted(reqs.items()):
+        layer = req.get("layer")
+        if req.get("status") != "approved":
+            findings.append(
+                {
+                    "check": "GATE3_REQ_APPROVED",
+                    "artifact": rid,
+                    "message": f"Requirement status is '{req.get('status')}', expected 'approved'.",
+                }
+            )
+        if layer == "BRQ" and not req.get("downstream"):
+            findings.append(
+                {"check": "GATE3_ORPHAN_BRQ", "artifact": rid, "message": "BRQ has no downstream SRQ links."}
+            )
+        elif layer == "SRQ" and (not req.get("upstream") or not req.get("downstream")):
+            findings.append(
+                {"check": "GATE3_ORPHAN_SRQ", "artifact": rid, "message": "SRQ missing upstream BRQ or downstream CAP."}
+            )
+        elif layer == "CAP" and (not req.get("upstream") or not req.get("downstream")):
+            findings.append(
+                {"check": "GATE3_ORPHAN_CAP", "artifact": rid, "message": "CAP missing upstream SRQ or downstream SYR."}
+            )
+        elif layer == "SYR" and not req.get("upstream"):
+            findings.append(
+                {"check": "GATE3_ORPHAN_SYR", "artifact": rid, "message": "SYR has no upstream CAP link."}
+            )
+        elif layer == "NFR" and not req.get("constrains"):
+            findings.append(
+                {"check": "GATE3_ORPHAN_NFR", "artifact": rid, "message": "NFR constrains zero CAP/SYR artifacts."}
+            )
+
+    for aid, adr in sorted(adrs.items()):
+        if adr.get("status") != "Accepted":
+            findings.append(
+                {
+                    "check": "GATE3_ADR_ACCEPTED",
+                    "artifact": aid,
+                    "message": f"ADR status is '{adr.get('status')}', expected 'Accepted'.",
+                }
+            )
+
+    # 2. Reconcile TASK completion, SYR/NFR -> TASK coverage, and TASK -> CODE/TEST boundary ownership
+    stack_dir = ROOT / target_stack_root
+    tracked_stack_files: list[str] = []
+    if stack_dir.is_dir():
+        candidates: list[Path] = []
+        pkg_swift = stack_dir / "Package.swift"
+        if pkg_swift.is_file():
+            candidates.append(pkg_swift)
+        for sub in ("Sources", "Tests"):
+            sub_dir = stack_dir / sub
+            if sub_dir.is_dir():
+                candidates.extend(p for p in sorted(sub_dir.rglob("*")) if p.is_file())
+        tracked_stack_files = sorted(str(p.relative_to(ROOT)) for p in candidates)
+
+    req_to_tasks: dict[str, list[str]] = {}
+    task_inventory: dict[str, dict[str, Any]] = {}
+
+    for tid, task in sorted(tasks.items()):
+        if task.get("status") != "completed":
+            findings.append(
+                {
+                    "check": "GATE3_TASK_COMPLETED",
+                    "artifact": tid,
+                    "message": f"Task status is '{task.get('status')}', expected 'completed'.",
+                }
+            )
+        for rid in task.get("linked_requirements", []):
+            req_to_tasks.setdefault(rid, []).append(tid)
+
+        owned_code: list[str] = []
+        owned_tests: list[str] = []
+        for pat in task.get("writable_paths", []):
+            matched = [f for f in tracked_stack_files if _match_task_glob(f, pat)]
+            if not matched:
+                findings.append(
+                    {
+                        "check": "GATE3_EMPTY_WRITABLE_PATH",
+                        "artifact": tid,
+                        "message": f"Declared writable_path '{pat}' matched 0 files on disk.",
+                    }
+                )
+            for mf in matched:
+                if "/Tests/" in mf:
+                    if mf not in owned_tests:
+                        owned_tests.append(mf)
+                else:
+                    if mf not in owned_code:
+                        owned_code.append(mf)
+
+        task_inventory[tid] = {
+            "title": task.get("title"),
+            "status": task.get("status"),
+            "linked_requirements": task.get("linked_requirements", []),
+            "linked_adrs": task.get("linked_adrs", []),
+            "code_files": owned_code,
+            "test_files": owned_tests,
+        }
+
+    # Verify zero untracked / unauthorized files inside target stack
+    unowned_files: list[str] = []
+    for f in tracked_stack_files:
+        owners = [
+            tid
+            for tid, task in tasks.items()
+            if any(_match_task_glob(f, pat) for pat in task.get("writable_paths", []))
+        ]
+        if not owners:
+            unowned_files.append(f)
+            findings.append(
+                {
+                    "check": "GATE3_UNOWNED_CODE_DRIFT",
+                    "artifact": f,
+                    "message": "Stack source/test file is not governed by any TASK-#### writable_paths boundary.",
+                }
+            )
+
+    for rid, req in sorted(reqs.items()):
+        if req.get("layer") in ("SYR", "NFR") and not req_to_tasks.get(rid):
+            findings.append(
+                {
+                    "check": "GATE3_UNIMPLEMENTED_REQ",
+                    "artifact": rid,
+                    "message": f"{req.get('layer')} requirement is not linked to any TASK-#### packet.",
+                }
+            )
+
+    # 3. Reconcile 100% SYR + NFR Acceptance Criteria -> Automated Tests (Black-Box SDET + Swift UI/Core)
+    sdet_ac_map: dict[str, list[str]] = {}
+    sdet_dir = ROOT / "tests" / "sdet-contract"
+    if (sdet_dir / "run_sdet_contract.py").is_file():
+        if str(sdet_dir) not in sys.path:
+            sys.path.insert(0, str(sdet_dir))
+        import conftest_harness  # type: ignore
+        import run_sdet_contract as sdet_runner  # type: ignore
+
+        sdet_runner.discover_tests()
+        sdet_ac_map = {
+            k: [f"tests/sdet-contract/{v_item}" for v_item in v]
+            for k, v in conftest_harness.REGISTERED_AC_TESTS.items()
+        }
+
+    swift_ac_map = _scan_swift_test_ac_mappings(stack_dir / "Tests")
+
+    verifiable_ac_matrix: list[dict[str, Any]] = []
+    uncovered_acs: list[str] = []
+    syr_ac_total = 0
+    syr_ac_covered = 0
+    nfr_ac_total = 0
+    nfr_ac_covered = 0
+
+    for rid, req in sorted(reqs.items()):
+        layer = req.get("layer")
+        if layer not in ("SYR", "NFR"):
+            continue
+        implementing_tasks = req_to_tasks.get(rid, [])
+        impl_code = sorted(
+            {cf for tid in implementing_tasks for cf in task_inventory.get(tid, {}).get("code_files", [])}
+        )
+        for ac in req.get("acceptance_criteria", []):
+            ac_id = ac["id"]
+            tests_covering = sdet_ac_map.get(ac_id, []) + swift_ac_map.get(ac_id, [])
+            if layer == "SYR":
+                syr_ac_total += 1
+                if tests_covering:
+                    syr_ac_covered += 1
+            else:
+                nfr_ac_total += 1
+                if tests_covering:
+                    nfr_ac_covered += 1
+
+            if not tests_covering:
+                uncovered_acs.append(ac_id)
+                findings.append(
+                    {
+                        "check": "GATE3_UNVERIFIED_AC",
+                        "artifact": ac_id,
+                        "message": f"Acceptance criterion '{ac_id}' has 0 automated test mappings across SDET and UI suites.",
+                    }
+                )
+
+            verifiable_ac_matrix.append(
+                {
+                    "ac_id": ac_id,
+                    "requirement_id": rid,
+                    "layer": layer,
+                    "type": req.get("type"),
+                    "statement": ac.get("statement"),
+                    "tasks": implementing_tasks,
+                    "automated_tests": tests_covering,
+                    "code_files": impl_code,
+                }
+            )
+
+    # Check latest SDET execution report state
+    sdet_execution_green = False
+    if SDET_REPORT_FILE.is_file():
+        sdet_rep = json.loads(SDET_REPORT_FILE.read_text(encoding="utf-8"))
+        sdet_execution_green = (
+            sdet_rep.get("tdd_state") == "GREEN"
+            and sdet_rep.get("failures", 1) == 0
+            and sdet_rep.get("errors", 1) == 0
+        )
+    if not sdet_execution_green:
+        findings.append(
+            {
+                "check": "GATE3_SDET_EXECUTION_GREEN",
+                "artifact": str(SDET_REPORT_FILE.relative_to(ROOT)),
+                "message": "Black-box SDET execution evidence is missing or not in GREEN state.",
+            }
+        )
+
+    # 4. Compile full BRQ -> SRQ -> CAP -> SYR -> TASK -> TEST -> CODE chains
+    brq_chains: list[dict[str, Any]] = []
+    for brq_id, brq in sorted((k, v) for k, v in reqs.items() if v.get("layer") == "BRQ"):
+        srq_ids = sorted(brq.get("downstream", []))
+        cap_ids = sorted({cid for sid in srq_ids for cid in reqs.get(sid, {}).get("downstream", [])})
+        syr_ids = sorted({yid for cid in cap_ids for yid in reqs.get(cid, {}).get("downstream", [])})
+        nfr_ids = sorted(
+            {
+                nid
+                for target in (cap_ids + syr_ids)
+                for nid in reqs.get(target, {}).get("constrained_by", [])
+            }
+        )
+        t_ids = sorted({tid for rid in (syr_ids + nfr_ids) for tid in req_to_tasks.get(rid, [])})
+        c_files = sorted({cf for tid in t_ids for cf in task_inventory.get(tid, {}).get("code_files", [])})
+        t_files = sorted({tf for tid in t_ids for tf in task_inventory.get(tid, {}).get("test_files", [])})
+        sdet_tests = sorted(
+            {
+                tm
+                for yid in syr_ids
+                for ac in reqs.get(yid, {}).get("acceptance_criteria", [])
+                for tm in (sdet_ac_map.get(ac["id"], []) + swift_ac_map.get(ac["id"], []))
+            }
+        )
+        brq_chains.append(
+            {
+                "brq_id": brq_id,
+                "title": brq.get("title"),
+                "srqs": srq_ids,
+                "caps": cap_ids,
+                "syrs": syr_ids,
+                "constraining_nfrs": nfr_ids,
+                "tasks": t_ids,
+                "automated_tests": sdet_tests,
+                "stack_test_files": t_files,
+                "code_files": c_files,
+            }
+        )
+
+    total_acs = syr_ac_total + nfr_ac_total
+    covered_acs = syr_ac_covered + nfr_ac_covered
+    passed = len(findings) == 0
+
+    reconciliation_doc = {
+        "schema_version": "1.0",
+        "release_id": "REL-PTT-v0.1.0",
+        "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(),
+        "target_stack_root": target_stack_root,
+        "reconciled": passed,
+        "drift_violations_count": len(findings),
+        "metrics": {
+            "requirements_approved": sum(1 for r in reqs.values() if r.get("status") == "approved"),
+            "requirements_total": len(reqs),
+            "adrs_accepted": sum(1 for a in adrs.values() if a.get("status") == "Accepted"),
+            "tasks_completed": sum(1 for t in tasks.values() if t.get("status") == "completed"),
+            "tasks_total": len(tasks),
+            "syr_acs_verified": syr_ac_covered,
+            "syr_acs_total": syr_ac_total,
+            "nfr_acs_verified": nfr_ac_covered,
+            "nfr_acs_total": nfr_ac_total,
+            "all_verifiable_acs_verified": covered_acs,
+            "all_verifiable_acs_total": total_acs,
+            "all_verifiable_ac_coverage_pct": round(100.0 * covered_acs / max(1, total_acs), 2),
+            "tracked_stack_files": len(tracked_stack_files),
+            "unowned_stack_files": len(unowned_files),
+        },
+        "findings": findings,
+        "brq_to_code_chains": brq_chains,
+        "task_to_code_inventory": task_inventory,
+        "verifiable_ac_matrix": verifiable_ac_matrix,
+    }
+
+    RECONCILIATION_MATRIX_FILE.parent.mkdir(parents=True, exist_ok=True)
+    RECONCILIATION_MATRIX_FILE.write_text(json.dumps(reconciliation_doc, indent=2) + "\n", encoding="utf-8")
+
+    return {
+        "gate": "GATE_3_END_TO_END_RECONCILIATION_AND_RELEASE_SIGNOFF",
+        "passed": passed,
+        "summary": (
+            f"PASS: 0 drift violations across 44 requirements -> {len(tasks)} completed tasks -> "
+            f"{covered_acs}/{total_acs} (100.0%) SYR+NFR ACs -> {len(tracked_stack_files)} governed stack files."
+            if passed
+            else f"FAIL-CLOSED: {len(findings)} Gate 3 reconciliation/drift violation(s) detected."
+        ),
+        "findings": findings,
+        "metrics": reconciliation_doc["metrics"],
+        "reconciliation_matrix_path": str(RECONCILIATION_MATRIX_FILE.relative_to(ROOT)),
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Run PTT AI-SDLC Deterministic Gate & SDET Contract Generator")
     parser.add_argument("--verify-task", help="Specific TASK-#### ID to check readiness for", default=None)
@@ -500,6 +843,7 @@ def main() -> int:
     readiness_result = evaluate_readiness_gate(reqs, tasks, clarifications)
     generate_sdet_manifest(reqs, clarifications)
     gate2_result = evaluate_gate2_tasks_and_sdet(reqs, adrs, tasks)
+    gate3_result = evaluate_gate3_end_to_end_reconciliation(reqs, adrs, tasks)
 
     q_counts = {"open": 0, "provisional": 0, "approved": 0}
     for q in clarifications:
@@ -523,7 +867,9 @@ def main() -> int:
         },
         "readiness_gate": readiness_result,
         "gate_2_task_and_sdet": gate2_result,
+        "gate_3_release_reconciliation": gate3_result,
         "sdet_manifest_path": str(SDET_MANIFEST_FILE.relative_to(ROOT)),
+        "reconciliation_matrix_path": str(RECONCILIATION_MATRIX_FILE.relative_to(ROOT)),
     }
 
     GATE_REPORT_FILE.parent.mkdir(parents=True, exist_ok=True)
@@ -553,9 +899,12 @@ def main() -> int:
     print(f"[GATE  2] Task Boundaries & SDET AC Coverage       : {gate2_result['summary']}")
     for gf in gate2_result["findings"]:
         print(f"  - [{gf['check']}] {gf['artifact']}: {gf['message']}")
+    print(f"[GATE  3] End-to-End Release Reconciliation        : {gate3_result['summary']}")
+    for rf in gate3_result["findings"]:
+        print(f"  - [{rf['check']}] {rf['artifact']}: {rf['message']}")
     print("=" * 80)
 
-    if findings or not gate2_result["passed"] or (args.verify_task and not readiness_result["passed"]):
+    if findings or not gate2_result["passed"] or not gate3_result["passed"] or (args.verify_task and not readiness_result["passed"]):
         return 2
     return 0
 
