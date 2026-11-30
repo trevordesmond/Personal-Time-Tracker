@@ -101,6 +101,17 @@ public final class AppViewModel {
     public var editableDraftMarkdown: String = ""
     public var aiDraftBadgeState: AIDraftBadgeState = .coachingDisabled
 
+    // Goal Import Staging & Customization State (SYR-PTT-GOALS-UIUX-001)
+    public var isShowingGoalImportSheet: Bool = false
+    public var importSourceFileName: String = ""
+    public var importSourceFormat: String = ""
+    public var importSuggestedCycle: SuggestedCycleInfo?
+    public var importUseSuggestedCycle: Bool = false
+    public var importTargetCycleID: String = ""
+    public var importCandidates: [GoalImportCandidate] = []
+    public var selectedImportCandidateID: String?
+    public var importTargetCycleGoals: [GoalRecord] = []
+
     private var sleepTimestamp: Date?
 
     public init(container: PTTContainer, now: Date = Date()) {
@@ -429,6 +440,90 @@ public final class AppViewModel {
         }
         lastErrorMessage = nil
         lastBannerMessage = "Updated local coaching mode to '\(updated.mode)'."
+    }
+
+    // MARK: - Interactive Goal Import Staging & Customization (SYR-PTT-GOALS-UIUX-001)
+
+    public func openEmptyGoalImportSheet() {
+        importTargetCycleID = selectedCycleID
+        importTargetCycleGoals = selectedCycleID.isEmpty ? [] : ((try? container.goals.listGoals(cycleID: selectedCycleID)) ?? [])
+        isShowingGoalImportSheet = true
+    }
+
+    public func stageGoalImport(from fileURL: URL) throws {
+        let preview = try container.goalImporter.previewImport(fileURL: fileURL, cycleID: nil)
+        importSourceFileName = preview.source_file_name
+        importSourceFormat = preview.source_format
+        importSuggestedCycle = preview.suggested_cycle
+        importCandidates = preview.candidates
+
+        if let sug = preview.suggested_cycle {
+            if let matchedCycleID = sug.matched_existing_cycle_id {
+                importUseSuggestedCycle = false
+                importTargetCycleID = matchedCycleID
+            } else {
+                importUseSuggestedCycle = true
+                importTargetCycleID = selectedCycleID
+            }
+        } else {
+            importUseSuggestedCycle = false
+            importTargetCycleID = selectedCycleID
+        }
+
+        recalculateImportStagingContext()
+        selectedImportCandidateID = importCandidates.first?.candidate_id
+        lastErrorMessage = nil
+        isShowingGoalImportSheet = true
+    }
+
+    public func setAllImportCandidatesSelected(_ isSelected: Bool) {
+        for idx in importCandidates.indices {
+            importCandidates[idx].selected = isSelected
+        }
+    }
+
+    public func recalculateImportStagingContext() {
+        var qEnds: [Int: String] = [:]
+        var targetGoals: [GoalRecord] = []
+
+        if importUseSuggestedCycle, let sug = importSuggestedCycle {
+            if let win = try? FiscalCalendar.computeCycleWindow(startYear: sug.start_year, startMonth: sug.start_month) {
+                qEnds = Dictionary(uniqueKeysWithValues: win.quarters.map { ($0.quarter, $0.end_date) })
+            }
+            if let matchedID = sug.matched_existing_cycle_id {
+                targetGoals = (try? container.goals.listGoals(cycleID: matchedID)) ?? []
+            }
+        } else if !importTargetCycleID.isEmpty,
+                  let cyc = try? container.goals.getCycle(id: importTargetCycleID) {
+            qEnds = Dictionary(uniqueKeysWithValues: cyc.quarters.map { ($0.quarter, $0.end_date) })
+            targetGoals = (try? container.goals.listGoals(cycleID: cyc.id)) ?? []
+        }
+
+        importTargetCycleGoals = targetGoals
+        importCandidates = GoalImportService.recalculateCandidates(
+            importCandidates,
+            quarterEndDates: qEnds,
+            existingGoals: targetGoals
+        )
+    }
+
+    @discardableResult
+    public func commitStagedGoalImport(now: Date = Date()) throws -> GoalImportApplyResult {
+        let applied = try container.goalImporter.applyImport(
+            cycleID: importUseSuggestedCycle ? nil : importTargetCycleID,
+            createSuggestedCycle: importUseSuggestedCycle,
+            suggestedCycle: importSuggestedCycle,
+            candidates: importCandidates,
+            now: now
+        )
+        selectedCycleID = applied.cycle.id
+        isShowingGoalImportSheet = false
+        importCandidates = []
+        selectedImportCandidateID = nil
+        lastErrorMessage = nil
+        lastBannerMessage = "Imported \(applied.created_goals.count) goal(s), merged \(applied.revised_goals.count) revision(s), added \(applied.milestones_added_count) milestone(s)."
+        reloadAll(now: now)
+        return applied
     }
 
     private func registerSleepWakeObservers() {

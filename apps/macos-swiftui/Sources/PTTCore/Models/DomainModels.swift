@@ -716,3 +716,208 @@ public struct ReportSummaryRecord: Codable, Sendable, Equatable {
         self.comparison_deltas = comparison_deltas
     }
 }
+
+// MARK: - Goal Import & Staging Customization Models (SYR-PTT-GOALS-INT-001)
+
+public struct SuggestedCycleInfo: Codable, Sendable, Equatable {
+    public var label: String
+    public var start_year: Int
+    public var start_month: Int
+    public var is_active: Bool?
+    public var matched_existing_cycle_id: String?
+
+    public init(
+        label: String,
+        start_year: Int,
+        start_month: Int,
+        is_active: Bool? = true,
+        matched_existing_cycle_id: String? = nil
+    ) {
+        self.label = label
+        self.start_year = start_year
+        self.start_month = start_month
+        self.is_active = is_active
+        self.matched_existing_cycle_id = matched_existing_cycle_id
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case label, start_year, start_month, is_active, matched_existing_cycle_id
+    }
+
+    public func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(label, forKey: .label)
+        try c.encode(start_year, forKey: .start_year)
+        try c.encode(start_month, forKey: .start_month)
+        try c.encodeIfPresent(is_active, forKey: .is_active)
+        try c.encode(matched_existing_cycle_id, forKey: .matched_existing_cycle_id)
+    }
+}
+
+public struct StagedGoalMilestone: Codable, Sendable, Equatable, Identifiable {
+    public var id: String
+    public var quarter: Int?
+    public var title: String
+    public var target_date: String?
+
+    public init(
+        id: String = "sms_\(UUID().uuidString.lowercased())",
+        quarter: Int? = nil,
+        title: String,
+        target_date: String? = nil
+    ) {
+        self.id = id
+        self.quarter = quarter
+        self.title = title
+        self.target_date = target_date
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case id, quarter, title, target_date
+    }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        self.id = (try? c.decode(String.self, forKey: .id)) ?? "sms_\(UUID().uuidString.lowercased())"
+        self.quarter = try? c.decodeIfPresent(Int.self, forKey: .quarter)
+        self.title = try c.decode(String.self, forKey: .title)
+        self.target_date = try? c.decodeIfPresent(String.self, forKey: .target_date)
+    }
+
+    public func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(id, forKey: .id)
+        try c.encode(quarter, forKey: .quarter)
+        try c.encode(title, forKey: .title)
+        try c.encode(target_date, forKey: .target_date)
+    }
+}
+
+public struct GoalImportCandidate: Codable, Sendable, Equatable, Identifiable {
+    public var id: String { candidate_id }
+    public var candidate_id: String
+    public var selected: Bool
+    public var pillar: String
+    public var title: String
+    public var description: String
+    public var goal_kind: String
+    public var health_status: String
+    public var priority: Int
+    public var matched_existing_goal_id: String?
+    public var duplicate_action: String
+    public var milestones: [StagedGoalMilestone]
+
+    public init(
+        candidate_id: String,
+        selected: Bool = true,
+        pillar: String = "",
+        title: String,
+        description: String = "",
+        goal_kind: String = "assigned",
+        health_status: String = "on_track",
+        priority: Int = 1,
+        matched_existing_goal_id: String? = nil,
+        duplicate_action: String = "create_new",
+        milestones: [StagedGoalMilestone] = []
+    ) {
+        self.candidate_id = candidate_id
+        self.selected = selected
+        self.pillar = pillar
+        self.title = title
+        self.description = description
+        self.goal_kind = goal_kind
+        self.health_status = health_status
+        self.priority = priority
+        self.matched_existing_goal_id = matched_existing_goal_id
+        self.duplicate_action = duplicate_action
+        self.milestones = milestones
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case candidate_id, selected, pillar, title, description, goal_kind, health_status, priority
+        case matched_existing_goal_id, duplicate_action, milestones
+    }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        self.candidate_id = (try? c.decode(String.self, forKey: .candidate_id)) ?? "cand_\(UUID().uuidString.lowercased())"
+        self.selected = (try? c.decode(Bool.self, forKey: .selected)) ?? true
+        self.pillar = (try? c.decode(String.self, forKey: .pillar)) ?? ""
+        self.title = try c.decode(String.self, forKey: .title)
+        self.description = (try? c.decode(String.self, forKey: .description)) ?? ""
+        self.goal_kind = (try? c.decode(String.self, forKey: .goal_kind)) ?? "assigned"
+        self.health_status = (try? c.decode(String.self, forKey: .health_status)) ?? "on_track"
+        self.priority = (try? c.decode(Int.self, forKey: .priority)) ?? 1
+        self.matched_existing_goal_id = try? c.decodeIfPresent(String.self, forKey: .matched_existing_goal_id)
+        self.duplicate_action = (try? c.decode(String.self, forKey: .duplicate_action)) ?? "create_new"
+        self.milestones = (try? c.decode([StagedGoalMilestone].self, forKey: .milestones)) ?? []
+    }
+
+    public func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(candidate_id, forKey: .candidate_id)
+        try c.encode(selected, forKey: .selected)
+        try c.encode(pillar, forKey: .pillar)
+        try c.encode(title, forKey: .title)
+        try c.encode(description, forKey: .description)
+        try c.encode(goal_kind, forKey: .goal_kind)
+        try c.encode(health_status, forKey: .health_status)
+        try c.encode(priority, forKey: .priority)
+        try c.encode(matched_existing_goal_id, forKey: .matched_existing_goal_id)
+        try c.encode(duplicate_action, forKey: .duplicate_action)
+        try c.encode(milestones, forKey: .milestones)
+    }
+}
+
+public struct GoalImportPreviewResult: Codable, Sendable, Equatable {
+    public let source_file_name: String
+    public let source_format: String
+    public let suggested_cycle: SuggestedCycleInfo?
+    public let candidates: [GoalImportCandidate]
+
+    public init(
+        source_file_name: String,
+        source_format: String,
+        suggested_cycle: SuggestedCycleInfo?,
+        candidates: [GoalImportCandidate]
+    ) {
+        self.source_file_name = source_file_name
+        self.source_format = source_format
+        self.suggested_cycle = suggested_cycle
+        self.candidates = candidates
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case source_file_name, source_format, suggested_cycle, candidates
+    }
+
+    public func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(source_file_name, forKey: .source_file_name)
+        try c.encode(source_format, forKey: .source_format)
+        try c.encode(suggested_cycle, forKey: .suggested_cycle)
+        try c.encode(candidates, forKey: .candidates)
+    }
+}
+
+public struct GoalImportApplyResult: Codable, Sendable, Equatable {
+    public let cycle: PerformanceCycleRecord
+    public let created_goals: [GoalRecord]
+    public let revised_goals: [GoalRecord]
+    public let skipped_count: Int
+    public let milestones_added_count: Int
+
+    public init(
+        cycle: PerformanceCycleRecord,
+        created_goals: [GoalRecord],
+        revised_goals: [GoalRecord],
+        skipped_count: Int,
+        milestones_added_count: Int
+    ) {
+        self.cycle = cycle
+        self.created_goals = created_goals
+        self.revised_goals = revised_goals
+        self.skipped_count = skipped_count
+        self.milestones_added_count = milestones_added_count
+    }
+}

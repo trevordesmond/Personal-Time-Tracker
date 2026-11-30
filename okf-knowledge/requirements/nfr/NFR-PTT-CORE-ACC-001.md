@@ -15,6 +15,7 @@ downstream: []
 constrains:
   - CAP-PTT-CORE-UIUX-001
   - SYR-PTT-CORE-UIUX-001
+  - SYR-PTT-GOALS-UIUX-001
   - SYR-PTT-REPORT-UIUX-001
 linked_adrs:
   - ADR-002

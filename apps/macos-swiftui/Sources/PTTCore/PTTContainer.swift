@@ -4,6 +4,7 @@ public final class PTTContainer: @unchecked Sendable {
     public let vaultURL: URL
     public let storage: VaultStorage
     public let goals: GoalService
+    public let goalImporter: GoalImportService
     public let workLedger: WorkLedgerService
     public let liveTimer: LiveTimerService
     public let challenges: ChallengeService
@@ -15,6 +16,7 @@ public final class PTTContainer: @unchecked Sendable {
         self.vaultURL = vaultURL
         self.storage = try VaultStorage(vaultURL: vaultURL)
         self.goals = GoalService(storage: storage)
+        self.goalImporter = GoalImportService(storage: storage, goalService: goals)
         self.workLedger = WorkLedgerService(storage: storage)
         self.liveTimer = LiveTimerService(storage: storage, workLedger: workLedger)
         self.challenges = ChallengeService(storage: storage, goalService: goals)

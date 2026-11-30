@@ -14,6 +14,8 @@ upstream:
   - SRQ-PTT-GOALS-USER-001
 downstream:
   - SYR-PTT-GOALS-FUNC-001
+  - SYR-PTT-GOALS-INT-001
+  - SYR-PTT-GOALS-UIUX-001
   - SYR-PTT-CORE-INT-001
 constrained_by:
   - NFR-PTT-CORE-TEST-001
@@ -26,7 +28,11 @@ linked_questions:
   - Q-BUS-002
   - Q-BUS-004
   - Q-BUS-007
+  - Q-BUS-008
   - Q-SRQ-006
+  - Q-SRQ-008
+  - Q-UIUX-003
+  - Q-ARC-005
 acceptance_criteria:
   - id: CAP-PTT-GOALS-SVC-001-AC01
     statement: "The goal engine manages configurable annual/fiscal performance cycles (customizable start month + multi-year retention), assigned organizational goals, self-directed personal growth goals, qualitative health statuses (On Track, At Risk, Blocked, Completed, Retired), and optional milestones."
@@ -34,6 +40,8 @@ acceptance_criteria:
     statement: "Mid-cycle modifications to a goal append immutable revision history snapshots so prior goal wording, priority, and accumulated evidence remain auditable at year-end."
   - id: CAP-PTT-GOALS-SVC-001-AC03
     statement: "Work entries associate with zero, one, or multiple goals via many-to-many evidence links without multiplying logged duration in aggregate period/category totals, and unlinked work entries support default and custom unplanned-work sub-types."
+  - id: CAP-PTT-GOALS-SVC-001-AC04
+    statement: "A local multi-format goal import pipeline parses .xlsx, SMART .md, .csv, and .json documents into customizable staged goal candidates—extracting fiscal cycle suggestions and Q1–Q4 milestones and committing selected items as new goals or auditable revisions to existing goals."
 ---
 
 # CAP-PTT-GOALS-SVC-001: Fiscal-Cycle Goal Lifecycle, Revision History, Multi-Goal Evidence & Unplanned Work Engine

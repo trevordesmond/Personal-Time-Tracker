@@ -21,7 +21,10 @@ linked_questions:
   - Q-BUS-002
   - Q-BUS-004
   - Q-BUS-007
+  - Q-BUS-008
   - Q-SRQ-006
+  - Q-SRQ-008
+  - Q-UIUX-003
 acceptance_criteria:
   - id: SRQ-PTT-GOALS-USER-001-AC01
     statement: "Users can configure their performance/fiscal cycle start month, create assigned and personal growth goals, and revise goals mid-cycle (scope edits, priority shifts, retirement) with an auditable revision trail."
@@ -29,6 +32,8 @@ acceptance_criteria:
     statement: "Users can assign and update qualitative goal health indicators (On Track, At Risk, Blocked, Completed, Retired) and optional milestones on any goal alongside accumulated evidence."
   - id: SRQ-PTT-GOALS-USER-001-AC03
     statement: "Users can link a single work item to multiple goals without inflating effort totals, and classify work not linked to any goal using optional default or custom unplanned-work sub-types (Operational/KTLO, Mentoring/Citizenship, Ad-Hoc Interruption, Administrative Overhead)."
+  - id: SRQ-PTT-GOALS-USER-001-AC04
+    statement: "Users can import candidate goals from local .xlsx, SMART .md, .csv, or .json files, review auto-detected fiscal cycle metadata, select a subset of relevant goals, customize titles/kinds/priorities/descriptions/quarterly milestones, and skip or merge duplicates into existing cycle goals."
 ---
 
 # SRQ-PTT-GOALS-USER-001: Performance-Cycle Goal Evolution, Health Status & Categorized Unplanned Work

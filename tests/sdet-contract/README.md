@@ -53,6 +53,8 @@ All responses write a single UTF-8 JSON object to `stdout`:
 | `goal add-milestone` | `{"goal_id", "title"}` | `milestone` |
 | `goal toggle-milestone` | `{"milestone_id", "is_completed"}` | `milestone` |
 | `goal list` | `{"cycle_id"?}` | `goals` (with `revisions`, `milestones`) |
+| `goal import-preview` | `{"file_path", "cycle_id"?}` | `source_format`, `suggested_cycle` (nullable), `candidates` (`candidate_id`, `selected`, `pillar`, `title`, `description`, `goal_kind`, `priority`, `matched_existing_goal_id`, `duplicate_action`, `milestones`: `[{"quarter", "title", "target_date"}]`) |
+| `goal import-apply` | `{"cycle_id"?, "create_suggested_cycle"?, "suggested_cycle"?, "candidates": [...]}` | `cycle`, `created_goals`, `revised_goals`, `skipped_count`, `milestones_added_count` |
 | `work log` | `{"title", "capture_mode"?, "primary_category_id", "duration_minutes", "occurred_date", "goal_ids"?, "unplanned_subtype_id"?, "notes_md"?, "external_urls"?, "attachment_paths"?, "exclude_from_export"?}` | `work_entry` |
 | `work batch-log` | `{"entries": [...]}` | `inserted_count` (used for 25k-entry benchmark setup) |
 | `work update` | `{"id", ...fields}` | `work_entry` |

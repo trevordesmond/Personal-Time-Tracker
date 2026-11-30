@@ -187,4 +187,100 @@ struct PTTMacAppStateContractTests {
             #expect(!aiState.rawValue.isEmpty)
         }
     }
+
+    @Test("Verifies: SYR-PTT-GOALS-UIUX-001-AC01, SYR-PTT-GOALS-UIUX-001-AC02, SYR-PTT-GOALS-UIUX-001-AC03")
+    func interactiveGoalImportStagingCycleSuggestionSubsetCustomizationAndDuplicateMerge() throws {
+        let tmpDir = FileManager.default.temporaryDirectory.appendingPathComponent("ptt_ui_gimp_\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: tmpDir, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: tmpDir) }
+
+        let now = try PTTDateCodec.parseISO8601UTC("2026-09-01T09:00:00Z")
+        let container = try PTTContainer(vaultURL: tmpDir.appendingPathComponent("vault"))
+        let vm = AppViewModel(container: container, now: now)
+        #expect(vm.goals.isEmpty)
+        #expect(vm.cycles.count == 1)
+
+        let mdFile = tmpDir.appendingPathComponent("Team_And_Personal_FY27.md")
+        try """
+        # FY27 Goals
+
+        **Period:** FY27 (September 2026 – August 2027)
+
+        ## Goal 1: Core Controls Delivery
+        **Specific:** Deliver next-gen controls architecture.
+        ### Quarterly Milestones
+        | Quarter | Milestones |
+        |---|---|
+        | Q1 | • Mobilise squad |
+        | Q4 | • Ship MVP |
+
+        ## Goal 2: Unrelated Departmental Finance Pack
+        **Specific:** Monthly OpEx pack.
+        ### Quarterly Milestones
+        | Quarter | Milestones |
+        |---|---|
+        | Q1 | • Setup cost centers |
+
+        ## Goal 3: Embedded Systems Mastery
+        **Specific:** Progress embedded skills from level 2 to 4.
+        ### Quarterly Milestones
+        | Quarter | Milestones |
+        |---|---|
+        | Q2 | • Deliver Zephyr workshop |
+        """.write(to: mdFile, atomically: true, encoding: .utf8)
+
+        // AC01: Staging opens GoalImportSheet without writing to vault yet
+        try vm.stageGoalImport(from: mdFile)
+        #expect(vm.isShowingGoalImportSheet)
+        #expect(vm.importCandidates.count == 3)
+        #expect(vm.goals.isEmpty)
+        #expect(vm.cycles.count == 1)
+
+        // Instantiate & lay out the two-pane GoalImportSheet
+        let sheetHost = NSHostingView(rootView: GoalImportSheet(vm: vm))
+        sheetHost.frame = NSRect(x: 0, y: 0, width: 960, height: 640)
+        sheetHost.layoutSubtreeIfNeeded()
+
+        // AC02: Suggested FY27 Sep-Aug cycle banner is active and calculates Sep-Aug Q1/Q4 due dates;
+        // changing start_month recalculates staged milestone target dates live
+        #expect(vm.importUseSuggestedCycle)
+        #expect(vm.importSuggestedCycle?.start_month == 9)
+        #expect(vm.importCandidates[0].milestones[0].target_date == "2026-11-30")
+        #expect(vm.importCandidates[0].milestones[1].target_date == "2027-08-31")
+
+        vm.importSuggestedCycle?.start_month = 4
+        vm.recalculateImportStagingContext()
+        #expect(vm.importCandidates[0].milestones[0].target_date == "2026-06-30")
+        vm.importSuggestedCycle?.start_month = 9
+        vm.recalculateImportStagingContext()
+        #expect(vm.importCandidates[0].milestones[0].target_date == "2026-11-30")
+
+        // AC01 & AC03: Deselect Goal 2, customize Goal 3 as personal_growth + tailored title, and commit
+        vm.importCandidates[1].selected = false
+        vm.importCandidates[2].title = "Embedded Zephyr & Thread Mastery"
+        vm.importCandidates[2].goal_kind = "personal_growth"
+        vm.importCandidates[2].priority = 2
+
+        let applied = try vm.commitStagedGoalImport(now: now)
+        #expect(!vm.isShowingGoalImportSheet)
+        #expect(applied.created_goals.count == 2)
+        #expect(vm.selectedCycleID == applied.cycle.id)
+        #expect(vm.goals.count == 2)
+        #expect(vm.goals.contains(where: { $0.title == "Embedded Zephyr & Thread Mastery" && $0.goal_kind == "personal_growth" }))
+
+        // Re-staging against the newly active FY27 cycle detects duplicate Goal 1 and supports revise_existing merge
+        try vm.stageGoalImport(from: mdFile)
+        #expect(!vm.importUseSuggestedCycle)
+        #expect(vm.importTargetCycleID == applied.cycle.id)
+        #expect(vm.importCandidates[0].duplicate_action == "revise_existing")
+        vm.importCandidates[1].selected = false
+        vm.importCandidates[2].duplicate_action = "skip"
+        vm.importCandidates[0].milestones.append(
+            StagedGoalMilestone(quarter: 2, title: "[Q2] Architecture sign-off", target_date: "2027-02-28")
+        )
+        let merged = try vm.commitStagedGoalImport(now: now)
+        #expect(merged.revised_goals.count == 1)
+        #expect(merged.skipped_count == 1)
+        #expect(vm.goals.count == 2)
+    }
 }

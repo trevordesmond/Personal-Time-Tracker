@@ -18,6 +18,7 @@ constrained_by: []
 linked_questions:
   - Q-DOM-004
   - Q-BUS-004
+  - Q-BUS-008
 acceptance_criteria:
   - id: BRQ-PTT-GOALS-BUS-001-AC01
     statement: "Users can record their assigned annual goals at the start of a configurable performance/fiscal review cycle (defaulting to January–December, adaptable to any start month) with clear target outcomes and priorities."
@@ -25,6 +26,8 @@ acceptance_criteria:
     statement: "Users can evolve goals mid-cycle—adding new goals, adjusting scope/priority, or retiring superseded goals—while preserving the history and evidence already accumulated against changed goals."
   - id: BRQ-PTT-GOALS-BUS-001-AC03
     statement: "Users can define and track self-directed personal or educational growth goals alongside formally assigned organizational goals, and retain completed review cycles across multiple years."
+  - id: BRQ-PTT-GOALS-BUS-001-AC04
+    statement: "Users can import and tailor relevant goals and quarterly milestones from external team goal spreadsheets and personal SMART-goal documents instead of re-entering them manually."
 ---
 
 # BRQ-PTT-GOALS-BUS-001: Dynamic Annual & Personal Growth Goal Lifecycle

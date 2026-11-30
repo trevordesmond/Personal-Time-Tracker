@@ -16,6 +16,7 @@ upstream:
 downstream:
   - SYR-PTT-CORE-UIUX-001
   - SYR-PTT-REPORT-UIUX-001
+  - SYR-PTT-GOALS-UIUX-001
 constrained_by:
   - NFR-PTT-CORE-PERF-001
   - NFR-PTT-CORE-USE-001
@@ -25,6 +26,7 @@ linked_adrs:
 linked_questions:
   - Q-SRQ-001
   - Q-SRQ-005
+  - Q-UIUX-003
   - Q-ARC-001
   - Q-ARC-004
 acceptance_criteria:

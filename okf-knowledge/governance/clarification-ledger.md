@@ -1,7 +1,7 @@
 ---
 document_type: clarification_ledger
 status: active
-last_updated: "2026-11-27"
+last_updated: "2026-11-30"
 authority: "AI-First-Development-CI-CD-Pipeline-Proposal-v2.md"
 ---
 
@@ -418,4 +418,81 @@ clarifications:
     plus a common headless CLI contract.
   why_it_matters: Enables both future stack migrations and multi-team AI-PIPELINE demos
     where competing stacks are proven equivalent against one canonical specification.
+- id: Q-BUS-008
+  category: Multi-Source Goal Import, Milestone Extraction & Duplicate Evolution
+  status: approved
+  owner: Product Owner
+  linked_artifacts:
+  - BRQ-PTT-GOALS-BUS-001
+  - SRQ-PTT-GOALS-USER-001
+  - CAP-PTT-GOALS-SVC-001
+  - SYR-PTT-GOALS-INT-001
+  - SYR-PTT-GOALS-UIUX-001
+  question: How should PTT handle importing organizational team goal sheets and individual
+    SMART goal documents, mapping quarterly deliverables vs. success metrics, and
+    re-importing or merging overlapping goals?
+  answer: Map Q1-Q4 deliverables into structured goal milestones ([Q1]..[Q4] with
+    fiscal quarter target dates) while formatting SMART attributes, FROM/TO baselines,
+    measurable KPIs, and evidence expectations in the goal description; on duplicate
+    or overlapping goals in the target cycle, support per-goal Skip, Create New, or
+    Revise/Merge into an existing goal (recording an immutable GoalRevision snapshot
+    and preserving linked work evidence).
+  why_it_matters: Eliminates repetitive manual re-entry from corporate goal spreadsheets
+    and personal SMART documents while preserving auditable goal revision history.
+- id: Q-SRQ-008
+  category: Supported External Goal Formats & Fiscal Period Detection
+  status: approved
+  owner: Product Owner
+  linked_artifacts:
+  - SRQ-PTT-GOALS-USER-001
+  - CAP-PTT-GOALS-SVC-001
+  - SYR-PTT-GOALS-INT-001
+  - SYR-PTT-GOALS-UIUX-001
+  question: Which external goal file formats should Goal Import support, and should
+    fiscal cycle metadata (such as 'FY27 (September 2026 - August 2027)' or FY sheet
+    labels) auto-suggest the target performance cycle?
+  answer: Support local Excel workbooks (.xlsx including multi-row headers and pillar
+    section rows), structured SMART Markdown (.md), CSV (.csv), and JSON (.json) files,
+    and automatically detect fiscal cycle start month/year metadata to suggest selecting
+    or creating the matching Performance Cycle during import preview.
+  why_it_matters: Supports both broad team-level Excel sheets and individual Markdown/CSV
+    goal documents across non-calendar fiscal cycles (e.g., Sep-Aug).
+- id: Q-UIUX-003
+  category: Interactive Goal Import Staging & Customization UX
+  status: approved
+  owner: UI/UX Lead
+  linked_artifacts:
+  - SRQ-PTT-GOALS-USER-001
+  - CAP-PTT-GOALS-SVC-001
+  - CAP-PTT-CORE-UIUX-001
+  - SYR-PTT-GOALS-UIUX-001
+  question: Because team-wide goal spreadsheets often list 10+ departmental goals
+    of which an individual adopts and tailors only a subset, how should the import
+    UX present parsed goals before saving?
+  answer: Present a two-step Staging & Customization Preview modal allowing users
+    to select/deselect candidate rows, confirm or create the suggested fiscal cycle,
+    choose duplicate resolution (Create New, Revise Existing, or Skip), and edit title,
+    goal kind (Assigned vs. Personal Growth), priority, description, and extracted
+    quarterly milestones prior to transactional vault commit.
+  why_it_matters: Prevents unwanted departmental goals from cluttering an individual's
+    vault and lets users tailor generic team goals to their personal role before saving
+    (Gate 1b).
+- id: Q-ARC-005
+  category: Local Zero-Dependency Goal Importer & Headless CLI Contract
+  status: approved
+  owner: Architect
+  linked_artifacts:
+  - CAP-PTT-GOALS-SVC-001
+  - SYR-PTT-CORE-INT-001
+  - SYR-PTT-GOALS-INT-001
+  question: How should multi-format goal parsing (.xlsx OOXML, .md, .csv, .json) be
+    architected to preserve the zero-third-party-SDK local privacy posture and cross-stack
+    SDET verifiability?
+  answer: Parse .xlsx OOXML archives, SMART Markdown, CSV, and JSON purely locally
+    using standard system libraries with zero external network or third-party SDK
+    dependencies, and expose deterministic two-phase headless CLI commands ('goal
+    import-preview' and 'goal import-apply') on ptt-cli for stack-agnostic black-box
+    SDET verification.
+  why_it_matters: Preserves NFR-PTT-CORE-PRIV-001 binary purity and ADR-005 multi-stack
+    testability.
 ```

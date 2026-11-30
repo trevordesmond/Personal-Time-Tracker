@@ -2,10 +2,10 @@
 document_type: execution_plan_and_handover_ledger
 id: GOV-PTT-PLAN-001
 status: active
-current_phase: "v0.1.0 Released & Signed Off (Phase 9 Complete; Optional Phase 8 Deferred)"
+current_phase: "v0.2.0 Released & Signed Off (CHG-2026-002 Goal Import & Customization Complete)"
 last_updated: "2026-11-30"
-latest_demo_tag: "demo/stage-09-release-v0.1.0"
-latest_release_tag: "v0.1.0"
+latest_demo_tag: "demo/stage-10-goal-import-v0.2.0"
+latest_release_tag: "v0.2.0"
 owner: "Product Owner & Agent Supervisor"
 ---
 
@@ -34,13 +34,13 @@ Every new session **must** execute these four steps before authoring specificati
 
 | Dimension | Current Value |
 |---|---|
-| **Active Phase** | **`v0.1.0` Released & Signed Off (`REL-PTT-v0.1.0` — Phase 9 Complete; Optional Phase 8 Deferred)** |
-| **Completed Phases** | Phase 1 (`BRQ`), Phase 2 (`SRQ`), Phase 3 (`ADR-002..005`, `ARC`, `CAP`), Phase 4 (`11 SYR` + `6 NFR`), Phase 5 (`CHG-2026-001`, `TASK-0001..0006`, `RED` SDET Suite), Phase 6 (`PTTCore` + `ptt-cli` `GREEN`), Phase 7 (`PTTMacApp` Native macOS SwiftUI Menu-Bar + Desktop App), **Phase 9 (`DRIFT-2026-001`, Gate 3 `55/55` AC Matrix, `.app`/`.zip`/`.dmg` Packager & `REL-PTT-v0.1.0` Sign-Off)** |
-| **Latest Release & Demo Tags** | **`v0.1.0`** & **`demo/stage-09-release-v0.1.0`** |
-| **Prior Demo Checkpoint Tags** | `demo/stage-01-brq-baseline` (`c2e9858`), `demo/stage-02-brq-approved` (`c636fd6`), `demo/stage-03-srq-baseline` (`e17d500`), `demo/stage-04-architecture-approved` (`84c936d`), `demo/stage-05-syr-nfr-contract-ready` (`ae5c0d5`), `demo/stage-06-sdet-red-and-task-packets` (`a0bc8be`), `demo/stage-07-domain-and-cli-green` (`388b6a2`), `demo/stage-08-macos-app-v0.1` (`2ff5122`) |
-| **Requirements Inventory** | **44 Approved Total:** `10 BRQ`, `9 SRQ`, `8 CAP`, `11 SYR` (`40` ACs), `6 NFR` (`15` ACs) — **`55/55` (`100.0%`) Verifiable ACs Covered** |
-| **Architecture, Tasks & SDET** | `5 ADRs`, `1 ARC`, `1 Change Proposal` (`CHG-2026-001` — `Released_v0.1.0`), **`6/6 Tasks Completed` (`TASK-0001..0006` -> `28/28` Governed Files)**, **Black-Box SDET Suite: `GREEN` (`13/13` tests)** + **Swift Core & UI Contract Suites: `6/6` suites (`8/8` tests) passing** |
-| **Deterministic Gate Status** | **Gate 1 `PASS`, Gate 1b `PASS`, Gate 2 `PASS`, Gate 3 `PASS` (`0` Drift Violations), Swift Build `0` Warnings, Signed `.app`/`.zip`/`.dmg` Verified** |
+| **Active Phase** | **`v0.2.0` Released & Signed Off (`REL-PTT-v0.2.0` / `CHG-2026-002` Goal Import & Customization Complete)** |
+| **Completed Phases** | Phase 1–7 (`v0.1` Foundation), Phase 9 (`REL-PTT-v0.1.0` Sign-Off), **`CHG-2026-002` (`v0.2.0` Multi-Format `.xlsx`/`.md`/`.csv`/`.json` Goal Import, Staging Customization & `REL-PTT-v0.2.0` Sign-Off)** *(Optional Phase 8 Deferred)* |
+| **Latest Release & Demo Tags** | **`v0.2.0`** & **`demo/stage-10-goal-import-v0.2.0`** |
+| **Prior Release & Demo Tags** | `demo/stage-01-brq-baseline` (`c2e9858`), `demo/stage-02-brq-approved` (`c636fd6`), `demo/stage-03-srq-baseline` (`e17d500`), `demo/stage-04-architecture-approved` (`84c936d`), `demo/stage-05-syr-nfr-contract-ready` (`ae5c0d5`), `demo/stage-06-sdet-red-and-task-packets` (`a0bc8be`), `demo/stage-07-domain-and-cli-green` (`388b6a2`), `demo/stage-08-macos-app-v0.1` (`2ff5122`), `demo/stage-09-release-v0.1.0` / `v0.1.0` (`b192144`) |
+| **Requirements Inventory** | **46 Approved Total:** `10 BRQ`, `9 SRQ`, `8 CAP`, `13 SYR` (`47` ACs), `6 NFR` (`15` ACs) — **`62/62` (`100.0%`) Verifiable ACs Covered** |
+| **Architecture, Tasks & SDET** | `5 ADRs`, `1 ARC`, `2 Change Proposals` (`CHG-2026-001` & `CHG-2026-002`), **`8/8 Tasks Completed` (`TASK-0001..0008` -> `31/31` Governed Files)**, **Black-Box SDET Suite: `GREEN` (`14/14` tests)** + **Swift Core & UI Contract Suites: `7/7` suites (`10/10` tests) passing** |
+| **Deterministic Gate Status** | **Gate 1 `PASS` (`31/31` Clarifications), Gate 1b `PASS`, Gate 2 `PASS`, Gate 3 `PASS` (`0` Drift Violations), Swift Build `0` Warnings, Signed `v0.2.0` `.app`/`.zip`/`.dmg` Verified** |
 | **Primary Target Implementation** | `apps/macos-swiftui/` (`PTTCore`, `ptt-cli`, and `PTTMacApp` packaged via `tools/package_macos_release.sh`) |
 
 ---
@@ -240,3 +240,20 @@ Before ending a session, tagging a milestone, or handing off due to context-wind
   - Tagged and pushed **`v0.1.0`** and **`demo/stage-09-release-v0.1.0`** on `main`.
 - **Next Immediate Action (Future Sessions):**
   - `v0.1.0` lifecycle is complete. Any future enhancement (`v0.2.0` Change Proposal `CHG-2026-002`) or optional Phase 8 multi-stack parity demonstration (`apps/macos-electron/` or `apps/macos-tauri/`) can branch cleanly from `v0.1.0` following the **Section 1 Bootstrap Protocol**.
+
+### Handover Entry `SH-007` — 2026-11-30 (`CHG-2026-002` Completed: Multi-Format Goal Import, Staging Customization & `v0.2.0` Release Sign-Off)
+
+- **Active Roles Exercised:** Product Owner -> UI/UX Lead -> Architect -> Agent Supervisor / Engineer -> SDET / QA Lead -> Release Authority
+- **Governance, Requirements & Change Control Completed:**
+  1. Recorded and approved `Q-BUS-008`, `Q-SRQ-008`, `Q-UIUX-003`, and `Q-ARC-005` (`31` total `approved` clarifications, `0` `open`/`provisional`).
+  2. Updated `BRQ-PTT-GOALS-BUS-001`, `SRQ-PTT-GOALS-USER-001`, `CAP-PTT-GOALS-SVC-001`, `CAP-PTT-CORE-UIUX-001`, `SYR-PTT-CORE-INT-001`, and constraining `NFR`s; authored stack-agnostic [SYR-PTT-GOALS-INT-001](../requirements/syr/SYR-PTT-GOALS-INT-001.md) (`AC01..04`) and [SYR-PTT-GOALS-UIUX-001](../requirements/syr/SYR-PTT-GOALS-UIUX-001.md) (`AC01..03`).
+  3. Authored [CHG-2026-002](../changes/CHG-2026-002-goal-import-and-customization/proposal.md), bounded task packets [TASK-0007](../tasks/TASK-0007-multi-format-goal-importer-and-cli.md) & [TASK-0008](../tasks/TASK-0008-macos-goal-import-customization-sheet.md), and test-first (`RED -> GREEN`) black-box suite [test_06_goal_import_and_customization.py](../../tests/sdet-contract/test_06_goal_import_and_customization.py).
+- **Code & Packaging Completed (`apps/macos-swiftui/`):**
+  1. [GoalImportService.swift](../../apps/macos-swiftui/Sources/PTTCore/Services/GoalImportService.swift) — Zero-dependency local `.xlsx` OOXML parser (handling 2-row merged headers + pillar divider rows), SMART `.md` parser (extracting `FY27 (September 2026 – August 2027)` cycle metadata, SMART fields, `Evidence Type`, and `Quarterly Milestones` tables), `.csv`/`.json` parsers, deterministic `[Q1]..[Q4]` target-date calculation, and transactional `create_new` / `skip` / `revise_existing` merge engine; exposed on `ptt-cli goal import-preview` & `goal import-apply`.
+  2. [GoalImportSheet.swift](../../apps/macos-swiftui/Sources/PTTMacApp/GoalImportSheet.swift) — Interactive two-pane `CANDIDATE_SELECTION_LIST` & `CANDIDATE_CUSTOMIZATION_EDITOR` modal (`⇧⌘I` or **Import Goals (`.xlsx` / `.md` / `.csv`)...** in `Goals & Cycles`) with subset selection, 1-click suggested fiscal cycle creation, inline editing of title/kind/priority/description/milestones, and target-goal duplicate merge picker.
+  3. Authored [DRIFT-2026-002](../drift-reports/DRIFT-2026-002-v0.2.0-goal-import-reconciliation.md) and [REL-PTT-v0.2.0](../evidence/REL-PTT-v0.2.0-signoff.md); rebuilt signed `v0.2.0` `Personal Time Tracker.app`, `.zip`, and `.dmg`.
+- **Verification & Release Tags:**
+  - `python3 tools/pipeline_gate_runner.py`: **Check 1 `PASS`, Gate 1 `PASS`, Gate 2 `PASS`, Gate 3 `PASS` (`0` drift violations across `46` requirements -> `8` tasks -> `62/62` = `100.0%` ACs -> `31` governed stack files)**.
+  - `swift test --package-path apps/macos-swiftui`: **7 / 7 suites (`10 / 10` tests) `PASS`, `0` warnings**.
+  - `python3 tests/sdet-contract/run_sdet_contract.py`: **14 / 14 black-box tests `GREEN`**.
+  - Tagged and pushed **`v0.2.0`** and **`demo/stage-10-goal-import-v0.2.0`** on `main`.

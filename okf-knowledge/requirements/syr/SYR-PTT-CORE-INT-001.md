@@ -25,6 +25,7 @@ linked_adrs:
   - ADR-005
 linked_questions:
   - Q-ARC-004
+  - Q-ARC-005
 parameters:
   cli_binary_name: "ptt-cli"
   required_global_flag: "--vault"
@@ -39,7 +40,7 @@ acceptance_criteria:
   - id: SYR-PTT-CORE-INT-001-AC01
     statement: "Every application stack implementation exposes a headless executable named ptt-cli accepting --vault <vault_dir> and JSON request payloads (via --json <payload> or stdin) and writing a single UTF-8 JSON response envelope to stdout."
   - id: SYR-PTT-CORE-INT-001-AC02
-    statement: "ptt-cli implements deterministic subcommands covering vault init/backup/restore/csv-export, cycle configure/list, category create/update/archive/list, goal create/revise/milestone/list, work log/update/list, timer start/status/wake/stop, challenge log/promote-to-goal/list, feedback log/list, reflection save/get, coach configure/draft, and report generate/export."
+    statement: "ptt-cli implements deterministic subcommands covering vault init/backup/restore/csv-export, cycle configure/list, category create/update/archive/list, goal create/revise/milestone/list/import-preview/import-apply, work log/update/list, timer start/status/wake/stop, challenge log/promote-to-goal/list, feedback log/list, reflection save/get, coach configure/draft, and report generate/export."
   - id: SYR-PTT-CORE-INT-001-AC03
     statement: "Successful commands exit with code 0 and {\"ok\": true, \"data\": ...}; invalid inputs or policy violations exit with non-zero status and {\"ok\": false, \"error\": {\"code\": \"PTT-ERR-*\", \"message\": \"...\"}} without partial database writes."
 ---
@@ -76,7 +77,7 @@ Every `PTT` application stack implementation shall expose a uniform headless com
 - `cycle upsert | list`
 - `category create | update | archive | list`
 - `unplanned-subtype create | update | archive | list`
-- `goal create | revise | add-milestone | toggle-milestone | list`
+- `goal create | revise | add-milestone | toggle-milestone | list | import-preview | import-apply`
 - `work log | update | list`
 - `timer start | status | simulate-idle-wake | resolve-idle | stop`
 - `challenge log | promote-to-goal | list`

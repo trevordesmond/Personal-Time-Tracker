@@ -1,13 +1,13 @@
 {
-  "timestamp": "2026-11-30T07:04:13.260743+00:00",
+  "timestamp": "2026-11-30T07:54:20.037668+00:00",
   "target_cli_bin": "/Users/TDZ19/note_taker/apps/macos-swiftui/.build/out/Products/Release/ptt-cli",
   "tdd_state": "GREEN",
-  "tests_run": 13,
+  "tests_run": 14,
   "failures": 0,
   "errors": 0,
   "coverage_audit": {
-    "required_domain_syr_acs": 33,
-    "covered_domain_syr_acs": 33,
+    "required_domain_syr_acs": 37,
+    "covered_domain_syr_acs": 37,
     "coverage_pct": 100.0,
     "missing_domain_syr_acs": [],
     "uiux_syr_acs_delegated_to_ui_suite": [
@@ -15,11 +15,14 @@
       "SYR-PTT-CORE-UIUX-001-AC02",
       "SYR-PTT-CORE-UIUX-001-AC03",
       "SYR-PTT-CORE-UIUX-001-AC04",
+      "SYR-PTT-GOALS-UIUX-001-AC01",
+      "SYR-PTT-GOALS-UIUX-001-AC02",
+      "SYR-PTT-GOALS-UIUX-001-AC03",
       "SYR-PTT-REPORT-UIUX-001-AC01",
       "SYR-PTT-REPORT-UIUX-001-AC02",
       "SYR-PTT-REPORT-UIUX-001-AC03"
     ],
-    "total_registered_ac_links": 43,
+    "total_registered_ac_links": 47,
     "passed": true
   }
 }

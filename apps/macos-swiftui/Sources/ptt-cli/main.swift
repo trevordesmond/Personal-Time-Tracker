@@ -310,6 +310,35 @@ struct PTTCommandLineMain {
                 let list = try container.goals.listGoals(cycleID: bag.optString("cycle_id"))
                 emitSuccess(command: commandID, data: ["goals": list])
 
+            case ("goal", "import-preview"):
+                let fileURL = URL(fileURLWithPath: try bag.reqString("file_path"))
+                let preview = try container.goalImporter.previewImport(
+                    fileURL: fileURL,
+                    cycleID: bag.optString("cycle_id")
+                )
+                emitSuccess(command: commandID, data: preview)
+
+            case ("goal", "import-apply"):
+                struct ApplyPayload: Decodable {
+                    let cycle_id: String?
+                    let create_suggested_cycle: Bool?
+                    let suggested_cycle: SuggestedCycleInfo?
+                    let candidates: [GoalImportCandidate]
+                }
+                guard let rawStr = jsonPayload, let rawData = rawStr.data(using: .utf8),
+                      let parsed = try? JSONDecoder().decode(ApplyPayload.self, from: rawData)
+                else {
+                    throw PTTError.validation("Invalid goal.import-apply JSON payload; 'candidates' array is required.")
+                }
+                let applied = try container.goalImporter.applyImport(
+                    cycleID: parsed.cycle_id,
+                    createSuggestedCycle: parsed.create_suggested_cycle ?? false,
+                    suggestedCycle: parsed.suggested_cycle,
+                    candidates: parsed.candidates,
+                    now: nowDate
+                )
+                emitSuccess(command: commandID, data: applied)
+
             case ("work", "log"):
                 struct WorkLogResp: Encodable {
                     let work_entry: WorkEntryRecord

@@ -1,20 +1,20 @@
 {
-  "timestamp": "2026-11-30T07:04:13.395535+00:00",
+  "timestamp": "2026-11-30T07:54:20.181581+00:00",
   "counts": {
-    "requirements_total": 44,
+    "requirements_total": 46,
     "by_layer": {
       "BRQ": 10,
       "SRQ": 9,
       "CAP": 8,
-      "SYR": 11,
+      "SYR": 13,
       "NFR": 6
     },
     "adrs": 5,
-    "tasks": 6,
+    "tasks": 8,
     "clarifications": {
       "open": 0,
       "provisional": 0,
-      "approved": 27
+      "approved": 31
     }
   },
   "deterministic_checks": {
@@ -31,11 +31,11 @@
   "gate_2_task_and_sdet": {
     "gate": "GATE_2_TASK_BOUNDARIES_AND_SDET_CONTRACT",
     "passed": true,
-    "summary": "PASS: 6 bounded task packet(s) verified (disjoint parallel writes + protected control plane); SDET domain SYR AC coverage = 100.0%.",
+    "summary": "PASS: 8 bounded task packet(s) verified (disjoint parallel writes + protected control plane); SDET domain SYR AC coverage = 100.0%.",
     "findings": [],
     "sdet_coverage": {
-      "required_domain_syr_acs": 33,
-      "covered_domain_syr_acs": 33,
+      "required_domain_syr_acs": 37,
+      "covered_domain_syr_acs": 37,
       "coverage_pct": 100.0,
       "missing_domain_syr_acs": [],
       "uiux_syr_acs_delegated_to_ui_suite": [
@@ -43,33 +43,36 @@
         "SYR-PTT-CORE-UIUX-001-AC02",
         "SYR-PTT-CORE-UIUX-001-AC03",
         "SYR-PTT-CORE-UIUX-001-AC04",
+        "SYR-PTT-GOALS-UIUX-001-AC01",
+        "SYR-PTT-GOALS-UIUX-001-AC02",
+        "SYR-PTT-GOALS-UIUX-001-AC03",
         "SYR-PTT-REPORT-UIUX-001-AC01",
         "SYR-PTT-REPORT-UIUX-001-AC02",
         "SYR-PTT-REPORT-UIUX-001-AC03"
       ],
-      "total_registered_ac_links": 43,
+      "total_registered_ac_links": 47,
       "passed": true
     }
   },
   "gate_3_release_reconciliation": {
     "gate": "GATE_3_END_TO_END_RECONCILIATION_AND_RELEASE_SIGNOFF",
     "passed": true,
-    "summary": "PASS: 0 drift violations across 44 requirements -> 6 completed tasks -> 55/55 (100.0%) SYR+NFR ACs -> 28 governed stack files.",
+    "summary": "PASS: 0 drift violations across 46 requirements -> 8 completed tasks -> 62/62 (100.0%) SYR+NFR ACs -> 31 governed stack files.",
     "findings": [],
     "metrics": {
-      "requirements_approved": 44,
-      "requirements_total": 44,
+      "requirements_approved": 46,
+      "requirements_total": 46,
       "adrs_accepted": 5,
-      "tasks_completed": 6,
-      "tasks_total": 6,
-      "syr_acs_verified": 40,
-      "syr_acs_total": 40,
+      "tasks_completed": 8,
+      "tasks_total": 8,
+      "syr_acs_verified": 47,
+      "syr_acs_total": 47,
       "nfr_acs_verified": 15,
       "nfr_acs_total": 15,
-      "all_verifiable_acs_verified": 55,
-      "all_verifiable_acs_total": 55,
+      "all_verifiable_acs_verified": 62,
+      "all_verifiable_acs_total": 62,
       "all_verifiable_ac_coverage_pct": 100.0,
-      "tracked_stack_files": 28,
+      "tracked_stack_files": 31,
       "unowned_stack_files": 0
     },
     "reconciliation_matrix_path": "okf-knowledge/evidence/release-reconciliation-matrix.json"

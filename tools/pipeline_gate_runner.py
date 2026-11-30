@@ -779,7 +779,7 @@ def evaluate_gate3_end_to_end_reconciliation(
 
     reconciliation_doc = {
         "schema_version": "1.0",
-        "release_id": "REL-PTT-v0.1.0",
+        "release_id": "REL-PTT-v0.2.0",
         "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(),
         "target_stack_root": target_stack_root,
         "reconciled": passed,
@@ -813,7 +813,7 @@ def evaluate_gate3_end_to_end_reconciliation(
         "gate": "GATE_3_END_TO_END_RECONCILIATION_AND_RELEASE_SIGNOFF",
         "passed": passed,
         "summary": (
-            f"PASS: 0 drift violations across 44 requirements -> {len(tasks)} completed tasks -> "
+            f"PASS: 0 drift violations across {len(reqs)} requirements -> {len(tasks)} completed tasks -> "
             f"{covered_acs}/{total_acs} (100.0%) SYR+NFR ACs -> {len(tracked_stack_files)} governed stack files."
             if passed
             else f"FAIL-CLOSED: {len(findings)} Gate 3 reconciliation/drift violation(s) detected."

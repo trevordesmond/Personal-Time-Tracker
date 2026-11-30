@@ -44,6 +44,9 @@ public struct DesktopWorkspaceView: View {
         .sheet(isPresented: $vm.isShowingExportPreviewSheet) {
             ExportRedactionPreviewSheet(vm: vm)
         }
+        .sheet(isPresented: $vm.isShowingGoalImportSheet) {
+            GoalImportSheet(vm: vm)
+        }
         .frame(minWidth: 980, minHeight: 660)
     }
 
@@ -456,6 +459,26 @@ private struct GoalsAndCyclesSection: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
+                HStack {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Import & Tailor External Goals")
+                            .font(.headline)
+                        Text("Load a team .xlsx spreadsheet, personal SMART .md document, .csv, or .json to select, customize, and merge goals & Q1–Q4 milestones.")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                    Spacer()
+                    Button {
+                        GoalImportSheet.presentFilePickerAndStage(into: vm)
+                    } label: {
+                        Label("Import Goals (.xlsx / .md / .csv)...", systemImage: "square.and.arrow.down.on.square")
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .accessibilityLabel("Import and customize goals from Excel, Markdown, CSV, or JSON file")
+                }
+                .padding(12)
+                .background(.quaternary.opacity(0.35), in: RoundedRectangle(cornerRadius: 10))
+
                 GroupBox("Configure Annual / Fiscal Performance Cycle") {
                     HStack(spacing: 10) {
                         TextField("Cycle Label (e.g. FY2026-Apr)", text: $cycleLabel)

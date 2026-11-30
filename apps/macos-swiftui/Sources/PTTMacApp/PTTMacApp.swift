@@ -29,6 +29,11 @@ public struct PersonalTimeTrackerMacApp: App {
                     .keyboardShortcut("4", modifiers: [.command])
                 Button("Switch to Reviews & Export") { viewModel.selectedSection = .reviewsAndExport }
                     .keyboardShortcut("5", modifiers: [.command])
+                Button("Import Goals from File...") {
+                    viewModel.selectedSection = .goals
+                    GoalImportSheet.presentFilePickerAndStage(into: viewModel)
+                }
+                .keyboardShortcut("i", modifiers: [.command, .shift])
                 Button("Preview Curated Export...") {
                     viewModel.selectedSection = .reviewsAndExport
                     viewModel.openSideBySideExportPreview()

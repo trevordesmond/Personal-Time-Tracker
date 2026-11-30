@@ -63,7 +63,7 @@ projects:
     verification_repo: "."
     lead_architect: "Architect"
     product_owner: "Product Owner"
-    target_release: "PTT-v0.1"
+    target_release: "PTT-v0.2"
 
 layers:
   BRQ:

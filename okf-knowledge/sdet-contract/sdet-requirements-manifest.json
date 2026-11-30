@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2026-11-30T07:04:13.363646+00:00",
+  "generated_at": "2026-11-30T07:54:20.143352+00:00",
   "governing_adrs": [
     "ADR-002",
     "ADR-003",
@@ -173,7 +173,8 @@
       ],
       "downstream": [
         "SYR-PTT-CORE-UIUX-001",
-        "SYR-PTT-REPORT-UIUX-001"
+        "SYR-PTT-REPORT-UIUX-001",
+        "SYR-PTT-GOALS-UIUX-001"
       ],
       "constrained_by": [
         "NFR-PTT-CORE-PERF-001",
@@ -188,6 +189,7 @@
       "clarification_states": {
         "Q-SRQ-001": "approved",
         "Q-SRQ-005": "approved",
+        "Q-UIUX-003": "approved",
         "Q-ARC-001": "approved",
         "Q-ARC-004": "approved"
       },
@@ -263,6 +265,8 @@
       ],
       "downstream": [
         "SYR-PTT-GOALS-FUNC-001",
+        "SYR-PTT-GOALS-INT-001",
+        "SYR-PTT-GOALS-UIUX-001",
         "SYR-PTT-CORE-INT-001"
       ],
       "constrained_by": [
@@ -280,7 +284,11 @@
         "Q-BUS-002": "approved",
         "Q-BUS-004": "approved",
         "Q-BUS-007": "approved",
-        "Q-SRQ-006": "approved"
+        "Q-BUS-008": "approved",
+        "Q-SRQ-006": "approved",
+        "Q-SRQ-008": "approved",
+        "Q-UIUX-003": "approved",
+        "Q-ARC-005": "approved"
       },
       "ready_for_automated_signoff": true,
       "acceptance_criteria": [
@@ -295,6 +303,10 @@
         {
           "id": "CAP-PTT-GOALS-SVC-001-AC03",
           "statement": "Work entries associate with zero, one, or multiple goals via many-to-many evidence links without multiplying logged duration in aggregate period/category totals, and unlinked work entries support default and custom unplanned-work sub-types."
+        },
+        {
+          "id": "CAP-PTT-GOALS-SVC-001-AC04",
+          "statement": "A local multi-format goal import pipeline parses .xlsx, SMART .md, .csv, and .json documents into customizable staged goal candidates\u2014extracting fiscal cycle suggestions and Q1\u2013Q4 milestones and committing selected items as new goals or auditable revisions to existing goals."
         }
       ]
     },
@@ -425,6 +437,7 @@
       "constrains": [
         "CAP-PTT-CORE-UIUX-001",
         "SYR-PTT-CORE-UIUX-001",
+        "SYR-PTT-GOALS-UIUX-001",
         "SYR-PTT-REPORT-UIUX-001"
       ],
       "linked_adrs": [
@@ -521,6 +534,7 @@
         "CAP-PTT-CORE-INT-001",
         "CAP-PTT-REPORT-DATA-001",
         "SYR-PTT-CORE-INT-002",
+        "SYR-PTT-GOALS-INT-001",
         "SYR-PTT-REPORT-FUNC-001",
         "SYR-PTT-REPORT-UIUX-001"
       ],
@@ -575,6 +589,7 @@
         "CAP-PTT-CORE-DATA-001",
         "CAP-PTT-TIMELOG-SVC-001",
         "SYR-PTT-CORE-DATA-001",
+        "SYR-PTT-GOALS-INT-001",
         "SYR-PTT-TIMELOG-FUNC-001",
         "SYR-PTT-TIMELOG-STATE-001"
       ],
@@ -629,6 +644,7 @@
         "CAP-PTT-REPORT-DATA-001",
         "SYR-PTT-CORE-INT-001",
         "SYR-PTT-GOALS-FUNC-001",
+        "SYR-PTT-GOALS-INT-001",
         "SYR-PTT-CHAL-FUNC-001",
         "SYR-PTT-FDBK-FUNC-001"
       ],
@@ -859,7 +875,8 @@
         ]
       },
       "clarification_states": {
-        "Q-ARC-004": "approved"
+        "Q-ARC-004": "approved",
+        "Q-ARC-005": "approved"
       },
       "ready_for_automated_signoff": true,
       "acceptance_criteria": [
@@ -869,7 +886,7 @@
         },
         {
           "id": "SYR-PTT-CORE-INT-001-AC02",
-          "statement": "ptt-cli implements deterministic subcommands covering vault init/backup/restore/csv-export, cycle configure/list, category create/update/archive/list, goal create/revise/milestone/list, work log/update/list, timer start/status/wake/stop, challenge log/promote-to-goal/list, feedback log/list, reflection save/get, coach configure/draft, and report generate/export."
+          "statement": "ptt-cli implements deterministic subcommands covering vault init/backup/restore/csv-export, cycle configure/list, category create/update/archive/list, goal create/revise/milestone/list/import-preview/import-apply, work log/update/list, timer start/status/wake/stop, challenge log/promote-to-goal/list, feedback log/list, reflection save/get, coach configure/draft, and report generate/export."
         },
         {
           "id": "SYR-PTT-CORE-INT-001-AC03",
@@ -1129,6 +1146,121 @@
         {
           "id": "SYR-PTT-GOALS-FUNC-001-AC04",
           "statement": "Any work entry with zero rows in goal_evidence_links is classified in alignment calculations as Unplanned / Non-Goal work, optionally tagged with a default or user-created unplanned_subtype_id; linking one or more goal_ids clears unplanned_subtype_id or rejects conflicting goal+unplanned payloads with PTT-ERR-VALIDATION."
+        }
+      ]
+    },
+    {
+      "id": "SYR-PTT-GOALS-INT-001",
+      "layer": "SYR",
+      "feature": "GOALS",
+      "type": "INT",
+      "title": "Multi-Format Goal Document Parsing (.xlsx, .md, .csv, .json), Fiscal Period Detection, Milestone Mapping & Duplicate Revision Merge",
+      "status": "approved",
+      "owner": "Architect",
+      "source_file": "okf-knowledge/requirements/syr/SYR-PTT-GOALS-INT-001.md",
+      "upstream": [
+        "CAP-PTT-GOALS-SVC-001"
+      ],
+      "downstream": [],
+      "constrained_by": [
+        "NFR-PTT-CORE-PRIV-001",
+        "NFR-PTT-CORE-REL-001",
+        "NFR-PTT-CORE-TEST-001"
+      ],
+      "constrains": [],
+      "linked_adrs": [
+        "ADR-003",
+        "ADR-005"
+      ],
+      "parameters": {
+        "supported_import_formats": [
+          "xlsx",
+          "md",
+          "csv",
+          "json"
+        ],
+        "duplicate_actions": [
+          "create_new",
+          "skip",
+          "revise_existing"
+        ],
+        "milestone_quarter_prefix_template": "[Q{quarter}] {text}"
+      },
+      "clarification_states": {
+        "Q-BUS-008": "approved",
+        "Q-SRQ-008": "approved",
+        "Q-ARC-005": "approved"
+      },
+      "ready_for_automated_signoff": true,
+      "acceptance_criteria": [
+        {
+          "id": "SYR-PTT-GOALS-INT-001-AC01",
+          "statement": "Invoking goal import-preview on an OOXML .xlsx spreadsheet (including multi-row merged headers and section/pillar divider rows) or tabular .csv/.json file parses goal rows offline without mutating the database, preserving pillar/category context, FROM/TO baselines, and measurement KPIs in structured Markdown descriptions while skipping non-goal divider rows."
+        },
+        {
+          "id": "SYR-PTT-GOALS-INT-001-AC02",
+          "statement": "Invoking goal import-preview on a structured SMART .md document extracts Goal sections (Specific, Measurable, Achievable, Relevant, Time-bound, Evidence Type), parses Quarterly Milestones (Q1..Q4) into staged milestone items prefixed [Q1]..[Q4], and detects fiscal period headers (such as 'FY27 (September 2026 - August 2027)' or FY labels) into a suggested_cycle descriptor (label, start_year, start_month)."
+        },
+        {
+          "id": "SYR-PTT-GOALS-INT-001-AC03",
+          "statement": "When a target cycle_id (or suggested_cycle window) is supplied, staged quarterly milestones receive deterministic target_date values equal to the corresponding fiscal quarter end_date (Q1..Q4), and candidate rows matching an existing goal title in that cycle report matched_existing_goal_id."
+        },
+        {
+          "id": "SYR-PTT-GOALS-INT-001-AC04",
+          "statement": "Invoking goal import-apply commits only selected candidates transactionally (optionally upserting suggested_cycle first), applies inline customizations (title, goal_kind, priority, description, milestones), and honors per-candidate duplicate_action: 'skip' leaves existing goals untouched, 'create_new' inserts an independent goal, and 'revise_existing' appends an immutable goal_revisions snapshot while preserving existing goal_evidence_links and adding only non-duplicate milestones."
+        }
+      ]
+    },
+    {
+      "id": "SYR-PTT-GOALS-UIUX-001",
+      "layer": "SYR",
+      "feature": "GOALS",
+      "type": "UIUX",
+      "title": "Gate 1b UI State Contract for Interactive Goal Import Staging, Subset Selection, Inline Customization & Cycle Auto-Suggestion",
+      "status": "approved",
+      "owner": "UI/UX Lead",
+      "source_file": "okf-knowledge/requirements/syr/SYR-PTT-GOALS-UIUX-001.md",
+      "upstream": [
+        "CAP-PTT-GOALS-SVC-001",
+        "CAP-PTT-CORE-UIUX-001"
+      ],
+      "downstream": [],
+      "constrained_by": [
+        "NFR-PTT-CORE-ACC-001"
+      ],
+      "constrains": [],
+      "linked_adrs": [
+        "ADR-002"
+      ],
+      "parameters": {
+        "import_modal_panes": [
+          "CANDIDATE_SELECTION_LIST",
+          "CANDIDATE_CUSTOMIZATION_EDITOR"
+        ],
+        "duplicate_resolution_modes": [
+          "create_new",
+          "revise_existing",
+          "skip"
+        ]
+      },
+      "clarification_states": {
+        "Q-BUS-008": "approved",
+        "Q-SRQ-008": "approved",
+        "Q-UIUX-003": "approved"
+      },
+      "ready_for_automated_signoff": true,
+      "acceptance_criteria": [
+        {
+          "id": "SYR-PTT-GOALS-UIUX-001-AC01",
+          "statement": "Loading an external goal file (.xlsx, .md, .csv, or .json) opens an interactive two-pane staging view (CANDIDATE_SELECTION_LIST and CANDIDATE_CUSTOMIZATION_EDITOR) without writing to the vault until explicit user confirmation, allowing bulk or individual candidate selection so users can import only relevant rows from broad team spreadsheets."
+        },
+        {
+          "id": "SYR-PTT-GOALS-UIUX-001-AC02",
+          "statement": "When the parsed file contains fiscal period metadata (e.g., FY27 September\u2013August) that does not yet exist in performance_cycles, the staging view surfaces a suggested cycle banner allowing one-step creation/selection of that cycle and recalculates staged Q1\u2013Q4 milestone target dates accordingly."
+        },
+        {
+          "id": "SYR-PTT-GOALS-UIUX-001-AC03",
+          "statement": "Before committing, users can edit any staged candidate's title, goal_kind ('assigned' | 'personal_growth'), priority, Markdown description, extracted milestones, and duplicate resolution ('create_new' | 'revise_existing' | 'skip'); confirming commit refreshes DESKTOP_WORKSPACE and MENU_BAR_QUICK_CAPTURE goal pickers immediately."
         }
       ]
     },
